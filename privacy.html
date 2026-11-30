@@ -45,18 +45,19 @@
 
   <div class="card">
     <p><strong>What changed on 1 December 2026.</strong> The apps did not change and collect
-    nothing new, but this policy left out five things they already do. First, under <em>App usage
-    analytics</em>: the iPhone app's Firebase Analytics collects your iPhone's identifier for
-    vendor, and on Android 12 and older nothing in the app stops Firebase Analytics from reading
-    your phone's advertising ID, although we have found none in what it has sent us. We correct
-    <em>What we do not do</em> to match. Second, under <em>Where your data is stored, and who
+    nothing new, but this policy left out five things the apps and we already do. First, under
+    <em>App usage analytics</em>: the iPhone app's Firebase Analytics collects your iPhone's
+    identifier for vendor, and we say why Firebase Analytics gets no advertising ID on Android. We
+    correct <em>What we do not do</em> to match. Second, under <em>Where your data is stored, and who
     processes it</em>: since 9 November 2026 Firebase Analytics also sends a daily copy of its
     events to BigQuery, Google's data warehouse, into a dataset of ours in the European Union,
     which we keep until we delete it. Third, under <em>Crash diagnostics</em>: a crash report also
-    carries the analytics events the app logged shortly before it, and how much memory and storage
-    the phone was using. Fourth, in the same section as the second: what the app keeps on your
-    phone, and that signing out leaves most of it there. Fifth, there too: the emails you send us,
-    which we keep in our Gmail mailbox. We say so under <em>How long we keep it</em> and <em>What
+    carries the analytics events the app logged shortly before it, and details about the phone,
+    such as how much memory and storage it was using. Fourth, in the same section as the second:
+    what the app keeps on your phone, and that signing out leaves most of it there. Fifth, there
+    too: the emails you send us, which we keep in our Gmail mailbox and which Claude, an AI
+    assistant made by Anthropic, reads for us. <em>Our lawful basis</em> now covers them too. We
+    say so under <em>How long we keep it</em> and <em>What
     survives deletion</em>, and in the summary in Greek too.</p>
     <p><strong>What changed on 30 November 2026.</strong> From version 2.5.0 of the apps, each hall
     has a ladder: a competition in seasons of 4 weeks among the players who join it. Under
@@ -893,9 +894,11 @@
 
   <h3>Crash diagnostics (both apps)</h3>
   <p>Both apps include <strong>Firebase Crashlytics</strong>. When the app crashes or hits a
-  handled error, Crashlytics sends Google a report containing the crash, your device model, your
-  operating system version, the app version, how much memory and storage the phone was using, and
-  the analytics events, described below, that the app logged shortly before it. We use it to find
+  handled error, Crashlytics sends Google a report containing the crash and details such as your
+  device model, your operating system version, the app version, how much memory and storage the
+  phone was using, its battery level and whether it was charging, the screen's orientation,
+  whether the phone is rooted or jailbroken, and the analytics events, described below, that the
+  app logged shortly before it. We use it to find
   and fix bugs. <strong>We never
   attach your account to a crash report.</strong> The app never calls Crashlytics' user id
   function, so reports carry no user id, only random identifiers, such as Crashlytics' own
@@ -1042,13 +1045,12 @@
   iPhone's identifier for vendor (IDFV): an identifier that iOS gives the apps of one developer on
   an iPhone, shared by all of them, which stays the same until you remove all of that developer's
   apps. RackUp is our only app. Analytics attaches it to every event from that iPhone. On Android,
-  the app removes the permission that lets an app read your phone's advertising ID, so on Android
-  13 and later Google Play services gives Firebase Analytics none. On Android 12 and older, Google
-  Play services gives the advertising ID to apps without that permission, and the app does not
-  tell Firebase Analytics not to collect it, so Analytics may read it there. We have found none in
-  the events Analytics has sent since 9 November 2026, when the copy described under <em>Where
-  your data is stored, and who processes it</em> begins, but we cannot rule it out. We never read
-  either identifier ourselves, and this policy did not mention either before.</p>
+  the app removes the permission that lets an app read your phone's advertising ID. Google says
+  that an app built for Android 13 or later without that permission receives no advertising ID.
+  RackUp is such an app, so on every version of Android, Firebase Analytics gets none from it. We
+  have found none in the events Analytics has sent since 9 November 2026, when the copy described
+  under <em>Where your data is stored, and who processes it</em> begins. We never read either
+  identifier ourselves.</p>
   <p><strong>Analytics is not linked to your account.</strong> The app never calls Analytics'
   user id function, so Analytics keys on its own per installation identifier. One practical
   consequence, stated honestly: because these records are not tied to your account, we cannot
@@ -1100,9 +1102,8 @@
     <li><strong>No advertising in the apps.</strong> There is no ad SDK of any kind in either app.</li>
     <li><strong>No advertising identifier of our own.</strong> We never read your phone's
         advertising identifier, and nothing in RackUp uses one. The Android app strips the
-        <code>AD_ID</code> permission that Firebase Analytics would otherwise pull in, so on
-        Android 13 and later Firebase Analytics gets none; on Android 12 and older that permission
-        is not needed, as described under <em>App usage analytics</em>. The iPhone
+        <code>AD_ID</code> permission that Firebase Analytics would otherwise pull in, so Firebase
+        Analytics gets none, as described under <em>App usage analytics</em>. The iPhone
         app links the version of Firebase Analytics built without advertising ID support, shows
         no App Tracking Transparency prompt, and does not read the IDFA.</li>
     <li><strong>No tracking across other companies' apps or websites.</strong> There is no
@@ -1246,14 +1247,19 @@
   goes when you clear the app's data or remove the app, with one exception on iPhone: the sign-in
   that Firebase keeps in the iPhone's keychain can outlast removing the app, so the app can open
   signed in again after you install it again. On Android none of this goes into your phone's
-  backups or to a new phone; on iPhone, the copy of our records and your settings are part of the
-  iPhone's own backups.</p>
+  backups or to a new phone; on iPhone, the copy of our records and your settings, notes and
+  invites are part of the iPhone's own backups.</p>
   <p><strong>Emails to us.</strong> When you email us, at
   <a href="mailto:rackupbilliard@gmail.com">rackupbilliard@gmail.com</a>, we keep your message,
   your email address, anything you attach and our replies in that mailbox, which is a Gmail
   account, so Google stores them under its own terms and
   <a href="https://policies.google.com/privacy">privacy policy</a>, on its servers around the
-  world. We use them only to answer you and to keep a record of what we did, for example after a
+  world. When we prepare our daily summary, Claude, an AI assistant made by Anthropic, reads the
+  new emails in that mailbox for us: it reads the start of each one, opens the whole email only
+  when that does not show what you are asking, and writes us one line with your first name, or
+  your hall's name, and what you want. It only reads, and never replies to, deletes or changes an
+  email. So Anthropic, like Google, processes your emails for us as a service provider. We use
+  them only to answer you and to keep a record of what we did, for example after a
   request about your rights. We have not set a fixed period for them: they stay until we delete
   them, and deleting your account does not delete them, so tell us if you want them deleted
   too.</p>
@@ -1324,6 +1330,9 @@
         the address below.</li>
     <li><strong>Consent</strong> (Article 6(1)(a)): the optional approximate location permission
         on both apps. You can withdraw it at any time in your device settings.</li>
+    <li><strong>Emails to us</strong>: answering the messages you send us rests on our legitimate
+        interests (Article 6(1)(f)), and handling a request about your rights on our legal
+        obligation (Article 6(1)(c)).</li>
   </ul>
 
   <h2>How long we keep it</h2>
@@ -1474,6 +1483,8 @@
         with Google until Google deletes it, as described under retention. The notification
         tokens we kept under your account, which were issued for the same installs, are
         deleted.</li>
+    <li><strong>Analytics events</strong>, and their copy in BigQuery, stay, because they are not
+        linked to your account. How long they are kept is under <em>How long we keep it</em>.</li>
     <li>Server logs may contain your user id for a bounded period.</li>
     <li><strong>Emails you sent us</strong> stay in our mailbox until we delete them, as described
         under <em>Where your data is stored, and who processes it</em>. Tell us if you want them
@@ -1533,8 +1544,8 @@
   <h2>Changes to this policy</h2>
   <p>If this policy changes, the new version is published at this address with a new effective
   date, and we say at the top what changed. This version, dated 1 December 2026, adds five
-  things the apps already do: the identifier for vendor that Firebase Analytics collects on
-  iPhone and the advertising ID it may read on Android 12 and older, the daily copy of analytics
+  things the apps and we already do: the identifier for vendor that Firebase Analytics collects
+  on iPhone and why it gets no advertising ID on Android, the daily copy of analytics
   events in BigQuery, what a crash report carries, what the app keeps on your phone and the emails
   you send us, and supersedes the version dated 30 November 2026, which added hall
   ladders, from version 2.5.0 of the apps: what a hall's board shows and to whom, the numbers only
@@ -1684,7 +1695,8 @@
   Analytics στέλνει επίσης μία φορά την ημέρα ένα αντίγραφο των συμβάντων χρήσης στο BigQuery, την
   αποθήκη δεδομένων της Google, σε ένα δικό μας σύνολο δεδομένων που η Google κρατά στην περιοχή
   EU, μέσα στην Ευρωπαϊκή Ένωση. Το αντίγραφο έχει κάθε συμβάν με τα στοιχεία του, τις ιδιότητες
-  χρήστη, το αναγνωριστικό εγκατάστασης του Analytics, το αναγνωριστικό προμηθευτή από τα iPhone,
+  χρήστη, το αναγνωριστικό εγκατάστασης του Analytics, το αναγνωριστικό προμηθευτή (IDFV), που
+  εξηγούμε παρακάτω, από τα iPhone,
   το μοντέλο, το λειτουργικό σύστημα, τη γλώσσα και τη ζώνη ώρας του τηλεφώνου, από πού ήρθε η
   εγκατάσταση και την κατά προσέγγιση περιοχή, έως την πόλη, που βγάζει το Analytics από τη
   διεύθυνση IP. Δεν έχει αναγνωριστικό χρήστη, όνομα ή email. Το διαβάζουμε μόνο εμείς, και μόνο ως
@@ -1695,9 +1707,9 @@
   <p><strong>Στο τηλέφωνό σου.</strong> Για να ανοίγει γρήγορα και να δουλεύει και χωρίς σύνδεση,
   η εφαρμογή κρατά μερικά δεδομένα στον δικό της χώρο στο τηλέφωνό σου: ένα αντίγραφο των εγγραφών
   που έχει διαβάσει από τη βάση μας, όπως το προφίλ σου, τα ματς, τη ροή δραστηριότητας και τα
-  γρήγορα μηνύματα, έως 100 MB, τις ρυθμίσεις σου και μικρές σημειώσεις για όσα σου έχει ήδη
-  δείξει, όπως τις οθόνες γνωριμίας της πρώτης εκκίνησης, την τελευταία πρόσκληση που έφτιαξες για
-  κάθε αίθουσα, τις φωτογραφίες προφίλ που έχει φορτώσει και, στο Android, τις κάρτες της Κατάταξης
+  γρήγορα μηνύματα, έως 100 MB· τις ρυθμίσεις σου και μικρές σημειώσεις για όσα σου έχει ήδη
+  δείξει, όπως τις οθόνες γνωριμίας της πρώτης εκκίνησης· την τελευταία πρόσκληση που έφτιαξες για
+  κάθε αίθουσα· τις φωτογραφίες προφίλ που έχει φορτώσει· και, στο Android, τις κάρτες της Κατάταξης
   που μοιράστηκες και, από την έκδοση 2.5.0, την κάρτα μιας σεζόν που κέρδισες στη σκάλα μιας
   αίθουσας, αν τη μοιράστηκες. Οι βιβλιοθήκες του Firebase κρατούν επίσης εκεί όσα χρειάζονται, όπως τη σύνδεσή
   σου ώσπου να αποσυνδεθείς. Η αποσύνδεση σβήνει το αναγνωριστικό ειδοποιήσεων του τηλεφώνου και
@@ -1708,15 +1720,22 @@
   (keychain) του iPhone μπορεί να μείνει και μετά την αφαίρεση της εφαρμογής, οπότε η εφαρμογή
   μπορεί να ανοίξει ξανά συνδεδεμένη όταν την εγκαταστήσεις πάλι. Στο Android τίποτα από αυτά δεν
   μπαίνει στα αντίγραφα ασφαλείας του τηλεφώνου ούτε περνά σε νέο τηλέφωνο. Στο iPhone, το
-  αντίγραφο των εγγραφών μας και οι ρυθμίσεις σου μπαίνουν στα αντίγραφα ασφαλείας του ίδιου του
-  iPhone.</p>
+  αντίγραφο των εγγραφών μας και οι ρυθμίσεις, οι σημειώσεις και οι προσκλήσεις σου μπαίνουν στα
+  αντίγραφα ασφαλείας του ίδιου του iPhone.</p>
   <p><strong>Τα email σου προς εμάς.</strong> Όταν μας στέλνεις email στο
   <a href="mailto:rackupbilliard@gmail.com">rackupbilliard@gmail.com</a>, κρατάμε το μήνυμά σου, τη
-  διεύθυνσή σου, ό,τι επισυνάπτεις και τις απαντήσεις μας σε αυτό το γραμματοκιβώτιο, που είναι
+  διεύθυνση email σου, ό,τι επισυνάπτεις και τις απαντήσεις μας σε αυτό το γραμματοκιβώτιο, που είναι
   λογαριασμός Gmail, οπότε η Google τα αποθηκεύει σύμφωνα με τους δικούς της όρους και την πολιτική
-  απορρήτου της, στους διακομιστές της σε όλο τον κόσμο. Τα χρησιμοποιούμε μόνο για να σου
+  απορρήτου της, στους διακομιστές της σε όλο τον κόσμο. Όταν ετοιμάζουμε την ημερήσια σύνοψή μας,
+  ο Claude, ένας βοηθός τεχνητής νοημοσύνης της Anthropic, διαβάζει για εμάς τα νέα email σε αυτό
+  το γραμματοκιβώτιο: διαβάζει την αρχή του καθενός, ανοίγει ολόκληρο το email μόνο όταν αυτή δεν
+  δείχνει τι ζητάς, και μας γράφει μία γραμμή με το μικρό σου όνομα, ή το όνομα της αίθουσάς σου,
+  και τι θέλεις. Μόνο διαβάζει, και ποτέ δεν απαντά, δεν διαγράφει και δεν αλλάζει κάποιο email.
+  Έτσι και η Anthropic, όπως η Google, επεξεργάζεται τα email σου για εμάς, ως πάροχος υπηρεσιών.
+  Τα χρησιμοποιούμε μόνο για να σου
   απαντήσουμε και για να έχουμε καταγραφή του τι κάναμε, για παράδειγμα μετά από ένα αίτημα για τα
-  δικαιώματά σου. Δεν έχουμε ορίσει συγκεκριμένο διάστημα: μένουν ώσπου να τα διαγράψουμε, και η
+  δικαιώματά σου. Νομική βάση είναι το έννομο συμφέρον μας να σου απαντάμε και, όταν μας γράφεις
+  για τα δικαιώματά σου, η νομική μας υποχρέωση. Δεν έχουμε ορίσει συγκεκριμένο διάστημα: μένουν ώσπου να τα διαγράψουμε, και η
   διαγραφή του λογαριασμού σου δεν τα σβήνει, οπότε πες μας αν θέλεις να σβηστούν κι αυτά.</p>
   <p>Το email σου είναι ιδιωτικό. Το όνομα, η κατηγορία και η φωτογραφία σου εμφανίζονται στα
   ματς που δημοσιεύεις ή στα οποία συμμετέχεις, όταν δηλώνεις ότι ψάχνεις παιχνίδι, και στην
@@ -1975,18 +1994,18 @@
   iPhone η εφαρμογή δεν διαβάζει τίποτα τέτοιο.</p>
   <p><strong>Αναγνωριστικά συσκευής και αναφορές σφαλμάτων.</strong> Στο iPhone, το Firebase
   Analytics συλλέγει και το αναγνωριστικό προμηθευτή (identifier for vendor, IDFV) του iPhone σου:
-  ένα αναγνωριστικό που δίνει το iOS στις εφαρμογές ενός δημιουργού σε ένα iPhone, κοινό για όλες,
+  ένα αναγνωριστικό που δίνει το iOS στις εφαρμογές ενός προγραμματιστή σε ένα iPhone, κοινό για όλες,
   που μένει ίδιο ώσπου να αφαιρέσεις όλες τις εφαρμογές του. Το RackUp είναι η μόνη μας εφαρμογή.
   Το Analytics το προσθέτει σε κάθε συμβάν από εκείνο το iPhone. Στο Android, η εφαρμογή αφαιρεί
-  την άδεια που επιτρέπει σε μια εφαρμογή να διαβάσει το διαφημιστικό αναγνωριστικό του τηλεφώνου,
-  οπότε στο Android 13 και νεότερο οι υπηρεσίες Google Play δεν το δίνουν στο Firebase Analytics.
-  Στο Android 12 και παλιότερο, οι υπηρεσίες Google Play το δίνουν σε εφαρμογές και χωρίς αυτή την
-  άδεια, και η εφαρμογή δεν λέει στο Firebase Analytics να μην το συλλέγει, οπότε το Analytics
-  μπορεί να το διαβάσει εκεί. Στα συμβάντα που έχει στείλει από τις 9 Νοεμβρίου 2026, όταν ξεκινά
-  το αντίγραφο στο BigQuery, δεν βρήκαμε κανένα, αλλά δεν μπορούμε να το αποκλείσουμε. Εμείς δεν
+  την άδεια που επιτρέπει σε μια εφαρμογή να διαβάσει το διαφημιστικό αναγνωριστικό του τηλεφώνου.
+  Η Google λέει ότι μια εφαρμογή φτιαγμένη για Android 13 ή νεότερο χωρίς αυτή την άδεια δεν
+  παίρνει διαφημιστικό αναγνωριστικό. Το RackUp είναι τέτοια εφαρμογή, οπότε σε κάθε έκδοση του
+  Android το Firebase Analytics δεν παίρνει κανένα από αυτό. Στα συμβάντα που έχει στείλει από τις
+  9 Νοεμβρίου 2026, όταν ξεκινά το αντίγραφο στο BigQuery, δεν βρήκαμε κανένα. Εμείς δεν
   διαβάζουμε ποτέ κανένα από τα δύο. Μια αναφορά σφάλματος περιέχει επίσης τα συμβάντα χρήσης που
-  κατέγραψε η εφαρμογή λίγο πριν από το σφάλμα, και πόση μνήμη και πόσο χώρο αποθήκευσης
-  χρησιμοποιούσε το τηλέφωνο. Η πολιτική αυτή δεν τα έλεγε πριν.</p>
+  κατέγραψε η εφαρμογή λίγο πριν από το σφάλμα και στοιχεία όπως πόση μνήμη και πόσο χώρο
+  αποθήκευσης χρησιμοποιούσε το τηλέφωνο, τη στάθμη της μπαταρίας και αν φόρτιζε, τον
+  προσανατολισμό της οθόνης και αν στο τηλέφωνο έχει γίνει root ή jailbreak.</p>
   <p>Δεν υπάρχουν διαφημίσεις μέσα στις εφαρμογές ούτε παρακολούθηση σε εφαρμογές άλλων εταιρειών,
   και εμείς δεν διαβάζουμε ούτε χρησιμοποιούμε κανένα διαφημιστικό αναγνωριστικό. Δεν πουλάμε
   δεδομένα. Από την έκδοση 2.1.0
