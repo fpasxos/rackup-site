@@ -1,5 +1,11 @@
-RackUp Privacy Policy Effective date: 1 December 2026 · Applies to the RackUp apps for Android and
-iPhone (com.rackup.app) What changed on 1 December 2026. The apps did not change and collect nothing
+RackUp Privacy Policy Effective date: 3 December 2026 · Applies to the RackUp apps for Android and
+iPhone (com.rackup.app) What changed on 3 December 2026. The apps did not change and collect nothing
+new, but we have set how long we keep two things. Until now this policy said that we keep the copy
+of the analytics events in BigQuery, and the emails you send us, until we delete them. Now BigQuery
+deletes each day's copy automatically once it has been kept for 14 months, and we keep emails for 2
+years after the last message in the conversation, and then delete them. We say so under Where your
+data is stored, and who processes it, How long we keep it and What survives deletion, and in the
+summary in Greek too. What changed on 1 December 2026. The apps did not change and collect nothing
 new, but this policy left out five things the apps and we already do. First, under App usage
 analytics: the iPhone app's Firebase Analytics collects your iPhone's identifier for vendor, and we
 say why Firebase Analytics gets no advertising ID on Android. We correct What we do not do to match.
@@ -949,24 +955,24 @@ emails in that mailbox for us: it reads the start of each one, opens the whole e
 does not show what you are asking, and writes us one line with your first name, or your hall's name,
 and what you want. It only reads, and never replies to, deletes or changes an email. So Anthropic,
 like Google, processes your emails for us as a service provider. We use them only to answer you and
-to keep a record of what we did, for example after a request about your rights. We have not set a
-fixed period for them: they stay until we delete them, and deleting your account does not delete
-them, so tell us if you want them deleted too. So our database, our server-side jobs, your profile
-photo and the copy of the analytics events in BigQuery are in the European Union, but your sign-in
-details are in the United States. Crashlytics, Analytics, Cloud Messaging and App Check are global
-Google services and, like our server logs, what they handle may be processed or stored anywhere
-Google has facilities, including outside the European Economic Area. So may installation IDs: for a
-service that does not let us choose a location, Firebase's privacy page says that Firebase may
-process and store data anywhere Google or its agents maintain facilities. When your data is
-processed outside the European Economic Area, it is protected in one of two ways. In the United
-States, by the EU-U.S. Data Privacy Framework: the European Commission has decided that personal
-data sent to companies certified under it is adequately protected, and Google LLC is certified. In
-any other country whose protection the Commission has not found adequate, and in the United States
-should the framework stop applying, by the European Commission's standard contractual clauses, which
-are part of Google's data processing terms: the Cloud Data Processing Addendum for Authentication,
-Firestore, Cloud Storage, Cloud Functions, Cloud Logging, App Check and BigQuery, the Firebase Data
-Processing and Security Terms for Crashlytics and Cloud Messaging, and the Google Ads Data
-Processing Terms for Analytics. Google's documentation for all of this is at
+to keep a record of what we did, for example after a request about your rights. We keep them for 2
+years after the last message in the conversation, and then delete them. Deleting your account does
+not delete them, so tell us if you want them deleted sooner. So our database, our server-side jobs,
+your profile photo and the copy of the analytics events in BigQuery are in the European Union, but
+your sign-in details are in the United States. Crashlytics, Analytics, Cloud Messaging and App Check
+are global Google services and, like our server logs, what they handle may be processed or stored
+anywhere Google has facilities, including outside the European Economic Area. So may installation
+IDs: for a service that does not let us choose a location, Firebase's privacy page says that
+Firebase may process and store data anywhere Google or its agents maintain facilities. When your
+data is processed outside the European Economic Area, it is protected in one of two ways. In the
+United States, by the EU-U.S. Data Privacy Framework: the European Commission has decided that
+personal data sent to companies certified under it is adequately protected, and Google LLC is
+certified. In any other country whose protection the Commission has not found adequate, and in the
+United States should the framework stop applying, by the European Commission's standard contractual
+clauses, which are part of Google's data processing terms: the Cloud Data Processing Addendum for
+Authentication, Firestore, Cloud Storage, Cloud Functions, Cloud Logging, App Check and BigQuery,
+the Firebase Data Processing and Security Terms for Crashlytics and Cloud Messaging, and the Google
+Ads Data Processing Terms for Analytics. Google's documentation for all of this is at
 firebase.google.com/support/privacy. On iPhone, two of Apple's services also handle your data. If
 you choose Sign in with Apple, Apple signs you in with your Apple Account and gives us your name, if
 you share it, and your email address or a private relay address that forwards to it. Apple handles
@@ -1041,48 +1047,49 @@ by Google until they are deleted. We do not delete them, and deleting your accou
 them either. Google deletes one once the app has not been used on that phone for 270 days, its
 current limit, and says that the data tied to a deleted ID is removed from its live and backup
 systems within 180 days. Crashlytics keeps the ones in crash reports for 90 days before it starts
-removing them. The copy of analytics events in BigQuery: kept until we delete it. We have set no
-expiry for it, and after we delete something there, BigQuery can still restore it for up to 14 days.
+removing them. The copy of analytics events in BigQuery: each day's copy is kept for 14 months, and
+then BigQuery deletes it automatically. After that, BigQuery can still restore it for up to 14 days.
 Like the events themselves, it is not linked to your account, so deleting your account does not
 delete your events there. What the app keeps on your phone: until you clear the app's data or remove
-the app, as described under Where your data is stored, and who processes it. Emails to us: until we
-delete them. There is no fixed period yet. Erasure records: when an account is erased we keep one
-small record holding the user id, a status, timestamps and the names of the steps that ran. It holds
-no name, no email, no photo and no message text. It is our evidence that the erasure happened, and
-no app can read it. Deleting your account In the app: Profile → Settings → Delete account → Yes,
-delete everything. If it has been a while since you signed in, Firebase will ask you to sign out and
-sign back in first. If you signed in with Apple, the app also asks Apple to revoke RackUp's access
-to your Apple Account. Without the app: email rackupbilliard@gmail.com from your registered address
-with the subject "Account deletion request" and we will do it for you. What deletion removes Your
-sign-in account is deleted immediately. That automatically starts a server-side job which removes:
-your profile record, and with it your name, email, category, country, city, usual hall, games, photo
-link and player search setting; your player card, and your place on the players' list in Rankings;
-your joins of hall ladders, with how many of your games counted, your place on every hall's ladder
-board, this season's and the last, your ladder badges, and every mention of you in our server's
-record for each ladder; the guests' copies of the open games you posted; your profile photo file in
-Cloud Storage; your notification tokens, notification preferences, activity feed, saved searches,
-starred venues, weekly schedule and blocked list; the day and time of the last city alert we sent
-you, and of the last notice from a starred hall that a place is free again; the records that keep
-the notifications about your new matches, direct challenges and invitations to games at the table,
-and your "No answer yet" notices, to a few a day; the record that keeps each of your invites to at
-most 10 friends at a time and 5 pushes; the records that keep your ladder pushes to a few a week,
-and the board updates that your joins and player card start to 6 a day; the count of the games you
-have played with a confirmed score; your follows of other players, and other players' follows of
-you; the ratings other players gave you; every match you hosted and every open challenge you posted,
-along with the requests other players made to join them; every join request and challenge claim you
-made on someone else's post; your looking-for-a-game post, if you have one; every direct challenge,
-and every invitation to a game at the table, you sent or received; the invites you made, and your
-joins through other players' invites; every quick message you sent or received, in any match, your
-read marks, and any record that you reached a match's limit of quick messages; the notifications in
-other players' activity feeds that name you, such as the one telling a host you asked to join their
-match; your venue check-ins; your feedback messages; the abuse reports you filed about other people.
-The job normally finishes within moments. If a step fails, a scheduled task retries the remaining
-steps every six hours until they are done. What survives deletion, and why We would rather be exact
-here than reassuring, so please read this part. Matches you only joined stay on the host's record.
-The post belongs to the other player, so we do not destroy it. It keeps the display name, category
-and user id you had at the time. Your photo file is deleted, so the picture stops loading. If you
-want your name removed from those records too, email us and we will do it. Ratings you wrote about
-other players stay, because they are the other player's reputation and that player did not ask for
+the app, as described under Where your data is stored, and who processes it. Emails to us: for 2
+years after the last message in the conversation, and then we delete them. Erasure records: when an
+account is erased we keep one small record holding the user id, a status, timestamps and the names
+of the steps that ran. It holds no name, no email, no photo and no message text. It is our evidence
+that the erasure happened, and no app can read it. Deleting your account In the app: Profile →
+Settings → Delete account → Yes, delete everything. If it has been a while since you signed in,
+Firebase will ask you to sign out and sign back in first. If you signed in with Apple, the app also
+asks Apple to revoke RackUp's access to your Apple Account. Without the app: email
+rackupbilliard@gmail.com from your registered address with the subject "Account deletion request"
+and we will do it for you. What deletion removes Your sign-in account is deleted immediately. That
+automatically starts a server-side job which removes: your profile record, and with it your name,
+email, category, country, city, usual hall, games, photo link and player search setting; your player
+card, and your place on the players' list in Rankings; your joins of hall ladders, with how many of
+your games counted, your place on every hall's ladder board, this season's and the last, your ladder
+badges, and every mention of you in our server's record for each ladder; the guests' copies of the
+open games you posted; your profile photo file in Cloud Storage; your notification tokens,
+notification preferences, activity feed, saved searches, starred venues, weekly schedule and blocked
+list; the day and time of the last city alert we sent you, and of the last notice from a starred
+hall that a place is free again; the records that keep the notifications about your new matches,
+direct challenges and invitations to games at the table, and your "No answer yet" notices, to a few
+a day; the record that keeps each of your invites to at most 10 friends at a time and 5 pushes; the
+records that keep your ladder pushes to a few a week, and the board updates that your joins and
+player card start to 6 a day; the count of the games you have played with a confirmed score; your
+follows of other players, and other players' follows of you; the ratings other players gave you;
+every match you hosted and every open challenge you posted, along with the requests other players
+made to join them; every join request and challenge claim you made on someone else's post; your
+looking-for-a-game post, if you have one; every direct challenge, and every invitation to a game at
+the table, you sent or received; the invites you made, and your joins through other players'
+invites; every quick message you sent or received, in any match, your read marks, and any record
+that you reached a match's limit of quick messages; the notifications in other players' activity
+feeds that name you, such as the one telling a host you asked to join their match; your venue
+check-ins; your feedback messages; the abuse reports you filed about other people. The job normally
+finishes within moments. If a step fails, a scheduled task retries the remaining steps every six
+hours until they are done. What survives deletion, and why We would rather be exact here than
+reassuring, so please read this part. Matches you only joined stay on the host's record. The post
+belongs to the other player, so we do not destroy it. It keeps the display name, category and user
+id you had at the time. Your photo file is deleted, so the picture stops loading. If you want your
+name removed from those records too, email us and we will do it. Ratings you wrote about other
+players stay, because they are the other player's reputation and that player did not ask for
 anything. We sever the link to you: the author field is overwritten with the fixed value [erased],
 which is the same value for everyone, so your ratings cannot be picked out or grouped afterwards.
 Open challenges you claimed but did not host stay, with your name and id cleared, and the slot
@@ -1095,29 +1102,30 @@ After that, those copies are gone. Separately, Google removes a deleted account'
 from its own backup systems within 180 days. The Firebase installation ID of each phone you used the
 app on stays with Google until Google deletes it, as described under retention. The notification
 tokens we kept under your account, which were issued for the same installs, are deleted. Analytics
-events, and their copy in BigQuery, stay, because they are not linked to your account. How long they
-are kept is under How long we keep it. Server logs may contain your user id for a bounded period.
-Emails you sent us stay in our mailbox until we delete them, as described under Where your data is
-stored, and who processes it. Tell us if you want them deleted too. What the app keeps on your phone
-stays there until you clear the app's data or remove the app. We do not claim that deleting your
-account erases every trace of you everywhere. The list above is what remains. Your rights (GDPR) If
-you are in the EU or the EEA you have the following rights over your personal data, and we will
-honour them all: Access: ask us for a copy of the personal data we hold about you. Rectification:
-have inaccurate data corrected. You can edit your name, category, city, the games you play and your
-photo in the app yourself, and change or remove your usual hall in Settings, under Your home venue.
-Erasure: have your data deleted, as described above. Portability: receive your data in a structured,
-machine readable format, or have us send it to another controller where that is technically
-feasible. Objection: object to processing we carry out on the basis of legitimate interests,
-including the analytics and crash reporting described above. Restriction: ask us to stop processing
-your data while a dispute about it is resolved. Withdraw consent: turn off the location permission,
-on either app, at any time, without affecting anything we did before you did so. You can also turn
-notifications off at any time, in Settings or in your device's settings. To exercise any of these,
-email rackupbilliard@gmail.com from the address on your account. We reply within one month, as the
-GDPR requires. There is no charge. If you are unhappy with how we have handled your data, you can
-complain to the supervisory authority in the EU country where you live. In Greece that is the
-Hellenic Data Protection Authority, at dpa.gr, and in Cyprus the Office of the Commissioner for
-Personal Data Protection, at gov.cy/dataprotection. Wherever you live, you can also complain to the
-Hellenic authority, which oversees RackUp. Children RackUp is not directed at children. The app
+events, and their copy in BigQuery, stay, because they are not linked to your account. The copy in
+BigQuery is kept for 14 months, and how long the events themselves are kept is under How long we
+keep it. Server logs may contain your user id for a bounded period. Emails you sent us stay in our
+mailbox for 2 years after the last message in the conversation, as described under Where your data
+is stored, and who processes it. Tell us if you want them deleted sooner. What the app keeps on your
+phone stays there until you clear the app's data or remove the app. We do not claim that deleting
+your account erases every trace of you everywhere. The list above is what remains. Your rights
+(GDPR) If you are in the EU or the EEA you have the following rights over your personal data, and we
+will honour them all: Access: ask us for a copy of the personal data we hold about you.
+Rectification: have inaccurate data corrected. You can edit your name, category, city, the games you
+play and your photo in the app yourself, and change or remove your usual hall in Settings, under
+Your home venue. Erasure: have your data deleted, as described above. Portability: receive your data
+in a structured, machine readable format, or have us send it to another controller where that is
+technically feasible. Objection: object to processing we carry out on the basis of legitimate
+interests, including the analytics and crash reporting described above. Restriction: ask us to stop
+processing your data while a dispute about it is resolved. Withdraw consent: turn off the location
+permission, on either app, at any time, without affecting anything we did before you did so. You can
+also turn notifications off at any time, in Settings or in your device's settings. To exercise any
+of these, email rackupbilliard@gmail.com from the address on your account. We reply within one
+month, as the GDPR requires. There is no charge. If you are unhappy with how we have handled your
+data, you can complain to the supervisory authority in the EU country where you live. In Greece that
+is the Hellenic Data Protection Authority, at dpa.gr, and in Cyprus the Office of the Commissioner
+for Personal Data Protection, at gov.cy/dataprotection. Wherever you live, you can also complain to
+the Hellenic authority, which oversees RackUp. Children RackUp is not directed at children. The app
 arranges meetings between adults at billiard halls, and we do not knowingly collect data from
 children under 16. There is no age verification in the app. If you believe a child has created an
 account, email us and we will remove it. Security All traffic between the apps and Firebase is
@@ -1129,10 +1137,12 @@ Android app additionally verifies itself with Firebase App Check. We are a small
 pretend to be immune to every risk, but if a breach affects your personal data we will notify the
 Hellenic Data Protection Authority and, where the law requires it, you. Changes to this policy If
 this policy changes, the new version is published at this address with a new effective date, and we
-say at the top what changed. This version, dated 1 December 2026, adds five things the apps and we
+say at the top what changed. This version, dated 3 December 2026, says that we keep the copy of
+analytics events in BigQuery for 14 months and the emails you send us for 2 years after the last
+message, and supersedes the version dated 1 December 2026, which added five things the apps and we
 already do: the identifier for vendor that Firebase Analytics collects on iPhone and why it gets no
 advertising ID on Android, the daily copy of analytics events in BigQuery, what a crash report
-carries, what the app keeps on your phone and the emails you send us, and supersedes the version
+carries, what the app keeps on your phone and the emails you send us, and superseded the version
 dated 30 November 2026, which added hall ladders, from version 2.5.0 of the apps: what a hall's
 board shows and to whom, the numbers only you see, how long boards and badges are kept, what our
 server keeps to build them, the ladder pushes and the record that limits them, two analytics events
@@ -1262,18 +1272,18 @@ service) λαμβάνει κάθε ειδοποίηση που στέλνουμ�
 (IDFV), που εξηγούμε παρακάτω, από τα iPhone, το μοντέλο, το λειτουργικό σύστημα, τη γλώσσα και τη
 ζώνη ώρας του τηλεφώνου, από πού ήρθε η εγκατάσταση και την κατά προσέγγιση περιοχή, έως την πόλη,
 που βγάζει το Analytics από τη διεύθυνση IP. Δεν έχει αναγνωριστικό χρήστη, όνομα ή email. Το
-διαβάζουμε μόνο εμείς, και μόνο ως συνολικούς αριθμούς. Το κρατάμε ώσπου να το διαγράψουμε, χωρίς
-ορισμένη λήξη, και αφού διαγράψουμε κάτι εκεί, το BigQuery μπορεί να το επαναφέρει για έως 14
-ημέρες. Όπως και τα ίδια τα συμβάντα, δεν συνδέεται με τον λογαριασμό σου, οπότε η διαγραφή του
-λογαριασμού σου δεν σβήνει τα συμβάντα σου εκεί. Στο τηλέφωνό σου. Για να ανοίγει γρήγορα και να
-δουλεύει και χωρίς σύνδεση, η εφαρμογή κρατά μερικά δεδομένα στον δικό της χώρο στο τηλέφωνό σου:
-ένα αντίγραφο των εγγραφών που έχει διαβάσει από τη βάση μας, όπως το προφίλ σου, τα ματς, τη ροή
-δραστηριότητας και τα γρήγορα μηνύματα, έως 100 MB· τις ρυθμίσεις σου και μικρές σημειώσεις για όσα
-σου έχει ήδη δείξει, όπως τις οθόνες γνωριμίας της πρώτης εκκίνησης· την τελευταία πρόσκληση που
-έφτιαξες για κάθε αίθουσα· τις φωτογραφίες προφίλ που έχει φορτώσει· και, στο Android, τις κάρτες
-της Κατάταξης που μοιράστηκες και, από την έκδοση 2.5.0, την κάρτα μιας σεζόν που κέρδισες στη σκάλα
-μιας αίθουσας, αν τη μοιράστηκες. Οι βιβλιοθήκες του Firebase κρατούν επίσης εκεί όσα χρειάζονται,
-όπως τη σύνδεσή σου ώσπου να αποσυνδεθείς. Η αποσύνδεση σβήνει το αναγνωριστικό ειδοποιήσεων του
+διαβάζουμε μόνο εμείς, και μόνο ως συνολικούς αριθμούς. Το αντίγραφο κάθε ημέρας το κρατάμε 14 μήνες
+και μετά το BigQuery το σβήνει αυτόματα, αλλά μπορεί ακόμη να το επαναφέρει για έως 14 ημέρες. Όπως
+και τα ίδια τα συμβάντα, δεν συνδέεται με τον λογαριασμό σου, οπότε η διαγραφή του λογαριασμού σου
+δεν σβήνει τα συμβάντα σου εκεί. Στο τηλέφωνό σου. Για να ανοίγει γρήγορα και να δουλεύει και χωρίς
+σύνδεση, η εφαρμογή κρατά μερικά δεδομένα στον δικό της χώρο στο τηλέφωνό σου: ένα αντίγραφο των
+εγγραφών που έχει διαβάσει από τη βάση μας, όπως το προφίλ σου, τα ματς, τη ροή δραστηριότητας και
+τα γρήγορα μηνύματα, έως 100 MB· τις ρυθμίσεις σου και μικρές σημειώσεις για όσα σου έχει ήδη
+δείξει, όπως τις οθόνες γνωριμίας της πρώτης εκκίνησης· την τελευταία πρόσκληση που έφτιαξες για
+κάθε αίθουσα· τις φωτογραφίες προφίλ που έχει φορτώσει· και, στο Android, τις κάρτες της Κατάταξης
+που μοιράστηκες και, από την έκδοση 2.5.0, την κάρτα μιας σεζόν που κέρδισες στη σκάλα μιας
+αίθουσας, αν τη μοιράστηκες. Οι βιβλιοθήκες του Firebase κρατούν επίσης εκεί όσα χρειάζονται, όπως
+τη σύνδεσή σου ώσπου να αποσυνδεθείς. Η αποσύνδεση σβήνει το αναγνωριστικό ειδοποιήσεων του
 τηλεφώνου και τελειώνει μια επίσκεψη σε άλλη χώρα, αλλά αφήνει στο τηλέφωνο το αντίγραφο των
 εγγραφών μας, τις φωτογραφίες, τις κάρτες και τις προσκλήσεις σου, και οι ειδοποιήσεις που έχουν ήδη
 εμφανιστεί μένουν ώσπου να τις καθαρίσεις. Όλα αυτά φεύγουν όταν σβήσεις τα δεδομένα της εφαρμογής ή
@@ -1293,114 +1303,115 @@ service) λαμβάνει κάθε ειδοποίηση που στέλνουμ�
 κάποιο email. Έτσι και η Anthropic, όπως η Google, επεξεργάζεται τα email σου για εμάς, ως πάροχος
 υπηρεσιών. Τα χρησιμοποιούμε μόνο για να σου απαντήσουμε και για να έχουμε καταγραφή του τι κάναμε,
 για παράδειγμα μετά από ένα αίτημα για τα δικαιώματά σου. Νομική βάση είναι το έννομο συμφέρον μας
-να σου απαντάμε και, όταν μας γράφεις για τα δικαιώματά σου, η νομική μας υποχρέωση. Δεν έχουμε
-ορίσει συγκεκριμένο διάστημα: μένουν ώσπου να τα διαγράψουμε, και η διαγραφή του λογαριασμού σου δεν
-τα σβήνει, οπότε πες μας αν θέλεις να σβηστούν κι αυτά. Το email σου είναι ιδιωτικό. Το όνομα, η
-κατηγορία και η φωτογραφία σου εμφανίζονται στα ματς που δημοσιεύεις ή στα οποία συμμετέχεις, όταν
-δηλώνεις ότι ψάχνεις παιχνίδι, και στην κάρτα παίκτη σου, μαζί με τη χώρα και την πόλη σου, την
-αίθουσα όπου παίζεις συνήθως και τι παίζεις. Την κάρτα σου τη βλέπουν όσοι έχουν λογαριασμό, και
-μπορούν να σε βρουν με το όνομά σου, εκτός αν κλείσεις το «Να με βρίσκουν στην αναζήτηση» στις
-Ρυθμίσεις. Την αίθουσα όπου παίζεις συνήθως την αλλάζεις ή τη βγάζεις από τις Ρυθμίσεις, στο «Η
-λέσχη σου». Όλα αυτά τα βλέπουν μόνο όσοι έχουν συνδεθεί στην εφαρμογή, με μία εξαίρεση: όποιος έχει
-τον σύνδεσμο της φωτογραφίας σου μπορεί να την ανοίξει και χωρίς σύνδεση. Από την έκδοση 2.3.0 της
-εφαρμογής, τα ανοιχτά ματς σου και τις δηλώσεις σου ότι ψάχνεις παιχνίδι, μαζί με το όνομα, την
-κατηγορία και τη φωτογραφία σου, τα βλέπουν και οι επισκέπτες, δηλαδή όσοι ρίχνουν μια ματιά στην
-εφαρμογή χωρίς λογαριασμό. Την κάρτα σου δεν τη βλέπουν, ούτε όσα γράφεις σε σημείωση: η εφαρμογή
-δείχνει τη σημείωση ενός ματς ή μιας πρόκλησης, και τη σημείωση μιας ακύρωσης, μόνο σε παίκτες με
-λογαριασμό. Οι εκδόσεις 2.3.0 έως 2.3.2 διάβαζαν τα ίδια τα ματς και τις προκλήσεις και έκρυβαν τη
-σημείωση στην οθόνη. Από την έκδοση 2.3.3, η εφαρμογή δείχνει στον επισκέπτη μόνο αντίγραφα των
-ανοιχτών ματς και προκλήσεων, που τα κρατά ο διακομιστής μας χωρίς σημείωση, σημείωση ακύρωσης,
-αντίπαλο, σκορ ή απουσία. Ένα αντίγραφο σβήνεται μόλις κάποιος πάρει το ματς ή την πρόκληση, μόλις
-ακυρωθεί ή διαγραφεί, και όταν ο διοργανωτής διαγράψει τον λογαριασμό του. Αλλιώς, το αντίγραφο ενός
-ματς σβήνεται μέσα σε περίπου μία ώρα αφού περάσουν δύο ώρες από την έναρξή του, και το αντίγραφο
-μιας πρόκλησης μέσα σε περίπου μία ώρα αφού συμπληρώσει 24 ώρες ή περάσουν δύο ώρες από την ώρα της.
-Από τις 20 Οκτωβρίου 2026, οι κανόνες ασφαλείας της βάσης μας δεν επιτρέπουν στον επισκέπτη να
-διαβάσει κανένα ματς και καμία πρόκληση, ούτε αν τα ζητήσει απευθείας από τη βάση, οπότε δεν φτάνει
-σε καμία σημείωση, και οι εκδόσεις 2.3.0 έως 2.3.2 δεν δείχνουν πια ματς στον επισκέπτη. Στη βάση
-μας, ο επισκέπτης μπορεί να διαβάσει μόνο τα αντίγραφα των ανοιχτών ματς και προκλήσεων, τις
-δηλώσεις ότι ψάχνει κάποιος παιχνίδι, τις αίθουσες, όσα γράφουμε παρακάτω για τα ματς που βρήκαν
-αντίπαλο, και ρυθμίσεις και λίστες χωρίς προσωπικά δεδομένα, όπως τις χώρες και τις πόλεις της
-εφαρμογής και τη λίστα των αιθουσών στην Κατάταξη. Από την έκδοση 2.3.0 της εφαρμογής, μπορείς να
-ρίξεις μια ματιά πριν φτιάξεις λογαριασμό, με το «Ρίξε πρώτα μια ματιά» στην πρώτη οθόνη. Οι
-προηγούμενες εκδόσεις δεν έχουν λειτουργία επισκέπτη. Τότε η εφαρμογή συνδέεται ανώνυμα στο Firebase
-Authentication και παίρνει ένα τυχαίο αναγνωριστικό επισκέπτη, χωρίς όνομα, email, κωδικό ή προφίλ.
-Ως επισκέπτης βλέπεις τα ανοιχτά ματς, τις σελίδες τους και τις αίθουσες, αλλά όχι τις σημειώσεις
-των διοργανωτών. Στη σελίδα ενός ματς, αντί για τη σημείωση, βλέπεις «Η σημείωση του διοργανωτή
-είναι για παίκτες με λογαριασμό». Για να δημοσιεύσεις, να ζητήσεις να μπεις σε ματς, να αποκλείσεις
-παίκτη ή να λαμβάνεις ειδοποιήσεις χρειάζεσαι λογαριασμό. Μπορείς όμως να κάνεις αναφορά για έναν
-παίκτη από τη σελίδα ενός ματς, από μια δήλωση ότι ψάχνει παιχνίδι ή από μια πρόκληση, και η αναφορά
-κρατά το αναγνωριστικό επισκέπτη στη θέση του αναγνωριστικού χρήστη. Μπορείς επίσης να μας στείλεις
-σχόλια από την εφαρμογή, που κρατούν κι αυτά το αναγνωριστικό επισκέπτη στη θέση του αναγνωριστικού
-χρήστη. Για τον επισκέπτη δεν κρατάμε προφίλ, κάρτα παίκτη ούτε αναγνωριστικό ειδοποιήσεων. Το
-Firebase Analytics καταγράφει ότι διάλεξες να ρίξεις μια ματιά, χωρίς καμία άλλη λεπτομέρεια. Όταν
-φτιάξεις λογαριασμό, αυτός έχει δικό του αναγνωριστικό. Το αναγνωριστικό επισκέπτη μένει στο
-Firebase Authentication μέχρι να το διαγράψουμε: προς το παρόν δεν σβήνεται αυτόματα, ούτε όταν
-φτιάξεις λογαριασμό. Ματς που βρήκαν αντίπαλο. Μετράμε τα ματς που βρήκαν αντίπαλο σε κάθε πόλη και
-αίθουσα, και δείχνουμε σε όλους όσοι χρησιμοποιούν την εφαρμογή, και στους επισκέπτες, αυτούς τους
-αριθμούς, τις ώρες με τα περισσότερα ματς, και την αίθουσα, το παιχνίδι, το race και την ώρα των
-πρόσφατων. Αυτές οι συνόψεις δεν περιέχουν ποτέ όνομα ή αναγνωριστικό χρήστη. Δίπλα στο όνομα του
-διοργανωτή στις δημοσιεύσεις του δείχνουμε πόσα ματς έχει παίξει με επιβεβαιωμένο σκορ, από τρία και
-πάνω. Όποιος ανοίγει ως επισκέπτης σύνδεσμο για ματς που βρήκε αντίπαλο βλέπει ότι έκλεισε και σε
-ποια αίθουσα, ποτέ ποιοι παίζουν. Κατάταξη. Από την έκδοση 2.4.7, η Κατάταξη δείχνει, για μία χώρα
-τη φορά, τις αίθουσες όπου παίζει ο κόσμος και τους παίκτες που παίζουν περισσότερο, στη θέση των
-μηνιαίων κατατάξεων του Προφίλ. Ο διακομιστής μας υπολογίζει τις δύο λίστες κάθε ώρα από τα ματς και
-τις προκλήσεις, και ένα ματς μετράει στη χώρα της αίθουσάς του. Για τις αίθουσες μετράνε τα ματς που
-παίχτηκαν με επιβεβαιωμένο σκορ τις τελευταίες 60 ημέρες και τα ανοιχτά ματς και οι ανοιχτές
-προκλήσεις των επόμενων 7 ημερών, όχι τα check-in, τα ακυρωμένα ματς ή τα παιχνίδια στο τραπέζι. Η
-λίστα των αιθουσών δεν αναφέρει κανέναν παίκτη ούτε πόσα ματς παίχτηκαν, και τη βλέπουν όλοι, και οι
-επισκέπτες. Η λίστα των παικτών κατατάσσει, έως 20 παίκτες, όσους έπαιξαν τα περισσότερα ματς με
-επιβεβαιωμένο σκορ τις τελευταίες 30 ημέρες, έως δύο την εβδομάδα με τον ίδιο αντίπαλο, ποτέ με βάση
-τις νίκες. Για κάθε παίκτη κρατά το αναγνωριστικό χρήστη, το όνομα, τη φωτογραφία, την κατηγορία και
-την πόλη του, όπως στην κάρτα παίκτη, τη θέση του, αν έπαιξε τις τελευταίες 7 ημέρες και, από 3 και
-πάνω, πόσα ματς έπαιξε και με πόσους αντιπάλους. Μπαίνουν μόνο όσοι εμφανίζονται στην αναζήτηση, και
-τη βλέπουν μόνο όσοι έχουν λογαριασμό. Αν κλείσεις το «Να με βρίσκουν στην αναζήτηση» ή διαγράψεις
-τον λογαριασμό σου, ο διακομιστής μας σε βγάζει αμέσως από τη λίστα. Σε μια κάρτα που βλέπεις μόνο
-εσύ, η εφαρμογή σού δείχνει τη θέση σου και πόσα ματς και αντιπάλους είχες, όπως τα υπολογίζει το
-τηλέφωνό σου. Από τη λίστα των αιθουσών μπορείς να μοιραστείς μια κάρτα για μια αίθουσα και, από την
-έκδοση 2.4.8, μια κάρτα με έως τρεις αίθουσες στην κορυφή της λίστας, με τη θέση και τις φλόγες
-τους. Τις φτιάχνει το τηλέφωνό σου χωρίς όνομα παίκτη και χωρίς να λένε πόσα ματς παίχτηκαν. Εμείς
-μαθαίνουμε μόνο ότι άνοιξες την κοινοποίηση, όχι τι έστειλες ή σε ποιον. Στο iPhone, για να σώσεις
-την κάρτα στις φωτογραφίες σου, το τηλέφωνο ζητά άδεια μόνο για να την προσθέσει, και η εφαρμογή δεν
-διαβάζει ποτέ τη βιβλιοθήκη σου. Σκάλα της αίθουσας. Από την έκδοση 2.5.0, κάθε αίθουσα έχει τη
-σκάλα της: έναν διαγωνισμό ανάμεσα στους παίκτες που μπαίνουν σε αυτήν, σε σεζόν των 4 εβδομάδων,
-από Δευτέρα έως Κυριακή, τοπική ώρα της αίθουσας. Μετράνε τα ματς που παίχτηκαν στην αίθουσα με
-επιβεβαιωμένο σκορ ανάμεσα σε δύο παίκτες της σκάλας, έως 3 την εβδομάδα για κάθε παίκτη και έως 2
-με τον ίδιο αντίπαλο, και η νίκη δίνει 3 βαθμούς, η ισοπαλία 2 και η ήττα 1. Ο διακομιστής μας
-υπολογίζει τις σκάλες κάθε ώρα, και νωρίτερα όταν μπαίνει ή βγαίνει κάποιος, από τα ματς,
-διαβάζοντας μόνο ποιοι έπαιξαν, πού, πότε και το σκορ, ποτέ όνομα ή σημείωση. Στη σκάλα μπαίνεις
-μόνο με λογαριασμό και μόνο όσο εμφανίζεσαι στην αναζήτηση, γιατί δείχνει το όνομά σου, και μπορείς
-να είσαι σε έως 3 σκάλες ταυτόχρονα. Για κάθε παίκτη που μπήκε, η σκάλα κρατά το αναγνωριστικό
-χρήστη, το όνομα, τη φωτογραφία και την κατηγορία του, όπως στην κάρτα παίκτη, και, μόλις μετρήσει
-ένα ματς του, τη θέση και τους βαθμούς του, ποτέ τις νίκες του ή πόσα ματς έπαιξε. Τη βλέπουν μόνο
-όσοι έχουν λογαριασμό, ποτέ οι επισκέπτες, και δεν τη δείχνει καμία σελίδα της ιστοσελίδας μας. Πόσα
-ματς σου μέτρησαν τη σεζόν και την εβδομάδα τα βλέπεις μόνο εσύ. Αν βγεις από τη σκάλα ή κλείσεις το
-«Να με βρίσκουν στην αναζήτηση», ο διακομιστής μας σε βγάζει από τη σκάλα της τρέχουσας σεζόν μέσα
-σε περίπου μία ώρα, και όσοι έπαιξαν μαζί σου κρατούν τους βαθμούς τους. Τα σκορ μιας σεζόν μετράνε
-ως τις 12:00 της Τρίτης μετά το τέλος της. Τότε η σκάλα της γίνεται οριστική και μένει όπως είναι,
-με όσους ήταν μέσα στο τέλος της, ως το τέλος της επόμενης σεζόν, και από αυτήν σε βγάζει μόνο η
-διαγραφή του λογαριασμού σου, όχι η έξοδος από τη σκάλα ή το κλείσιμο της αναζήτησης. Η οριστική
-σκάλα δείχνει επίσης ποιος κέρδισε τη σεζόν. Όποιος κερδίσει μια σεζόν παίρνει για 4 εβδομάδες το
-σήμα «Κέρδισε τη σκάλα» στην κάρτα παίκτη του, που το βλέπουν όσοι έχουν λογαριασμό. Ο διακομιστής
-μας κρατά κάθε σήμα σε ξεχωριστή εγγραφή, με την αίθουσα, τη σεζόν και πότε λήγει, που μπορεί να τη
-διαβάσει όποιος έχει λογαριασμό. Κρατά έως 5 σήματα για κάθε παίκτη, και ένα σήμα που έληξε μένει
-εκεί ώσπου ο παίκτης να κερδίσει άλλη σεζόν ή να διαγράψει τον λογαριασμό του. Ο νικητής μπορεί να
-μοιραστεί μια κάρτα με το δικό του όνομα, την αίθουσα και τις ημερομηνίες της σεζόν, που τη φτιάχνει
-το τηλέφωνό του. Για κάθε σκάλα, ο διακομιστής μας κρατά επίσης, σε εγγραφή που δεν διαβάζει καμία
-εφαρμογή, ποιοι μπήκαν σε αυτήν την τρέχουσα και την προηγούμενη σεζόν, ποια ματς του καθενός
-μέτρησαν, την τελευταία θέση του καθενός και ποιοι πληρούσαν τους όρους για να κερδίσουν την
-προηγούμενη σεζόν, και δεν κρατά παλιότερες σεζόν. Ο λογαριασμός με τον οποίο η Apple ελέγχει την
-εφαρμογή και οι αυτόματοι λογαριασμοί δοκιμών δεν μπαίνουν ποτέ σε σκάλα. Αν είσαι σε σκάλα, μπορεί
-να σου στείλουμε ειδοποίηση push όταν ξεκινά η σεζόν, όταν ανεβαίνεις θέση, ποτέ όταν πέφτεις, όταν
-αρχίζει η τελευταία εβδομάδα και όταν τελειώνει μια σεζόν. Αυτή στο τέλος της σεζόν λέει στον νικητή
-ότι κέρδισε, και στους άλλους ποιος κέρδισε, με το όνομά του, εκτός αν ο ένας έχει αποκλείσει τον
-άλλον. Οι ειδοποιήσεις αυτές δεν προσθέτουν τίποτα στη ροή δραστηριότητάς σου, ακολουθούν τον
-διακόπτη «Ενημερώσεις ματς» και φτάνουν μόνο σε τηλέφωνο με την έκδοση 2.5.0 ή νεότερη, μόνο από τις
-10:00 έως τις 21:30, τοπική ώρα της αίθουσας, και το πολύ μία την ημέρα και τρεις την εβδομάδα. Γι'
-αυτό ο διακομιστής μας κρατά στον λογαριασμό σου πότε σου έστειλε τέτοιες ειδοποιήσεις, και ό,τι
-είναι παλιότερο από 8 ημέρες βγαίνει από την εγγραφή όταν αυτή ενημερωθεί ξανά. Κρατά εκεί επίσης
-πότε οι συμμετοχές σου και οι αλλαγές στην κάρτα σου ενημέρωσαν τις σκάλες, ώστε να το κάνουν έως 6
-φορές την ημέρα, και ό,τι είναι παλιότερο από μία ημέρα βγαίνει με τον ίδιο τρόπο. Καμία εφαρμογή
-δεν διαβάζει αυτές τις εγγραφές. Κοινοποίηση ματς. Όταν μοιράζεσαι ένα ματς, η εφαρμογή δίνει στην
+να σου απαντάμε και, όταν μας γράφεις για τα δικαιώματά σου, η νομική μας υποχρέωση. Τα κρατάμε 2
+χρόνια μετά το τελευταίο μήνυμα της συνομιλίας και μετά τα διαγράφουμε. Η διαγραφή του λογαριασμού
+σου δεν τα σβήνει, οπότε πες μας αν θέλεις να σβηστούν νωρίτερα. Το email σου είναι ιδιωτικό. Το
+όνομα, η κατηγορία και η φωτογραφία σου εμφανίζονται στα ματς που δημοσιεύεις ή στα οποία
+συμμετέχεις, όταν δηλώνεις ότι ψάχνεις παιχνίδι, και στην κάρτα παίκτη σου, μαζί με τη χώρα και την
+πόλη σου, την αίθουσα όπου παίζεις συνήθως και τι παίζεις. Την κάρτα σου τη βλέπουν όσοι έχουν
+λογαριασμό, και μπορούν να σε βρουν με το όνομά σου, εκτός αν κλείσεις το «Να με βρίσκουν στην
+αναζήτηση» στις Ρυθμίσεις. Την αίθουσα όπου παίζεις συνήθως την αλλάζεις ή τη βγάζεις από τις
+Ρυθμίσεις, στο «Η λέσχη σου». Όλα αυτά τα βλέπουν μόνο όσοι έχουν συνδεθεί στην εφαρμογή, με μία
+εξαίρεση: όποιος έχει τον σύνδεσμο της φωτογραφίας σου μπορεί να την ανοίξει και χωρίς σύνδεση. Από
+την έκδοση 2.3.0 της εφαρμογής, τα ανοιχτά ματς σου και τις δηλώσεις σου ότι ψάχνεις παιχνίδι, μαζί
+με το όνομα, την κατηγορία και τη φωτογραφία σου, τα βλέπουν και οι επισκέπτες, δηλαδή όσοι ρίχνουν
+μια ματιά στην εφαρμογή χωρίς λογαριασμό. Την κάρτα σου δεν τη βλέπουν, ούτε όσα γράφεις σε
+σημείωση: η εφαρμογή δείχνει τη σημείωση ενός ματς ή μιας πρόκλησης, και τη σημείωση μιας ακύρωσης,
+μόνο σε παίκτες με λογαριασμό. Οι εκδόσεις 2.3.0 έως 2.3.2 διάβαζαν τα ίδια τα ματς και τις
+προκλήσεις και έκρυβαν τη σημείωση στην οθόνη. Από την έκδοση 2.3.3, η εφαρμογή δείχνει στον
+επισκέπτη μόνο αντίγραφα των ανοιχτών ματς και προκλήσεων, που τα κρατά ο διακομιστής μας χωρίς
+σημείωση, σημείωση ακύρωσης, αντίπαλο, σκορ ή απουσία. Ένα αντίγραφο σβήνεται μόλις κάποιος πάρει το
+ματς ή την πρόκληση, μόλις ακυρωθεί ή διαγραφεί, και όταν ο διοργανωτής διαγράψει τον λογαριασμό
+του. Αλλιώς, το αντίγραφο ενός ματς σβήνεται μέσα σε περίπου μία ώρα αφού περάσουν δύο ώρες από την
+έναρξή του, και το αντίγραφο μιας πρόκλησης μέσα σε περίπου μία ώρα αφού συμπληρώσει 24 ώρες ή
+περάσουν δύο ώρες από την ώρα της. Από τις 20 Οκτωβρίου 2026, οι κανόνες ασφαλείας της βάσης μας δεν
+επιτρέπουν στον επισκέπτη να διαβάσει κανένα ματς και καμία πρόκληση, ούτε αν τα ζητήσει απευθείας
+από τη βάση, οπότε δεν φτάνει σε καμία σημείωση, και οι εκδόσεις 2.3.0 έως 2.3.2 δεν δείχνουν πια
+ματς στον επισκέπτη. Στη βάση μας, ο επισκέπτης μπορεί να διαβάσει μόνο τα αντίγραφα των ανοιχτών
+ματς και προκλήσεων, τις δηλώσεις ότι ψάχνει κάποιος παιχνίδι, τις αίθουσες, όσα γράφουμε παρακάτω
+για τα ματς που βρήκαν αντίπαλο, και ρυθμίσεις και λίστες χωρίς προσωπικά δεδομένα, όπως τις χώρες
+και τις πόλεις της εφαρμογής και τη λίστα των αιθουσών στην Κατάταξη. Από την έκδοση 2.3.0 της
+εφαρμογής, μπορείς να ρίξεις μια ματιά πριν φτιάξεις λογαριασμό, με το «Ρίξε πρώτα μια ματιά» στην
+πρώτη οθόνη. Οι προηγούμενες εκδόσεις δεν έχουν λειτουργία επισκέπτη. Τότε η εφαρμογή συνδέεται
+ανώνυμα στο Firebase Authentication και παίρνει ένα τυχαίο αναγνωριστικό επισκέπτη, χωρίς όνομα,
+email, κωδικό ή προφίλ. Ως επισκέπτης βλέπεις τα ανοιχτά ματς, τις σελίδες τους και τις αίθουσες,
+αλλά όχι τις σημειώσεις των διοργανωτών. Στη σελίδα ενός ματς, αντί για τη σημείωση, βλέπεις «Η
+σημείωση του διοργανωτή είναι για παίκτες με λογαριασμό». Για να δημοσιεύσεις, να ζητήσεις να μπεις
+σε ματς, να αποκλείσεις παίκτη ή να λαμβάνεις ειδοποιήσεις χρειάζεσαι λογαριασμό. Μπορείς όμως να
+κάνεις αναφορά για έναν παίκτη από τη σελίδα ενός ματς, από μια δήλωση ότι ψάχνει παιχνίδι ή από μια
+πρόκληση, και η αναφορά κρατά το αναγνωριστικό επισκέπτη στη θέση του αναγνωριστικού χρήστη. Μπορείς
+επίσης να μας στείλεις σχόλια από την εφαρμογή, που κρατούν κι αυτά το αναγνωριστικό επισκέπτη στη
+θέση του αναγνωριστικού χρήστη. Για τον επισκέπτη δεν κρατάμε προφίλ, κάρτα παίκτη ούτε
+αναγνωριστικό ειδοποιήσεων. Το Firebase Analytics καταγράφει ότι διάλεξες να ρίξεις μια ματιά, χωρίς
+καμία άλλη λεπτομέρεια. Όταν φτιάξεις λογαριασμό, αυτός έχει δικό του αναγνωριστικό. Το
+αναγνωριστικό επισκέπτη μένει στο Firebase Authentication μέχρι να το διαγράψουμε: προς το παρόν δεν
+σβήνεται αυτόματα, ούτε όταν φτιάξεις λογαριασμό. Ματς που βρήκαν αντίπαλο. Μετράμε τα ματς που
+βρήκαν αντίπαλο σε κάθε πόλη και αίθουσα, και δείχνουμε σε όλους όσοι χρησιμοποιούν την εφαρμογή,
+και στους επισκέπτες, αυτούς τους αριθμούς, τις ώρες με τα περισσότερα ματς, και την αίθουσα, το
+παιχνίδι, το race και την ώρα των πρόσφατων. Αυτές οι συνόψεις δεν περιέχουν ποτέ όνομα ή
+αναγνωριστικό χρήστη. Δίπλα στο όνομα του διοργανωτή στις δημοσιεύσεις του δείχνουμε πόσα ματς έχει
+παίξει με επιβεβαιωμένο σκορ, από τρία και πάνω. Όποιος ανοίγει ως επισκέπτης σύνδεσμο για ματς που
+βρήκε αντίπαλο βλέπει ότι έκλεισε και σε ποια αίθουσα, ποτέ ποιοι παίζουν. Κατάταξη. Από την έκδοση
+2.4.7, η Κατάταξη δείχνει, για μία χώρα τη φορά, τις αίθουσες όπου παίζει ο κόσμος και τους παίκτες
+που παίζουν περισσότερο, στη θέση των μηνιαίων κατατάξεων του Προφίλ. Ο διακομιστής μας υπολογίζει
+τις δύο λίστες κάθε ώρα από τα ματς και τις προκλήσεις, και ένα ματς μετράει στη χώρα της αίθουσάς
+του. Για τις αίθουσες μετράνε τα ματς που παίχτηκαν με επιβεβαιωμένο σκορ τις τελευταίες 60 ημέρες
+και τα ανοιχτά ματς και οι ανοιχτές προκλήσεις των επόμενων 7 ημερών, όχι τα check-in, τα ακυρωμένα
+ματς ή τα παιχνίδια στο τραπέζι. Η λίστα των αιθουσών δεν αναφέρει κανέναν παίκτη ούτε πόσα ματς
+παίχτηκαν, και τη βλέπουν όλοι, και οι επισκέπτες. Η λίστα των παικτών κατατάσσει, έως 20 παίκτες,
+όσους έπαιξαν τα περισσότερα ματς με επιβεβαιωμένο σκορ τις τελευταίες 30 ημέρες, έως δύο την
+εβδομάδα με τον ίδιο αντίπαλο, ποτέ με βάση τις νίκες. Για κάθε παίκτη κρατά το αναγνωριστικό
+χρήστη, το όνομα, τη φωτογραφία, την κατηγορία και την πόλη του, όπως στην κάρτα παίκτη, τη θέση
+του, αν έπαιξε τις τελευταίες 7 ημέρες και, από 3 και πάνω, πόσα ματς έπαιξε και με πόσους
+αντιπάλους. Μπαίνουν μόνο όσοι εμφανίζονται στην αναζήτηση, και τη βλέπουν μόνο όσοι έχουν
+λογαριασμό. Αν κλείσεις το «Να με βρίσκουν στην αναζήτηση» ή διαγράψεις τον λογαριασμό σου, ο
+διακομιστής μας σε βγάζει αμέσως από τη λίστα. Σε μια κάρτα που βλέπεις μόνο εσύ, η εφαρμογή σού
+δείχνει τη θέση σου και πόσα ματς και αντιπάλους είχες, όπως τα υπολογίζει το τηλέφωνό σου. Από τη
+λίστα των αιθουσών μπορείς να μοιραστείς μια κάρτα για μια αίθουσα και, από την έκδοση 2.4.8, μια
+κάρτα με έως τρεις αίθουσες στην κορυφή της λίστας, με τη θέση και τις φλόγες τους. Τις φτιάχνει το
+τηλέφωνό σου χωρίς όνομα παίκτη και χωρίς να λένε πόσα ματς παίχτηκαν. Εμείς μαθαίνουμε μόνο ότι
+άνοιξες την κοινοποίηση, όχι τι έστειλες ή σε ποιον. Στο iPhone, για να σώσεις την κάρτα στις
+φωτογραφίες σου, το τηλέφωνο ζητά άδεια μόνο για να την προσθέσει, και η εφαρμογή δεν διαβάζει ποτέ
+τη βιβλιοθήκη σου. Σκάλα της αίθουσας. Από την έκδοση 2.5.0, κάθε αίθουσα έχει τη σκάλα της: έναν
+διαγωνισμό ανάμεσα στους παίκτες που μπαίνουν σε αυτήν, σε σεζόν των 4 εβδομάδων, από Δευτέρα έως
+Κυριακή, τοπική ώρα της αίθουσας. Μετράνε τα ματς που παίχτηκαν στην αίθουσα με επιβεβαιωμένο σκορ
+ανάμεσα σε δύο παίκτες της σκάλας, έως 3 την εβδομάδα για κάθε παίκτη και έως 2 με τον ίδιο
+αντίπαλο, και η νίκη δίνει 3 βαθμούς, η ισοπαλία 2 και η ήττα 1. Ο διακομιστής μας υπολογίζει τις
+σκάλες κάθε ώρα, και νωρίτερα όταν μπαίνει ή βγαίνει κάποιος, από τα ματς, διαβάζοντας μόνο ποιοι
+έπαιξαν, πού, πότε και το σκορ, ποτέ όνομα ή σημείωση. Στη σκάλα μπαίνεις μόνο με λογαριασμό και
+μόνο όσο εμφανίζεσαι στην αναζήτηση, γιατί δείχνει το όνομά σου, και μπορείς να είσαι σε έως 3
+σκάλες ταυτόχρονα. Για κάθε παίκτη που μπήκε, η σκάλα κρατά το αναγνωριστικό χρήστη, το όνομα, τη
+φωτογραφία και την κατηγορία του, όπως στην κάρτα παίκτη, και, μόλις μετρήσει ένα ματς του, τη θέση
+και τους βαθμούς του, ποτέ τις νίκες του ή πόσα ματς έπαιξε. Τη βλέπουν μόνο όσοι έχουν λογαριασμό,
+ποτέ οι επισκέπτες, και δεν τη δείχνει καμία σελίδα της ιστοσελίδας μας. Πόσα ματς σου μέτρησαν τη
+σεζόν και την εβδομάδα τα βλέπεις μόνο εσύ. Αν βγεις από τη σκάλα ή κλείσεις το «Να με βρίσκουν στην
+αναζήτηση», ο διακομιστής μας σε βγάζει από τη σκάλα της τρέχουσας σεζόν μέσα σε περίπου μία ώρα,
+και όσοι έπαιξαν μαζί σου κρατούν τους βαθμούς τους. Τα σκορ μιας σεζόν μετράνε ως τις 12:00 της
+Τρίτης μετά το τέλος της. Τότε η σκάλα της γίνεται οριστική και μένει όπως είναι, με όσους ήταν μέσα
+στο τέλος της, ως το τέλος της επόμενης σεζόν, και από αυτήν σε βγάζει μόνο η διαγραφή του
+λογαριασμού σου, όχι η έξοδος από τη σκάλα ή το κλείσιμο της αναζήτησης. Η οριστική σκάλα δείχνει
+επίσης ποιος κέρδισε τη σεζόν. Όποιος κερδίσει μια σεζόν παίρνει για 4 εβδομάδες το σήμα «Κέρδισε τη
+σκάλα» στην κάρτα παίκτη του, που το βλέπουν όσοι έχουν λογαριασμό. Ο διακομιστής μας κρατά κάθε
+σήμα σε ξεχωριστή εγγραφή, με την αίθουσα, τη σεζόν και πότε λήγει, που μπορεί να τη διαβάσει όποιος
+έχει λογαριασμό. Κρατά έως 5 σήματα για κάθε παίκτη, και ένα σήμα που έληξε μένει εκεί ώσπου ο
+παίκτης να κερδίσει άλλη σεζόν ή να διαγράψει τον λογαριασμό του. Ο νικητής μπορεί να μοιραστεί μια
+κάρτα με το δικό του όνομα, την αίθουσα και τις ημερομηνίες της σεζόν, που τη φτιάχνει το τηλέφωνό
+του. Για κάθε σκάλα, ο διακομιστής μας κρατά επίσης, σε εγγραφή που δεν διαβάζει καμία εφαρμογή,
+ποιοι μπήκαν σε αυτήν την τρέχουσα και την προηγούμενη σεζόν, ποια ματς του καθενός μέτρησαν, την
+τελευταία θέση του καθενός και ποιοι πληρούσαν τους όρους για να κερδίσουν την προηγούμενη σεζόν,
+και δεν κρατά παλιότερες σεζόν. Ο λογαριασμός με τον οποίο η Apple ελέγχει την εφαρμογή και οι
+αυτόματοι λογαριασμοί δοκιμών δεν μπαίνουν ποτέ σε σκάλα. Αν είσαι σε σκάλα, μπορεί να σου στείλουμε
+ειδοποίηση push όταν ξεκινά η σεζόν, όταν ανεβαίνεις θέση, ποτέ όταν πέφτεις, όταν αρχίζει η
+τελευταία εβδομάδα και όταν τελειώνει μια σεζόν. Αυτή στο τέλος της σεζόν λέει στον νικητή ότι
+κέρδισε, και στους άλλους ποιος κέρδισε, με το όνομά του, εκτός αν ο ένας έχει αποκλείσει τον άλλον.
+Οι ειδοποιήσεις αυτές δεν προσθέτουν τίποτα στη ροή δραστηριότητάς σου, ακολουθούν τον διακόπτη
+«Ενημερώσεις ματς» και φτάνουν μόνο σε τηλέφωνο με την έκδοση 2.5.0 ή νεότερη, μόνο από τις 10:00
+έως τις 21:30, τοπική ώρα της αίθουσας, και το πολύ μία την ημέρα και τρεις την εβδομάδα. Γι' αυτό ο
+διακομιστής μας κρατά στον λογαριασμό σου πότε σου έστειλε τέτοιες ειδοποιήσεις, και ό,τι είναι
+παλιότερο από 8 ημέρες βγαίνει από την εγγραφή όταν αυτή ενημερωθεί ξανά. Κρατά εκεί επίσης πότε οι
+συμμετοχές σου και οι αλλαγές στην κάρτα σου ενημέρωσαν τις σκάλες, ώστε να το κάνουν έως 6 φορές
+την ημέρα, και ό,τι είναι παλιότερο από μία ημέρα βγαίνει με τον ίδιο τρόπο. Καμία εφαρμογή δεν
+διαβάζει αυτές τις εγγραφές. Κοινοποίηση ματς. Όταν μοιράζεσαι ένα ματς, η εφαρμογή δίνει στην
 εφαρμογή που διαλέγεις ένα μήνυμα και έναν σύνδεσμο για την ιστοσελίδα μας. Από την έκδοση 2.4.8,
 ένας σύνδεσμος για τη σελίδα του ίδιου του ματς έχει επίσης το παιχνίδι, το race ή τους πόντους, αν
 υπάρχουν, την ημέρα και την ώρα στην αίθουσα και το αναγνωριστικό της αίθουσας, ώστε η σελίδα να τα

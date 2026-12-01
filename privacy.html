@@ -39,11 +39,18 @@
 <main id="main" class="container">
 <article class="prose">
   <h1>RackUp Privacy Policy</h1>
-  <p class="muted">Effective date: 1 December 2026 · Applies to the RackUp apps for Android
+  <p class="muted">Effective date: 3 December 2026 · Applies to the RackUp apps for Android
   and iPhone (<code>com.rackup.app</code>)</p>
   <p lang="el"><a href="#el">Στα Ελληνικά</a></p>
 
   <div class="card">
+    <p><strong>What changed on 3 December 2026.</strong> The apps did not change and collect
+    nothing new, but we have set how long we keep two things. Until now this policy said that we
+    keep the copy of the analytics events in BigQuery, and the emails you send us, until we delete
+    them. Now BigQuery deletes each day's copy automatically once it has been kept for 14 months,
+    and we keep emails for 2 years after the last message in the conversation, and then delete
+    them. We say so under <em>Where your data is stored, and who processes it</em>, <em>How long we
+    keep it</em> and <em>What survives deletion</em>, and in the summary in Greek too.</p>
     <p><strong>What changed on 1 December 2026.</strong> The apps did not change and collect
     nothing new, but this policy left out five things the apps and we already do. First, under
     <em>App usage analytics</em>: the iPhone app's Firebase Analytics collects your iPhone's
@@ -1260,9 +1267,9 @@
   your hall's name, and what you want. It only reads, and never replies to, deletes or changes an
   email. So Anthropic, like Google, processes your emails for us as a service provider. We use
   them only to answer you and to keep a record of what we did, for example after a
-  request about your rights. We have not set a fixed period for them: they stay until we delete
-  them, and deleting your account does not delete them, so tell us if you want them deleted
-  too.</p>
+  request about your rights. We keep them for 2 years after the last message in the
+  conversation, and then delete them. Deleting your account does not delete them, so tell us if
+  you want them deleted sooner.</p>
   <p>So our database, our server-side jobs, your profile photo and the copy of the analytics events
   in BigQuery are in the European Union, but
   your sign-in details are in the United States. Crashlytics, Analytics, Cloud
@@ -1388,14 +1395,15 @@
         says that the data tied to a deleted ID is removed from its live and backup systems
         within 180 days. Crashlytics keeps the ones in crash reports for 90 days before it starts
         removing them.</li>
-    <li><strong>The copy of analytics events in BigQuery</strong>: kept until we delete it. We have
-        set no expiry for it, and after we delete something there, BigQuery can still restore it
-        for up to 14 days. Like the events themselves, it is not linked to your account, so
+    <li><strong>The copy of analytics events in BigQuery</strong>: each day's copy is kept for 14
+        months, and then BigQuery deletes it automatically. After that, BigQuery can still restore
+        it for up to 14 days. Like the events themselves, it is not linked to your account, so
         deleting your account does not delete your events there.</li>
     <li><strong>What the app keeps on your phone</strong>: until you clear the app's data or
         remove the app, as described under <em>Where your data is stored, and who processes
         it</em>.</li>
-    <li><strong>Emails to us</strong>: until we delete them. There is no fixed period yet.</li>
+    <li><strong>Emails to us</strong>: for 2 years after the last message in the conversation, and
+        then we delete them.</li>
     <li><strong>Erasure records</strong>: when an account is erased we keep one small record
         holding the user id, a status, timestamps and the names of the steps that ran. It holds
         no name, no email, no photo and no message text. It is our evidence that the erasure
@@ -1484,11 +1492,12 @@
         tokens we kept under your account, which were issued for the same installs, are
         deleted.</li>
     <li><strong>Analytics events</strong>, and their copy in BigQuery, stay, because they are not
-        linked to your account. How long they are kept is under <em>How long we keep it</em>.</li>
+        linked to your account. The copy in BigQuery is kept for 14 months, and how long the
+        events themselves are kept is under <em>How long we keep it</em>.</li>
     <li>Server logs may contain your user id for a bounded period.</li>
-    <li><strong>Emails you sent us</strong> stay in our mailbox until we delete them, as described
-        under <em>Where your data is stored, and who processes it</em>. Tell us if you want them
-        deleted too.</li>
+    <li><strong>Emails you sent us</strong> stay in our mailbox for 2 years after the last message
+        in the conversation, as described under <em>Where your data is stored, and who processes
+        it</em>. Tell us if you want them deleted sooner.</li>
     <li><strong>What the app keeps on your phone</strong> stays there until you clear the app's
         data or remove the app.</li>
   </ul>
@@ -1543,11 +1552,13 @@
 
   <h2>Changes to this policy</h2>
   <p>If this policy changes, the new version is published at this address with a new effective
-  date, and we say at the top what changed. This version, dated 1 December 2026, adds five
+  date, and we say at the top what changed. This version, dated 3 December 2026, says that we
+  keep the copy of analytics events in BigQuery for 14 months and the emails you send us for
+  2 years after the last message, and supersedes the version dated 1 December 2026, which added five
   things the apps and we already do: the identifier for vendor that Firebase Analytics collects
   on iPhone and why it gets no advertising ID on Android, the daily copy of analytics
   events in BigQuery, what a crash report carries, what the app keeps on your phone and the emails
-  you send us, and supersedes the version dated 30 November 2026, which added hall
+  you send us, and superseded the version dated 30 November 2026, which added hall
   ladders, from version 2.5.0 of the apps: what a hall's board shows and to whom, the numbers only
   you see, how long boards and badges are kept, what our server keeps to build them, the ladder
   pushes and the record that limits them, two analytics events and the card a winner can share,
@@ -1700,8 +1711,8 @@
   το μοντέλο, το λειτουργικό σύστημα, τη γλώσσα και τη ζώνη ώρας του τηλεφώνου, από πού ήρθε η
   εγκατάσταση και την κατά προσέγγιση περιοχή, έως την πόλη, που βγάζει το Analytics από τη
   διεύθυνση IP. Δεν έχει αναγνωριστικό χρήστη, όνομα ή email. Το διαβάζουμε μόνο εμείς, και μόνο ως
-  συνολικούς αριθμούς. Το κρατάμε ώσπου να το διαγράψουμε, χωρίς ορισμένη λήξη, και αφού
-  διαγράψουμε κάτι εκεί, το BigQuery μπορεί να το επαναφέρει για έως 14 ημέρες. Όπως και τα ίδια
+  συνολικούς αριθμούς. Το αντίγραφο κάθε ημέρας το κρατάμε 14 μήνες και μετά το BigQuery το
+  σβήνει αυτόματα, αλλά μπορεί ακόμη να το επαναφέρει για έως 14 ημέρες. Όπως και τα ίδια
   τα συμβάντα, δεν συνδέεται με τον λογαριασμό σου, οπότε η διαγραφή του λογαριασμού σου δεν σβήνει
   τα συμβάντα σου εκεί.</p>
   <p><strong>Στο τηλέφωνό σου.</strong> Για να ανοίγει γρήγορα και να δουλεύει και χωρίς σύνδεση,
@@ -1735,8 +1746,9 @@
   Τα χρησιμοποιούμε μόνο για να σου
   απαντήσουμε και για να έχουμε καταγραφή του τι κάναμε, για παράδειγμα μετά από ένα αίτημα για τα
   δικαιώματά σου. Νομική βάση είναι το έννομο συμφέρον μας να σου απαντάμε και, όταν μας γράφεις
-  για τα δικαιώματά σου, η νομική μας υποχρέωση. Δεν έχουμε ορίσει συγκεκριμένο διάστημα: μένουν ώσπου να τα διαγράψουμε, και η
-  διαγραφή του λογαριασμού σου δεν τα σβήνει, οπότε πες μας αν θέλεις να σβηστούν κι αυτά.</p>
+  για τα δικαιώματά σου, η νομική μας υποχρέωση. Τα κρατάμε 2 χρόνια μετά το τελευταίο μήνυμα
+  της συνομιλίας και μετά τα διαγράφουμε. Η διαγραφή του λογαριασμού σου δεν τα σβήνει, οπότε
+  πες μας αν θέλεις να σβηστούν νωρίτερα.</p>
   <p>Το email σου είναι ιδιωτικό. Το όνομα, η κατηγορία και η φωτογραφία σου εμφανίζονται στα
   ματς που δημοσιεύεις ή στα οποία συμμετέχεις, όταν δηλώνεις ότι ψάχνεις παιχνίδι, και στην
   κάρτα παίκτη σου, μαζί με τη χώρα και την πόλη σου, την αίθουσα όπου παίζεις συνήθως και τι
