@@ -557,20 +557,17 @@ class RetentionPeriodsTest(unittest.TestCase):
 
 
 class EmailReadingTest(unittest.TestCase):
-    """Fanis, 2 Dec 2026: Claude no longer reads the support mailbox, and Google keeps it under its own terms.
-    Claude had also read older emails and sent replies, and Anthropic had what it read under its own terms."""
+    """Fanis, 2 Dec 2026: an AI assistant no longer reads the support mailbox, Google keeps it under its own terms,
+    and the page says what the assistant did without naming it; the 1 December note keeps its words."""
 
     def test_the_emails_paragraph_says_who_handles_them_now(self):
         emails = one_paragraph(current("privacy.html"), "Emails to us.")
         for said in ("which is a Gmail account. Google processes these emails under its own terms and privacy "
                      "policy, on its servers around the world.",
-                     "Until 2 December 2026, Claude, an AI assistant made by Anthropic, read emails people sent us "
-                     "there, for example for our daily summary, and helped us answer some. We have stopped that. "
-                     "Anthropic processed what Claude read under its own terms and privacy policy, in the United "
-                     "States or in other countries outside the European Economic Area. That policy and its policy "
-                     "for people who are not its users say what it relies on for transfers outside the European "
-                     "Economic Area (adequacy decisions, standard contractual clauses or, in certain situations, "
-                     "derogations that the law allows) and how it decides how long to keep the data."):
+                     "Until 2 December 2026, an AI assistant made by a US company read emails people sent us there, "
+                     "for example for our daily summary, and helped us answer some. We have stopped that. The company "
+                     "processed what the assistant read under its own terms and privacy policy, also outside the "
+                     "European Economic Area."):
             self.assertIn(said, emails)
         for gone in ("service provider", "reads", "opens the whole email"):
             self.assertNotIn(gone, emails)
@@ -579,14 +576,10 @@ class EmailReadingTest(unittest.TestCase):
         emails = one_paragraph(current("privacy.html"), "Τα email σου προς εμάς.")
         for said in ("που είναι λογαριασμός Gmail. Η Google επεξεργάζεται αυτά τα email σύμφωνα με τους δικούς της "
                      "όρους και την πολιτική απορρήτου της, στους διακομιστές της σε όλο τον κόσμο.",
-                     "Έως τις 2 Δεκεμβρίου 2026, ο Claude, ένας βοηθός τεχνητής νοημοσύνης της Anthropic, διάβαζε email "
-                     "που μας έστελναν εκεί, για παράδειγμα για την ημερήσια σύνοψή μας, και μας βοηθούσε να "
-                     "απαντήσουμε σε μερικά. Το έχουμε σταματήσει. Η Anthropic επεξεργάστηκε ό,τι διάβασε ο Claude "
-                     "σύμφωνα με τους δικούς της όρους και την πολιτική απορρήτου της, στις Ηνωμένες "
-                     "Πολιτείες ή σε άλλες χώρες εκτός ΕΟΧ. Η πολιτική αυτή και η πολιτική της για όσους δεν είναι "
-                     "χρήστες της λένε σε τι βασίζεται για τις διαβιβάσεις εκτός ΕΟΧ (αποφάσεις επάρκειας, "
-                     "τυποποιημένες συμβατικές ρήτρες ή, σε ορισμένες περιπτώσεις, παρεκκλίσεις που επιτρέπει ο νόμος) "
-                     "και πώς αποφασίζει για πόσο κρατά τα δεδομένα."):
+                     "Έως τις 2 Δεκεμβρίου 2026, ένας βοηθός τεχνητής νοημοσύνης μιας αμερικανικής εταιρείας διάβαζε "
+                     "email που μας έστελναν εκεί, για παράδειγμα για την ημερήσια σύνοψή μας, και μας βοηθούσε να "
+                     "απαντήσουμε σε μερικά. Το έχουμε σταματήσει. Η εταιρεία επεξεργάστηκε ό,τι διάβασε ο βοηθός "
+                     "σύμφωνα με τους δικούς της όρους και την πολιτική απορρήτου της, και εκτός ΕΟΧ."):
             self.assertIn(said, emails)
         for gone in ("πάροχος υπηρεσιών", "διαβάζει", "ανοίγει ολόκληρο"):
             self.assertNotIn(gone, emails)
@@ -595,34 +588,31 @@ class EmailReadingTest(unittest.TestCase):
         page = current("privacy.html")
         newest = next(p for p in paragraphs(page) if p.startswith("What changed on "))
         for said in ("This version does not change what the apps collect",
-                     "Claude, an AI assistant made by Anthropic, no longer reads the emails you send us",
-                     "We also correct three things this policy said on 1 December: that Claude read only the new "
-                     "emails, that it never replied, and that Anthropic and Google process your emails for us as "
+                     "and an AI assistant no longer reads the emails you send us: we stopped that on 2 December 2026.",
+                     "We also correct three things this policy said on 1 December: that the assistant read only the "
+                     "new emails, that it never replied, and that its maker and Google process your emails for us as "
                      "service providers.",
-                     "We stopped Claude's reading on 2 December 2026.",
-                     "Claude also read older ones and sent some replies that we had approved. Google processes your "
-                     "emails under its own terms and privacy policy, and while Claude read them, Anthropic did so "
-                     "under its own."):
+                     "It also read older ones and sent some replies that we had approved. Google processes your "
+                     "emails under its own terms and privacy policy, and while the assistant read them, its maker did "
+                     "so under its own."):
             self.assertIn(said, newest)
         (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
-        self.assertIn("for 2 years after the last message, and that Claude no longer reads those emails, and supersedes "
-                      "the version dated 1 December 2026", chain)
+        self.assertIn("for 2 years after the last message, and that an AI assistant no longer reads those emails, and "
+                      "supersedes the version dated 1 December 2026", chain)
 
-    def test_both_languages_link_both_of_anthropics_policies(self):
-        for paragraph in re.findall(r"<p>(.*?)</p>", main_html(current("privacy.html")), re.S):
-            if "Anthropic processed what" in paragraph or "Anthropic επεξεργάστηκε" in paragraph:
-                self.assertIn('<a href="https://www.anthropic.com/legal/privacy">', paragraph)
-                self.assertIn('<a href="https://www.anthropic.com/legal/non-user-privacy-policy">', paragraph)
-        self.assertEqual(2, main_html(current("privacy.html")).count("anthropic.com/legal/non-user-privacy-policy"))
-
-    def test_no_other_line_names_an_assistant(self):
+    def test_only_the_note_for_1_december_names_the_assistant_and_its_maker(self):
         page = current("privacy.html")
         items = [visible_text(li) for li in re.findall(r"<li>(.*?)</li>", main_html(page), re.S)]
-        named = [p for p in paragraphs(page) + items if "Claude" in p or "Anthropic" in p]
+        (named,) = [p for p in paragraphs(page) + items if "Claude" in p or "Anthropic" in p]
+        self.assertTrue(named.startswith("What changed on 1 December 2026."), named[:60])
+        self.assertNotIn("anthropic", main_html(page).split("What changed on 1 December 2026.", 1)[1]
+                         .split("</p>", 1)[1].lower())
+        # An assistant is named as a kind, and only where the reading is described.
+        told = [p for p in paragraphs(page) + items if "AI assistant" in p or "βοηθός τεχνητής νοημοσύνης" in p]
         for opening in ("What changed on 3 December 2026.", "What changed on 1 December 2026.", "Emails to us.",
                         "If this policy changes,", "Τα email σου προς εμάς."):
-            self.assertEqual(1, sum(p.startswith(opening) for p in named), opening)
-        self.assertEqual(5, len(named))
+            self.assertEqual(1, sum(p.startswith(opening) for p in told), opening)
+        self.assertEqual(5, len(told))
 
     def test_the_transfer_terms_leave_the_emails_out_in_both_languages(self):
         page = current("privacy.html")
