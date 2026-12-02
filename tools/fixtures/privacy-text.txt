@@ -956,109 +956,110 @@ message, your email address, anything you attach and our replies in that mailbox
 account. Google processes these emails under its own terms and privacy policy, on its servers around
 the world. We use them only to answer you and to keep a record of what we did, for example after a
 request about your rights. Until 2 December 2026, Claude, an AI assistant made by Anthropic, read
-the new ones for our daily summary. We have stopped that. We keep them for 2 years after the last
-message in the conversation, and then delete them. Deleting your account does not delete them, so
-tell us if you want them deleted sooner. So our database, our server-side jobs, your profile photo
-and the copy of the analytics events in BigQuery are in the European Union, but your sign-in details
-are in the United States. Crashlytics, Analytics, Cloud Messaging and App Check are global Google
-services and, like our server logs, what they handle may be processed or stored anywhere Google has
-facilities, including outside the European Economic Area. So may installation IDs: for a service
-that does not let us choose a location, Firebase's privacy page says that Firebase may process and
-store data anywhere Google or its agents maintain facilities. When your data is processed outside
-the European Economic Area, it is protected in one of two ways. In the United States, by the EU-U.S.
-Data Privacy Framework: the European Commission has decided that personal data sent to companies
-certified under it is adequately protected, and Google LLC is certified. In any other country whose
-protection the Commission has not found adequate, and in the United States should the framework stop
-applying, by the European Commission's standard contractual clauses, which are part of Google's data
-processing terms: the Cloud Data Processing Addendum for Authentication, Firestore, Cloud Storage,
-Cloud Functions, Cloud Logging, App Check and BigQuery, the Firebase Data Processing and Security
-Terms for Crashlytics and Cloud Messaging, and the Google Ads Data Processing Terms for Analytics.
-Google's documentation for all of this is at firebase.google.com/support/privacy. On iPhone, two of
-Apple's services also handle your data. If you choose Sign in with Apple, Apple signs you in with
-your Apple Account and gives us your name, if you share it, and your email address or a private
-relay address that forwards to it. Apple handles this under its own privacy policy, as its page Sign
-in with Apple & Privacy says. Apple's Push Notification service receives every notification we send
-to your iPhone, with what it says, and delivers it. Apple's terms for app developers say that Apple
-will not access or disclose a notification's content unless it believes in good faith that this is
-reasonably necessary, for example to comply with legal process or to deal with security, fraud or
-technical issues. Apple does not say in which country it runs either service. Its privacy policy
-says that personal data collected by Apple is generally stored by Apple Inc. in the United States,
-that personal data relating to people in the European Economic Area is controlled by Apple
-Distribution International Limited in Ireland, and that Apple's transfers of personal data collected
-in the European Economic Area are governed by standard contractual clauses. Data is encrypted in
-transit. Access from the apps is controlled by Firebase security rules that enforce exactly the
-visibility described in the section above. Our lawful basis (GDPR Article 6) Performance of a
-contract (Article 6(1)(b)): creating and running your account, publishing your match posts, handling
-join requests, recording results, running the hall ladders you join, and everything else you need
-for the app to do its job, including storing each device's notification token and sending you the
-notifications you leave on in Settings, which your device's notification permission can also stop.
-From version 2.3.0, before you have an account, the same basis covers the guest identifier that lets
-you look around, which you ask for when you tap Look around first. Legitimate interests (Article
-6(1)(f)): keeping RackUp safe and working, and finding out which of our social media posts, ads and
-posters bring new players. This covers abuse reports, blocking, no show and dispute records, the
-profanity filter, crash diagnostics, the app usage analytics described above, including where
-installs come from, the weekly sign-up, update and fill counts described with your profile record,
-and the yes or no for quiet cities described under What you post and write. Our interest is in
-running a service that is safe for players and does not crash, in knowing when enough players have
-updated to release a change, in seeing whether games fill, in helping new posts in quiet cities find
-a player, and in spending our advertising budget where it brings new players. We have kept the data
-to the minimum that serves it, and measuring our posts and ads collects nothing extra. We never tie
-anything that Firebase Analytics or Crashlytics collects to your account. The app version stored
-with your profile record and your notification tokens is, and the counts come from those records and
-from your posts, join requests, challenge claims, direct challenges and activity feed, but as with
-install sources we look only at the totals, never at a single player. You can object to this
-processing at any time, at the address below. Consent (Article 6(1)(a)): the optional approximate
-location permission on both apps. You can withdraw it at any time in your device settings. Emails to
-us: answering the messages you send us rests on our legitimate interests (Article 6(1)(f)), and
-handling a request about your rights on our legal obligation (Article 6(1)(c)). How long we keep it
-Your account and everything attached to it: for as long as your account exists. Delete your account
-and the erasure described below runs. Guest identifiers, from version 2.3.0: kept in Firebase
-Authentication until we delete them. We do not delete them automatically today, and creating an
-account does not delete yours. A guest identifier holds no name, email address or profile, only when
-it was created and last used. Because nothing in it names you, we cannot pick yours out from a
-request by email. Copies of open games for guests: deleted as soon as the game is taken, called off
-or deleted, or its host deletes their account, and otherwise within about an hour once a match is
-more than 2 hours past its start, or a challenge is 24 hours old or more than 2 hours past its time.
-Direct challenges: one that is not answered within 24 hours expires. Every direct challenge,
-answered or not, is deleted 30 days after its 24 hours ran out. An accepted one has already become a
-match, which is kept like any other, without the challenge's note. Quick messages: a daily job
-deletes each message once more than 14 days have passed both since it was sent and since its match's
-start time, and each read mark at the same time as the newest message it marks. So messages sent
-before a match stay until 14 days after its start, and since a match can be set up to a year ahead,
-a message sent long before its match can stay for more than a year. The record that a player reached
-the limit of 30 messages in a match is deleted by the same rule as a message. Games at the table: an
-invitation that is not answered within 2 hours ends. Every invitation, answered or not, is deleted
-30 days after its 2 hours ran out. A confirmed one has already become a match, which is kept like
-any other. Invites: they work for 14 days and are deleted 30 days after they expire, with their
-joins. Rankings: our server rewrites each country's lists every hour, so a player stays on the
-players' list only while their games of the last 30 days keep them there, and leaves it at once on
-turning off Show me in player search or deleting their account. Hall ladders: your join, with how
-many of your games counted, until you leave the ladder or delete your account. Our server updates
-each hall's board every hour, so you stay on this season's board only while you are on its ladder
-and appear in player search. The board of a finished season is kept as it was when it became final
-until the following season ends, and our server's own record for each ladder keeps only this season
-and the last. A winner's badge shows for 4 weeks, and then stays in their badge record, which keeps
-at most 5, until they win another season or delete their account. Abuse reports: reports about you
-are kept as a safety record even after you delete your account, because a moderation history that
-vanishes on request is not a moderation history. Crash and analytics records: held by Google under
-the Firebase project's own retention settings. They are not linked to your account, so they are not
-affected by account deletion and we cannot single out an individual's records. Firebase installation
-IDs: kept by Google until they are deleted. We do not delete them, and deleting your account does
-not delete them either. Google deletes one once the app has not been used on that phone for 270
-days, its current limit, and says that the data tied to a deleted ID is removed from its live and
-backup systems within 180 days. Crashlytics keeps the ones in crash reports for 90 days before it
-starts removing them. The copy of analytics events in BigQuery: each day's copy is kept for 14
-months, and then BigQuery deletes it automatically. After that, BigQuery can still restore it for up
-to 14 days. Like the events themselves, it is not linked to your account, so deleting your account
-does not delete your events there. What the app keeps on your phone: until you clear the app's data
-or remove the app, as described under Where your data is stored, and who processes it. Emails to us:
-for 2 years after the last message in the conversation, and then we delete them. Erasure records:
-when an account is erased we keep one small record holding the user id, a status, timestamps and the
-names of the steps that ran. It holds no name, no email, no photo and no message text. It is our
-evidence that the erasure happened, and no app can read it. Deleting your account In the app:
-Profile → Settings → Delete account → Yes, delete everything. If it has been a while since you
-signed in, Firebase will ask you to sign out and sign back in first. If you signed in with Apple,
-the app also asks Apple to revoke RackUp's access to your Apple Account. Without the app: email
+emails in this mailbox for us, for example for our daily summary. We have stopped that. We keep them
+for 2 years after the last message in the conversation, and then delete them. Deleting your account
+does not delete them, so tell us if you want them deleted sooner. So our database, our server-side
+jobs, your profile photo and the copy of the analytics events in BigQuery are in the European Union,
+but your sign-in details are in the United States. Crashlytics, Analytics, Cloud Messaging and App
+Check are global Google services and, like our server logs, what they handle may be processed or
+stored anywhere Google has facilities, including outside the European Economic Area. So may
+installation IDs: for a service that does not let us choose a location, Firebase's privacy page says
+that Firebase may process and store data anywhere Google or its agents maintain facilities. When
+your data is processed outside the European Economic Area, it is protected in one of two ways. In
+the United States, by the EU-U.S. Data Privacy Framework: the European Commission has decided that
+personal data sent to companies certified under it is adequately protected, and Google LLC is
+certified. In any other country whose protection the Commission has not found adequate, and in the
+United States should the framework stop applying, by the European Commission's standard contractual
+clauses, which are part of Google's data processing terms: the Cloud Data Processing Addendum for
+Authentication, Firestore, Cloud Storage, Cloud Functions, Cloud Logging, App Check and BigQuery,
+the Firebase Data Processing and Security Terms for Crashlytics and Cloud Messaging, and the Google
+Ads Data Processing Terms for Analytics. Google's documentation for all of this is at
+firebase.google.com/support/privacy. On iPhone, two of Apple's services also handle your data. If
+you choose Sign in with Apple, Apple signs you in with your Apple Account and gives us your name, if
+you share it, and your email address or a private relay address that forwards to it. Apple handles
+this under its own privacy policy, as its page Sign in with Apple & Privacy says. Apple's Push
+Notification service receives every notification we send to your iPhone, with what it says, and
+delivers it. Apple's terms for app developers say that Apple will not access or disclose a
+notification's content unless it believes in good faith that this is reasonably necessary, for
+example to comply with legal process or to deal with security, fraud or technical issues. Apple does
+not say in which country it runs either service. Its privacy policy says that personal data
+collected by Apple is generally stored by Apple Inc. in the United States, that personal data
+relating to people in the European Economic Area is controlled by Apple Distribution International
+Limited in Ireland, and that Apple's transfers of personal data collected in the European Economic
+Area are governed by standard contractual clauses. Data is encrypted in transit. Access from the
+apps is controlled by Firebase security rules that enforce exactly the visibility described in the
+section above. Our lawful basis (GDPR Article 6) Performance of a contract (Article 6(1)(b)):
+creating and running your account, publishing your match posts, handling join requests, recording
+results, running the hall ladders you join, and everything else you need for the app to do its job,
+including storing each device's notification token and sending you the notifications you leave on in
+Settings, which your device's notification permission can also stop. From version 2.3.0, before you
+have an account, the same basis covers the guest identifier that lets you look around, which you ask
+for when you tap Look around first. Legitimate interests (Article 6(1)(f)): keeping RackUp safe and
+working, and finding out which of our social media posts, ads and posters bring new players. This
+covers abuse reports, blocking, no show and dispute records, the profanity filter, crash
+diagnostics, the app usage analytics described above, including where installs come from, the weekly
+sign-up, update and fill counts described with your profile record, and the yes or no for quiet
+cities described under What you post and write. Our interest is in running a service that is safe
+for players and does not crash, in knowing when enough players have updated to release a change, in
+seeing whether games fill, in helping new posts in quiet cities find a player, and in spending our
+advertising budget where it brings new players. We have kept the data to the minimum that serves it,
+and measuring our posts and ads collects nothing extra. We never tie anything that Firebase
+Analytics or Crashlytics collects to your account. The app version stored with your profile record
+and your notification tokens is, and the counts come from those records and from your posts, join
+requests, challenge claims, direct challenges and activity feed, but as with install sources we look
+only at the totals, never at a single player. You can object to this processing at any time, at the
+address below. Consent (Article 6(1)(a)): the optional approximate location permission on both apps.
+You can withdraw it at any time in your device settings. Emails to us: answering the messages you
+send us rests on our legitimate interests (Article 6(1)(f)), and handling a request about your
+rights on our legal obligation (Article 6(1)(c)). How long we keep it Your account and everything
+attached to it: for as long as your account exists. Delete your account and the erasure described
+below runs. Guest identifiers, from version 2.3.0: kept in Firebase Authentication until we delete
+them. We do not delete them automatically today, and creating an account does not delete yours. A
+guest identifier holds no name, email address or profile, only when it was created and last used.
+Because nothing in it names you, we cannot pick yours out from a request by email. Copies of open
+games for guests: deleted as soon as the game is taken, called off or deleted, or its host deletes
+their account, and otherwise within about an hour once a match is more than 2 hours past its start,
+or a challenge is 24 hours old or more than 2 hours past its time. Direct challenges: one that is
+not answered within 24 hours expires. Every direct challenge, answered or not, is deleted 30 days
+after its 24 hours ran out. An accepted one has already become a match, which is kept like any
+other, without the challenge's note. Quick messages: a daily job deletes each message once more than
+14 days have passed both since it was sent and since its match's start time, and each read mark at
+the same time as the newest message it marks. So messages sent before a match stay until 14 days
+after its start, and since a match can be set up to a year ahead, a message sent long before its
+match can stay for more than a year. The record that a player reached the limit of 30 messages in a
+match is deleted by the same rule as a message. Games at the table: an invitation that is not
+answered within 2 hours ends. Every invitation, answered or not, is deleted 30 days after its 2
+hours ran out. A confirmed one has already become a match, which is kept like any other. Invites:
+they work for 14 days and are deleted 30 days after they expire, with their joins. Rankings: our
+server rewrites each country's lists every hour, so a player stays on the players' list only while
+their games of the last 30 days keep them there, and leaves it at once on turning off Show me in
+player search or deleting their account. Hall ladders: your join, with how many of your games
+counted, until you leave the ladder or delete your account. Our server updates each hall's board
+every hour, so you stay on this season's board only while you are on its ladder and appear in player
+search. The board of a finished season is kept as it was when it became final until the following
+season ends, and our server's own record for each ladder keeps only this season and the last. A
+winner's badge shows for 4 weeks, and then stays in their badge record, which keeps at most 5, until
+they win another season or delete their account. Abuse reports: reports about you are kept as a
+safety record even after you delete your account, because a moderation history that vanishes on
+request is not a moderation history. Crash and analytics records: held by Google under the Firebase
+project's own retention settings. They are not linked to your account, so they are not affected by
+account deletion and we cannot single out an individual's records. Firebase installation IDs: kept
+by Google until they are deleted. We do not delete them, and deleting your account does not delete
+them either. Google deletes one once the app has not been used on that phone for 270 days, its
+current limit, and says that the data tied to a deleted ID is removed from its live and backup
+systems within 180 days. Crashlytics keeps the ones in crash reports for 90 days before it starts
+removing them. The copy of analytics events in BigQuery: each day's copy is kept for 14 months, and
+then BigQuery deletes it automatically. After that, BigQuery can still restore it for up to 14 days.
+Like the events themselves, it is not linked to your account, so deleting your account does not
+delete your events there. What the app keeps on your phone: until you clear the app's data or remove
+the app, as described under Where your data is stored, and who processes it. Emails to us: for 2
+years after the last message in the conversation, and then we delete them. Erasure records: when an
+account is erased we keep one small record holding the user id, a status, timestamps and the names
+of the steps that ran. It holds no name, no email, no photo and no message text. It is our evidence
+that the erasure happened, and no app can read it. Deleting your account In the app: Profile →
+Settings → Delete account → Yes, delete everything. If it has been a while since you signed in,
+Firebase will ask you to sign out and sign back in first. If you signed in with Apple, the app also
+asks Apple to revoke RackUp's access to your Apple Account. Without the app: email
 rackupbilliard@gmail.com from your registered address with the subject "Account deletion request"
 and we will do it for you. What deletion removes Your sign-in account is deleted immediately. That
 automatically starts a server-side job which removes: your profile record, and with it your name,
@@ -1299,63 +1300,63 @@ service) λαμβάνει κάθε ειδοποίηση που στέλνουμ�
 δικούς της όρους και την πολιτική απορρήτου της, στους διακομιστές της σε όλο τον κόσμο. Εμείς τα
 χρησιμοποιούμε μόνο για να σου απαντήσουμε και για να έχουμε καταγραφή του τι κάναμε, για παράδειγμα
 μετά από ένα αίτημα για τα δικαιώματά σου. Έως τις 2 Δεκεμβρίου 2026, ο Claude, ένας βοηθός τεχνητής
-νοημοσύνης της Anthropic, διάβαζε τα νέα email για την ημερήσια σύνοψή μας. Το έχουμε σταματήσει.
-Νομική βάση είναι το έννομο συμφέρον μας να σου απαντάμε και, όταν μας γράφεις για τα δικαιώματά
-σου, η νομική μας υποχρέωση. Τα κρατάμε 2 χρόνια μετά το τελευταίο μήνυμα της συνομιλίας και μετά τα
-διαγράφουμε. Η διαγραφή του λογαριασμού σου δεν τα σβήνει, οπότε πες μας αν θέλεις να σβηστούν
-νωρίτερα. Το email σου είναι ιδιωτικό. Το όνομα, η κατηγορία και η φωτογραφία σου εμφανίζονται στα
-ματς που δημοσιεύεις ή στα οποία συμμετέχεις, όταν δηλώνεις ότι ψάχνεις παιχνίδι, και στην κάρτα
-παίκτη σου, μαζί με τη χώρα και την πόλη σου, την αίθουσα όπου παίζεις συνήθως και τι παίζεις. Την
-κάρτα σου τη βλέπουν όσοι έχουν λογαριασμό, και μπορούν να σε βρουν με το όνομά σου, εκτός αν
-κλείσεις το «Να με βρίσκουν στην αναζήτηση» στις Ρυθμίσεις. Την αίθουσα όπου παίζεις συνήθως την
-αλλάζεις ή τη βγάζεις από τις Ρυθμίσεις, στο «Η λέσχη σου». Όλα αυτά τα βλέπουν μόνο όσοι έχουν
-συνδεθεί στην εφαρμογή, με μία εξαίρεση: όποιος έχει τον σύνδεσμο της φωτογραφίας σου μπορεί να την
-ανοίξει και χωρίς σύνδεση. Από την έκδοση 2.3.0 της εφαρμογής, τα ανοιχτά ματς σου και τις δηλώσεις
-σου ότι ψάχνεις παιχνίδι, μαζί με το όνομα, την κατηγορία και τη φωτογραφία σου, τα βλέπουν και οι
-επισκέπτες, δηλαδή όσοι ρίχνουν μια ματιά στην εφαρμογή χωρίς λογαριασμό. Την κάρτα σου δεν τη
-βλέπουν, ούτε όσα γράφεις σε σημείωση: η εφαρμογή δείχνει τη σημείωση ενός ματς ή μιας πρόκλησης,
-και τη σημείωση μιας ακύρωσης, μόνο σε παίκτες με λογαριασμό. Οι εκδόσεις 2.3.0 έως 2.3.2 διάβαζαν
-τα ίδια τα ματς και τις προκλήσεις και έκρυβαν τη σημείωση στην οθόνη. Από την έκδοση 2.3.3, η
-εφαρμογή δείχνει στον επισκέπτη μόνο αντίγραφα των ανοιχτών ματς και προκλήσεων, που τα κρατά ο
-διακομιστής μας χωρίς σημείωση, σημείωση ακύρωσης, αντίπαλο, σκορ ή απουσία. Ένα αντίγραφο σβήνεται
-μόλις κάποιος πάρει το ματς ή την πρόκληση, μόλις ακυρωθεί ή διαγραφεί, και όταν ο διοργανωτής
-διαγράψει τον λογαριασμό του. Αλλιώς, το αντίγραφο ενός ματς σβήνεται μέσα σε περίπου μία ώρα αφού
-περάσουν δύο ώρες από την έναρξή του, και το αντίγραφο μιας πρόκλησης μέσα σε περίπου μία ώρα αφού
-συμπληρώσει 24 ώρες ή περάσουν δύο ώρες από την ώρα της. Από τις 20 Οκτωβρίου 2026, οι κανόνες
-ασφαλείας της βάσης μας δεν επιτρέπουν στον επισκέπτη να διαβάσει κανένα ματς και καμία πρόκληση,
-ούτε αν τα ζητήσει απευθείας από τη βάση, οπότε δεν φτάνει σε καμία σημείωση, και οι εκδόσεις 2.3.0
-έως 2.3.2 δεν δείχνουν πια ματς στον επισκέπτη. Στη βάση μας, ο επισκέπτης μπορεί να διαβάσει μόνο
-τα αντίγραφα των ανοιχτών ματς και προκλήσεων, τις δηλώσεις ότι ψάχνει κάποιος παιχνίδι, τις
-αίθουσες, όσα γράφουμε παρακάτω για τα ματς που βρήκαν αντίπαλο, και ρυθμίσεις και λίστες χωρίς
-προσωπικά δεδομένα, όπως τις χώρες και τις πόλεις της εφαρμογής και τη λίστα των αιθουσών στην
-Κατάταξη. Από την έκδοση 2.3.0 της εφαρμογής, μπορείς να ρίξεις μια ματιά πριν φτιάξεις λογαριασμό,
-με το «Ρίξε πρώτα μια ματιά» στην πρώτη οθόνη. Οι προηγούμενες εκδόσεις δεν έχουν λειτουργία
-επισκέπτη. Τότε η εφαρμογή συνδέεται ανώνυμα στο Firebase Authentication και παίρνει ένα τυχαίο
-αναγνωριστικό επισκέπτη, χωρίς όνομα, email, κωδικό ή προφίλ. Ως επισκέπτης βλέπεις τα ανοιχτά ματς,
-τις σελίδες τους και τις αίθουσες, αλλά όχι τις σημειώσεις των διοργανωτών. Στη σελίδα ενός ματς,
-αντί για τη σημείωση, βλέπεις «Η σημείωση του διοργανωτή είναι για παίκτες με λογαριασμό». Για να
-δημοσιεύσεις, να ζητήσεις να μπεις σε ματς, να αποκλείσεις παίκτη ή να λαμβάνεις ειδοποιήσεις
-χρειάζεσαι λογαριασμό. Μπορείς όμως να κάνεις αναφορά για έναν παίκτη από τη σελίδα ενός ματς, από
-μια δήλωση ότι ψάχνει παιχνίδι ή από μια πρόκληση, και η αναφορά κρατά το αναγνωριστικό επισκέπτη
-στη θέση του αναγνωριστικού χρήστη. Μπορείς επίσης να μας στείλεις σχόλια από την εφαρμογή, που
-κρατούν κι αυτά το αναγνωριστικό επισκέπτη στη θέση του αναγνωριστικού χρήστη. Για τον επισκέπτη δεν
-κρατάμε προφίλ, κάρτα παίκτη ούτε αναγνωριστικό ειδοποιήσεων. Το Firebase Analytics καταγράφει ότι
-διάλεξες να ρίξεις μια ματιά, χωρίς καμία άλλη λεπτομέρεια. Όταν φτιάξεις λογαριασμό, αυτός έχει
-δικό του αναγνωριστικό. Το αναγνωριστικό επισκέπτη μένει στο Firebase Authentication μέχρι να το
-διαγράψουμε: προς το παρόν δεν σβήνεται αυτόματα, ούτε όταν φτιάξεις λογαριασμό. Ματς που βρήκαν
-αντίπαλο. Μετράμε τα ματς που βρήκαν αντίπαλο σε κάθε πόλη και αίθουσα, και δείχνουμε σε όλους όσοι
-χρησιμοποιούν την εφαρμογή, και στους επισκέπτες, αυτούς τους αριθμούς, τις ώρες με τα περισσότερα
-ματς, και την αίθουσα, το παιχνίδι, το race και την ώρα των πρόσφατων. Αυτές οι συνόψεις δεν
-περιέχουν ποτέ όνομα ή αναγνωριστικό χρήστη. Δίπλα στο όνομα του διοργανωτή στις δημοσιεύσεις του
-δείχνουμε πόσα ματς έχει παίξει με επιβεβαιωμένο σκορ, από τρία και πάνω. Όποιος ανοίγει ως
-επισκέπτης σύνδεσμο για ματς που βρήκε αντίπαλο βλέπει ότι έκλεισε και σε ποια αίθουσα, ποτέ ποιοι
-παίζουν. Κατάταξη. Από την έκδοση 2.4.7, η Κατάταξη δείχνει, για μία χώρα τη φορά, τις αίθουσες όπου
-παίζει ο κόσμος και τους παίκτες που παίζουν περισσότερο, στη θέση των μηνιαίων κατατάξεων του
-Προφίλ. Ο διακομιστής μας υπολογίζει τις δύο λίστες κάθε ώρα από τα ματς και τις προκλήσεις, και ένα
-ματς μετράει στη χώρα της αίθουσάς του. Για τις αίθουσες μετράνε τα ματς που παίχτηκαν με
-επιβεβαιωμένο σκορ τις τελευταίες 60 ημέρες και τα ανοιχτά ματς και οι ανοιχτές προκλήσεις των
-επόμενων 7 ημερών, όχι τα check-in, τα ακυρωμένα ματς ή τα παιχνίδια στο τραπέζι. Η λίστα των
-αιθουσών δεν αναφέρει κανέναν παίκτη ούτε πόσα ματς παίχτηκαν, και τη βλέπουν όλοι, και οι
+νοημοσύνης της Anthropic, διάβαζε για εμάς email σε αυτό το γραμματοκιβώτιο, για παράδειγμα για την
+ημερήσια σύνοψή μας. Το έχουμε σταματήσει. Νομική βάση είναι το έννομο συμφέρον μας να σου απαντάμε
+και, όταν μας γράφεις για τα δικαιώματά σου, η νομική μας υποχρέωση. Τα κρατάμε 2 χρόνια μετά το
+τελευταίο μήνυμα της συνομιλίας και μετά τα διαγράφουμε. Η διαγραφή του λογαριασμού σου δεν τα
+σβήνει, οπότε πες μας αν θέλεις να σβηστούν νωρίτερα. Το email σου είναι ιδιωτικό. Το όνομα, η
+κατηγορία και η φωτογραφία σου εμφανίζονται στα ματς που δημοσιεύεις ή στα οποία συμμετέχεις, όταν
+δηλώνεις ότι ψάχνεις παιχνίδι, και στην κάρτα παίκτη σου, μαζί με τη χώρα και την πόλη σου, την
+αίθουσα όπου παίζεις συνήθως και τι παίζεις. Την κάρτα σου τη βλέπουν όσοι έχουν λογαριασμό, και
+μπορούν να σε βρουν με το όνομά σου, εκτός αν κλείσεις το «Να με βρίσκουν στην αναζήτηση» στις
+Ρυθμίσεις. Την αίθουσα όπου παίζεις συνήθως την αλλάζεις ή τη βγάζεις από τις Ρυθμίσεις, στο «Η
+λέσχη σου». Όλα αυτά τα βλέπουν μόνο όσοι έχουν συνδεθεί στην εφαρμογή, με μία εξαίρεση: όποιος έχει
+τον σύνδεσμο της φωτογραφίας σου μπορεί να την ανοίξει και χωρίς σύνδεση. Από την έκδοση 2.3.0 της
+εφαρμογής, τα ανοιχτά ματς σου και τις δηλώσεις σου ότι ψάχνεις παιχνίδι, μαζί με το όνομα, την
+κατηγορία και τη φωτογραφία σου, τα βλέπουν και οι επισκέπτες, δηλαδή όσοι ρίχνουν μια ματιά στην
+εφαρμογή χωρίς λογαριασμό. Την κάρτα σου δεν τη βλέπουν, ούτε όσα γράφεις σε σημείωση: η εφαρμογή
+δείχνει τη σημείωση ενός ματς ή μιας πρόκλησης, και τη σημείωση μιας ακύρωσης, μόνο σε παίκτες με
+λογαριασμό. Οι εκδόσεις 2.3.0 έως 2.3.2 διάβαζαν τα ίδια τα ματς και τις προκλήσεις και έκρυβαν τη
+σημείωση στην οθόνη. Από την έκδοση 2.3.3, η εφαρμογή δείχνει στον επισκέπτη μόνο αντίγραφα των
+ανοιχτών ματς και προκλήσεων, που τα κρατά ο διακομιστής μας χωρίς σημείωση, σημείωση ακύρωσης,
+αντίπαλο, σκορ ή απουσία. Ένα αντίγραφο σβήνεται μόλις κάποιος πάρει το ματς ή την πρόκληση, μόλις
+ακυρωθεί ή διαγραφεί, και όταν ο διοργανωτής διαγράψει τον λογαριασμό του. Αλλιώς, το αντίγραφο ενός
+ματς σβήνεται μέσα σε περίπου μία ώρα αφού περάσουν δύο ώρες από την έναρξή του, και το αντίγραφο
+μιας πρόκλησης μέσα σε περίπου μία ώρα αφού συμπληρώσει 24 ώρες ή περάσουν δύο ώρες από την ώρα της.
+Από τις 20 Οκτωβρίου 2026, οι κανόνες ασφαλείας της βάσης μας δεν επιτρέπουν στον επισκέπτη να
+διαβάσει κανένα ματς και καμία πρόκληση, ούτε αν τα ζητήσει απευθείας από τη βάση, οπότε δεν φτάνει
+σε καμία σημείωση, και οι εκδόσεις 2.3.0 έως 2.3.2 δεν δείχνουν πια ματς στον επισκέπτη. Στη βάση
+μας, ο επισκέπτης μπορεί να διαβάσει μόνο τα αντίγραφα των ανοιχτών ματς και προκλήσεων, τις
+δηλώσεις ότι ψάχνει κάποιος παιχνίδι, τις αίθουσες, όσα γράφουμε παρακάτω για τα ματς που βρήκαν
+αντίπαλο, και ρυθμίσεις και λίστες χωρίς προσωπικά δεδομένα, όπως τις χώρες και τις πόλεις της
+εφαρμογής και τη λίστα των αιθουσών στην Κατάταξη. Από την έκδοση 2.3.0 της εφαρμογής, μπορείς να
+ρίξεις μια ματιά πριν φτιάξεις λογαριασμό, με το «Ρίξε πρώτα μια ματιά» στην πρώτη οθόνη. Οι
+προηγούμενες εκδόσεις δεν έχουν λειτουργία επισκέπτη. Τότε η εφαρμογή συνδέεται ανώνυμα στο Firebase
+Authentication και παίρνει ένα τυχαίο αναγνωριστικό επισκέπτη, χωρίς όνομα, email, κωδικό ή προφίλ.
+Ως επισκέπτης βλέπεις τα ανοιχτά ματς, τις σελίδες τους και τις αίθουσες, αλλά όχι τις σημειώσεις
+των διοργανωτών. Στη σελίδα ενός ματς, αντί για τη σημείωση, βλέπεις «Η σημείωση του διοργανωτή
+είναι για παίκτες με λογαριασμό». Για να δημοσιεύσεις, να ζητήσεις να μπεις σε ματς, να αποκλείσεις
+παίκτη ή να λαμβάνεις ειδοποιήσεις χρειάζεσαι λογαριασμό. Μπορείς όμως να κάνεις αναφορά για έναν
+παίκτη από τη σελίδα ενός ματς, από μια δήλωση ότι ψάχνει παιχνίδι ή από μια πρόκληση, και η αναφορά
+κρατά το αναγνωριστικό επισκέπτη στη θέση του αναγνωριστικού χρήστη. Μπορείς επίσης να μας στείλεις
+σχόλια από την εφαρμογή, που κρατούν κι αυτά το αναγνωριστικό επισκέπτη στη θέση του αναγνωριστικού
+χρήστη. Για τον επισκέπτη δεν κρατάμε προφίλ, κάρτα παίκτη ούτε αναγνωριστικό ειδοποιήσεων. Το
+Firebase Analytics καταγράφει ότι διάλεξες να ρίξεις μια ματιά, χωρίς καμία άλλη λεπτομέρεια. Όταν
+φτιάξεις λογαριασμό, αυτός έχει δικό του αναγνωριστικό. Το αναγνωριστικό επισκέπτη μένει στο
+Firebase Authentication μέχρι να το διαγράψουμε: προς το παρόν δεν σβήνεται αυτόματα, ούτε όταν
+φτιάξεις λογαριασμό. Ματς που βρήκαν αντίπαλο. Μετράμε τα ματς που βρήκαν αντίπαλο σε κάθε πόλη και
+αίθουσα, και δείχνουμε σε όλους όσοι χρησιμοποιούν την εφαρμογή, και στους επισκέπτες, αυτούς τους
+αριθμούς, τις ώρες με τα περισσότερα ματς, και την αίθουσα, το παιχνίδι, το race και την ώρα των
+πρόσφατων. Αυτές οι συνόψεις δεν περιέχουν ποτέ όνομα ή αναγνωριστικό χρήστη. Δίπλα στο όνομα του
+διοργανωτή στις δημοσιεύσεις του δείχνουμε πόσα ματς έχει παίξει με επιβεβαιωμένο σκορ, από τρία και
+πάνω. Όποιος ανοίγει ως επισκέπτης σύνδεσμο για ματς που βρήκε αντίπαλο βλέπει ότι έκλεισε και σε
+ποια αίθουσα, ποτέ ποιοι παίζουν. Κατάταξη. Από την έκδοση 2.4.7, η Κατάταξη δείχνει, για μία χώρα
+τη φορά, τις αίθουσες όπου παίζει ο κόσμος και τους παίκτες που παίζουν περισσότερο, στη θέση των
+μηνιαίων κατατάξεων του Προφίλ. Ο διακομιστής μας υπολογίζει τις δύο λίστες κάθε ώρα από τα ματς και
+τις προκλήσεις, και ένα ματς μετράει στη χώρα της αίθουσάς του. Για τις αίθουσες μετράνε τα ματς που
+παίχτηκαν με επιβεβαιωμένο σκορ τις τελευταίες 60 ημέρες και τα ανοιχτά ματς και οι ανοιχτές
+προκλήσεις των επόμενων 7 ημερών, όχι τα check-in, τα ακυρωμένα ματς ή τα παιχνίδια στο τραπέζι. Η
+λίστα των αιθουσών δεν αναφέρει κανέναν παίκτη ούτε πόσα ματς παίχτηκαν, και τη βλέπουν όλοι, και οι
 επισκέπτες. Η λίστα των παικτών κατατάσσει, έως 20 παίκτες, όσους έπαιξαν τα περισσότερα ματς με
 επιβεβαιωμένο σκορ τις τελευταίες 30 ημέρες, έως δύο την εβδομάδα με τον ίδιο αντίπαλο, ποτέ με βάση
 τις νίκες. Για κάθε παίκτη κρατά το αναγνωριστικό χρήστη, το όνομα, τη φωτογραφία, την κατηγορία και

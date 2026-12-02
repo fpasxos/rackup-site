@@ -563,8 +563,8 @@ class EmailReadingTest(unittest.TestCase):
         emails = one_paragraph(current("privacy.html"), "Emails to us.")
         for said in ("which is a Gmail account. Google processes these emails under its own terms and privacy "
                      "policy, on its servers around the world.",
-                     "Until 2 December 2026, Claude, an AI assistant made by Anthropic, read the new ones for our "
-                     "daily summary. We have stopped that."):
+                     "Until 2 December 2026, Claude, an AI assistant made by Anthropic, read emails in this mailbox "
+                     "for us, for example for our daily summary. We have stopped that."):
             self.assertIn(said, emails)
         for gone in ("service provider", "reads", "opens the whole email"):
             self.assertNotIn(gone, emails)
@@ -573,8 +573,9 @@ class EmailReadingTest(unittest.TestCase):
         emails = one_paragraph(current("privacy.html"), "Τα email σου προς εμάς.")
         for said in ("που είναι λογαριασμός Gmail. Η Google επεξεργάζεται αυτά τα email σύμφωνα με τους δικούς της "
                      "όρους και την πολιτική απορρήτου της, στους διακομιστές της σε όλο τον κόσμο.",
-                     "Έως τις 2 Δεκεμβρίου 2026, ο Claude, ένας βοηθός τεχνητής νοημοσύνης της Anthropic, διάβαζε τα "
-                     "νέα email για την ημερήσια σύνοψή μας. Το έχουμε σταματήσει."):
+                     "Έως τις 2 Δεκεμβρίου 2026, ο Claude, ένας βοηθός τεχνητής νοημοσύνης της Anthropic, διάβαζε για "
+                     "εμάς email σε αυτό το γραμματοκιβώτιο, για παράδειγμα για την ημερήσια σύνοψή μας. Το έχουμε "
+                     "σταματήσει."):
             self.assertIn(said, emails)
         for gone in ("πάροχος υπηρεσιών", "διαβάζει", "ανοίγει ολόκληρο"):
             self.assertNotIn(gone, emails)
