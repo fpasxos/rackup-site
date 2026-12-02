@@ -488,10 +488,8 @@ class LiveAppCorrectionsTest(unittest.TestCase):
                      "the copy of our records and your settings, notes and invites are part of the iPhone's own backups"):
             self.assertIn(said, phone)
         emails = one_paragraph(page, "Emails to us.")
-        for said in ("which is a Gmail account", "Deleting your account does not delete them",
-                     "Claude, an AI assistant made by Anthropic", "It only reads",
-                     "So Anthropic, like Google, processes your emails for us as a service provider."):
-            self.assertIn(said, emails)
+        for said in ("which is a Gmail account", "Deleting your account does not delete them"):
+            self.assertIn(said, emails)  # who reads them: EmailReadingTest
         items = {visible_text(li) for li in re.findall(r"<li>(.*?)</li>", main_html(page), re.S)}
         self.assertIn("Emails to us: answering the messages you send us rests on our legitimate interests "
                       "(Article 6(1)(f)), and handling a request about your rights on our legal obligation "
@@ -502,7 +500,7 @@ class LiveAppCorrectionsTest(unittest.TestCase):
             self.assertTrue(one_paragraph(page, opening))
         self.assertIn("κλειδοθήκη (keychain)", one_paragraph(page, "Στο τηλέφωνό σου."))
         greek_emails = one_paragraph(page, "Τα email σου προς εμάς.")
-        for said in ("Η διαγραφή του λογαριασμού σου δεν τα σβήνει", "τη διεύθυνση email σου", "της Anthropic",
+        for said in ("Η διαγραφή του λογαριασμού σου δεν τα σβήνει", "τη διεύθυνση email σου",
                      "η νομική μας υποχρέωση"):
             self.assertIn(said, greek_emails)
         self.assertIn("οι ρυθμίσεις, οι σημειώσεις και οι προσκλήσεις σου", one_paragraph(page, "Στο τηλέφωνό σου."))
@@ -555,6 +553,43 @@ class RetentionPeriodsTest(unittest.TestCase):
                      "2 years after the last message in the conversation", "How long we keep it",
                      "What survives deletion", "in the summary in Greek too"):
             self.assertIn(said, newest)
+
+
+class EmailReadingTest(unittest.TestCase):
+    """Fanis, 2 Dec 2026: Claude no longer reads the support mailbox, and Google keeps it under its own
+    terms, so no line may say that an assistant reads the emails or call anyone a service provider for them."""
+
+    def test_the_emails_paragraph_says_who_handles_them_now(self):
+        emails = one_paragraph(current("privacy.html"), "Emails to us.")
+        for said in ("which is a Gmail account. Google processes these emails under its own terms and privacy "
+                     "policy, on its servers around the world.",
+                     "Until 2 December 2026, Claude, an AI assistant made by Anthropic, read the new ones for our "
+                     "daily summary. We have stopped that."):
+            self.assertIn(said, emails)
+        for gone in ("service provider", "reads", "opens the whole email"):
+            self.assertNotIn(gone, emails)
+
+    def test_the_summary_in_greek_agrees(self):
+        emails = one_paragraph(current("privacy.html"), "Τα email σου προς εμάς.")
+        for said in ("που είναι λογαριασμός Gmail. Η Google επεξεργάζεται αυτά τα email σύμφωνα με τους δικούς της "
+                     "όρους και την πολιτική απορρήτου της, στους διακομιστές της σε όλο τον κόσμο.",
+                     "Έως τις 2 Δεκεμβρίου 2026, ο Claude, ένας βοηθός τεχνητής νοημοσύνης της Anthropic, διάβαζε τα "
+                     "νέα email για την ημερήσια σύνοψή μας. Το έχουμε σταματήσει."):
+            self.assertIn(said, emails)
+        for gone in ("πάροχος υπηρεσιών", "διαβάζει", "ανοίγει ολόκληρο"):
+            self.assertNotIn(gone, emails)
+
+    def test_the_newest_note_and_the_chain_say_it(self):
+        page = current("privacy.html")
+        newest = next(p for p in paragraphs(page) if p.startswith("What changed on "))
+        for said in ("Claude, an AI assistant made by Anthropic, no longer reads the emails you send us",
+                     "We stopped Claude's reading on 2 December 2026.",
+                     "Google processes them under its own terms and privacy policy, and while Claude read them, "
+                     "Anthropic did so under its own."):
+            self.assertIn(said, newest)
+        (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
+        self.assertIn("for 2 years after the last message, and that Claude no longer reads those emails, and supersedes "
+                      "the version dated 1 December 2026", chain)
 
 
 if __name__ == "__main__":
