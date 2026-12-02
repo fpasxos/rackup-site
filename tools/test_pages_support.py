@@ -566,9 +566,11 @@ class EmailReadingTest(unittest.TestCase):
                      "policy, on its servers around the world.",
                      "Until 2 December 2026, Claude, an AI assistant made by Anthropic, read emails people sent us "
                      "there, for example for our daily summary, and helped us answer some. We have stopped that. "
-                     "Anthropic processed what Claude read under its own terms and privacy policy, in the United "
-                     "States too, for which that policy relies on adequacy decisions and standard contractual "
-                     "clauses, and may keep it for as long as that policy says."):
+                     "Anthropic processed what Claude read under its own terms and privacy policy, on servers in the "
+                     "United States or in other countries outside the European Economic Area. That policy and its "
+                     "policy for people who are not its users list what it relies on for transfers outside the "
+                     "European Economic Area (adequacy decisions, standard contractual clauses or, in certain "
+                     "situations, derogations that the law allows) and how it decides how long to keep the data."):
             self.assertIn(said, emails)
         for gone in ("service provider", "reads", "opens the whole email"):
             self.assertNotIn(gone, emails)
@@ -580,9 +582,11 @@ class EmailReadingTest(unittest.TestCase):
                      "Έως τις 2 Δεκεμβρίου 2026, ο Claude, ένας βοηθός τεχνητής νοημοσύνης της Anthropic, διάβαζε email "
                      "που μας έστελναν εκεί, για παράδειγμα για την ημερήσια σύνοψή μας, και μας βοηθούσε να "
                      "απαντήσουμε σε μερικά. Το έχουμε σταματήσει. Η Anthropic επεξεργάστηκε ό,τι διάβασε ο Claude "
-                     "σύμφωνα με τους δικούς της όρους και την πολιτική απορρήτου της, και στις Ηνωμένες Πολιτείες, "
-                     "για τις οποίες η πολιτική αυτή βασίζεται σε αποφάσεις επάρκειας και σε τυποποιημένες συμβατικές "
-                     "ρήτρες, και μπορεί να το κρατήσει για όσο λέει η πολιτική αυτή."):
+                     "σύμφωνα με τους δικούς της όρους και την πολιτική απορρήτου της, σε διακομιστές στις Ηνωμένες "
+                     "Πολιτείες ή σε άλλες χώρες εκτός ΕΟΧ. Η πολιτική αυτή και η πολιτική της για όσους δεν είναι "
+                     "χρήστες της λένε σε τι βασίζεται για τις διαβιβάσεις εκτός ΕΟΧ (αποφάσεις επάρκειας, "
+                     "τυποποιημένες συμβατικές ρήτρες ή, σε ορισμένες περιπτώσεις, παρεκκλίσεις που επιτρέπει ο νόμος) "
+                     "και πώς αποφασίζει για πόσο κρατά τα δεδομένα."):
             self.assertIn(said, emails)
         for gone in ("πάροχος υπηρεσιών", "διαβάζει", "ανοίγει ολόκληρο"):
             self.assertNotIn(gone, emails)
@@ -615,7 +619,7 @@ class EmailReadingTest(unittest.TestCase):
 
     def test_the_transfer_terms_leave_the_emails_out_in_both_languages(self):
         page = current("privacy.html")
-        (english,) = [p for p in paragraphs(page) if p.startswith("When your data is processed outside")]
+        (english,) = [p for p in paragraphs(page) if p.startswith("When these services process your data outside")]
         self.assertIn("The emails you send us are not under these terms: for them Google relies on the same framework "
                       "and clauses under its own privacy policy, as its page on data transfers says.", english)
         (greek,) = [p for p in paragraphs(page) if "Firebase Data Processing and Security Terms και" in p]
