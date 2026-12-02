@@ -567,7 +567,8 @@ class EmailReadingTest(unittest.TestCase):
                      "Until 2 December 2026, Claude, an AI assistant made by Anthropic, read emails people sent us "
                      "there, for example for our daily summary, and helped us answer some. We have stopped that. "
                      "Anthropic processed what Claude read under its own terms and privacy policy, in the United "
-                     "States too, and may keep it for as long as that policy says."):
+                     "States too, for which that policy relies on adequacy decisions and standard contractual "
+                     "clauses, and may keep it for as long as that policy says."):
             self.assertIn(said, emails)
         for gone in ("service provider", "reads", "opens the whole email"):
             self.assertNotIn(gone, emails)
@@ -580,7 +581,8 @@ class EmailReadingTest(unittest.TestCase):
                      "που μας έστελναν εκεί, για παράδειγμα για την ημερήσια σύνοψή μας, και μας βοηθούσε να "
                      "απαντήσουμε σε μερικά. Το έχουμε σταματήσει. Η Anthropic επεξεργάστηκε ό,τι διάβασε ο Claude "
                      "σύμφωνα με τους δικούς της όρους και την πολιτική απορρήτου της, και στις Ηνωμένες Πολιτείες, "
-                     "και μπορεί να το κρατήσει για όσο λέει αυτή η πολιτική."):
+                     "για τις οποίες η πολιτική αυτή βασίζεται σε αποφάσεις επάρκειας και σε τυποποιημένες συμβατικές "
+                     "ρήτρες, και μπορεί να το κρατήσει για όσο λέει η πολιτική αυτή."):
             self.assertIn(said, emails)
         for gone in ("πάροχος υπηρεσιών", "διαβάζει", "ανοίγει ολόκληρο"):
             self.assertNotIn(gone, emails)
@@ -588,7 +590,11 @@ class EmailReadingTest(unittest.TestCase):
     def test_the_newest_note_and_the_chain_say_it(self):
         page = current("privacy.html")
         newest = next(p for p in paragraphs(page) if p.startswith("What changed on "))
-        for said in ("Claude, an AI assistant made by Anthropic, no longer reads the emails you send us",
+        for said in ("This version does not change what the apps collect",
+                     "Claude, an AI assistant made by Anthropic, no longer reads the emails you send us",
+                     "We also correct three things this policy said on 1 December: that Claude read only the new "
+                     "emails, that it never replied, and that Anthropic and Google process your emails for us as "
+                     "service providers.",
                      "We stopped Claude's reading on 2 December 2026.",
                      "Claude also read older ones and sent some replies that we had approved. Google processes your "
                      "emails under its own terms and privacy policy, and while Claude read them, Anthropic did so "
@@ -614,7 +620,7 @@ class EmailReadingTest(unittest.TestCase):
                       "and clauses under its own privacy policy, as its page on data transfers says.", english)
         (greek,) = [p for p in paragraphs(page) if "Firebase Data Processing and Security Terms και" in p]
         self.assertIn("Τα email που μας στέλνεις δεν υπάγονται σε αυτούς τους όρους: γι' αυτά η Google βασίζεται στο ίδιο "
-                      "πλαίσιο και στις ίδιες ρήτρες, με τη δική της πολιτική απορρήτου, όπως λέει η σελίδα της για τις "
+                      "πλαίσιο και στις ίδιες ρήτρες, σύμφωνα με τη δική της πολιτική απορρήτου, όπως λέει η σελίδα της για τις "
                       "διαβιβάσεις δεδομένων.", greek)
 
 
