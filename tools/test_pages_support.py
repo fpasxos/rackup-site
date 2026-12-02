@@ -566,11 +566,11 @@ class EmailReadingTest(unittest.TestCase):
                      "policy, on its servers around the world.",
                      "Until 2 December 2026, Claude, an AI assistant made by Anthropic, read emails people sent us "
                      "there, for example for our daily summary, and helped us answer some. We have stopped that. "
-                     "Anthropic processed what Claude read under its own terms and privacy policy, on servers in the "
-                     "United States or in other countries outside the European Economic Area. That policy and its "
-                     "policy for people who are not its users list what it relies on for transfers outside the "
-                     "European Economic Area (adequacy decisions, standard contractual clauses or, in certain "
-                     "situations, derogations that the law allows) and how it decides how long to keep the data."):
+                     "Anthropic processed what Claude read under its own terms and privacy policy, in the United "
+                     "States or in other countries outside the European Economic Area. That policy and its policy "
+                     "for people who are not its users say what it relies on for transfers outside the European "
+                     "Economic Area (adequacy decisions, standard contractual clauses or, in certain situations, "
+                     "derogations that the law allows) and how it decides how long to keep the data."):
             self.assertIn(said, emails)
         for gone in ("service provider", "reads", "opens the whole email"):
             self.assertNotIn(gone, emails)
@@ -582,7 +582,7 @@ class EmailReadingTest(unittest.TestCase):
                      "Έως τις 2 Δεκεμβρίου 2026, ο Claude, ένας βοηθός τεχνητής νοημοσύνης της Anthropic, διάβαζε email "
                      "που μας έστελναν εκεί, για παράδειγμα για την ημερήσια σύνοψή μας, και μας βοηθούσε να "
                      "απαντήσουμε σε μερικά. Το έχουμε σταματήσει. Η Anthropic επεξεργάστηκε ό,τι διάβασε ο Claude "
-                     "σύμφωνα με τους δικούς της όρους και την πολιτική απορρήτου της, σε διακομιστές στις Ηνωμένες "
+                     "σύμφωνα με τους δικούς της όρους και την πολιτική απορρήτου της, στις Ηνωμένες "
                      "Πολιτείες ή σε άλλες χώρες εκτός ΕΟΧ. Η πολιτική αυτή και η πολιτική της για όσους δεν είναι "
                      "χρήστες της λένε σε τι βασίζεται για τις διαβιβάσεις εκτός ΕΟΧ (αποφάσεις επάρκειας, "
                      "τυποποιημένες συμβατικές ρήτρες ή, σε ορισμένες περιπτώσεις, παρεκκλίσεις που επιτρέπει ο νόμος) "
@@ -607,6 +607,13 @@ class EmailReadingTest(unittest.TestCase):
         (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
         self.assertIn("for 2 years after the last message, and that Claude no longer reads those emails, and supersedes "
                       "the version dated 1 December 2026", chain)
+
+    def test_both_languages_link_both_of_anthropics_policies(self):
+        for paragraph in re.findall(r"<p>(.*?)</p>", main_html(current("privacy.html")), re.S):
+            if "Anthropic processed what" in paragraph or "Anthropic επεξεργάστηκε" in paragraph:
+                self.assertIn('<a href="https://www.anthropic.com/legal/privacy">', paragraph)
+                self.assertIn('<a href="https://www.anthropic.com/legal/non-user-privacy-policy">', paragraph)
+        self.assertEqual(2, main_html(current("privacy.html")).count("anthropic.com/legal/non-user-privacy-policy"))
 
     def test_no_other_line_names_an_assistant(self):
         page = current("privacy.html")
