@@ -465,12 +465,11 @@ class LiveAppCorrectionsTest(unittest.TestCase):
         for said in ("Since 9 November 2026", "BigQuery", "EU multi-region", "It holds no user id, name or email address."):
             self.assertIn(said, where)
         (kept,) = [i for i in items if i.startswith("The copy of analytics events in BigQuery:")]
-        for said in ("kept until we delete it", "We have set no expiry for it", "up to 14 days"):
-            self.assertIn(said, kept)
+        self.assertIn("up to 14 days", kept)  # how long it is kept: RetentionPeriodsTest
         text = visible_text(main)
         for said in ("your profile photo and the copy of the analytics events in BigQuery are in the European Union",
                      "Cloud Logging, App Check and BigQuery", "Αντίγραφο των συμβάντων στο BigQuery.",
-                     "χωρίς ορισμένη λήξη", "και το ημερήσιο αντίγραφο των συμβάντων χρήσης στο BigQuery"):
+                     "και το ημερήσιο αντίγραφο των συμβάντων χρήσης στο BigQuery"):
             self.assertIn(said, text)
 
     def test_crash_reports_name_their_breadcrumbs(self):
@@ -489,12 +488,9 @@ class LiveAppCorrectionsTest(unittest.TestCase):
                      "the copy of our records and your settings, notes and invites are part of the iPhone's own backups"):
             self.assertIn(said, phone)
         emails = one_paragraph(page, "Emails to us.")
-        for said in ("which is a Gmail account", "We have not set a fixed period for them",
-                     "deleting your account does not delete them", "Claude, an AI assistant made by Anthropic",
-                     "It only reads", "So Anthropic, like Google, processes your emails for us as a service provider."):
-            self.assertIn(said, emails)
+        for said in ("which is a Gmail account", "Deleting your account does not delete them"):
+            self.assertIn(said, emails)  # who reads them: EmailReadingTest
         items = {visible_text(li) for li in re.findall(r"<li>(.*?)</li>", main_html(page), re.S)}
-        self.assertIn("Emails to us: until we delete them. There is no fixed period yet.", items)
         self.assertIn("Emails to us: answering the messages you send us rests on our legitimate interests "
                       "(Article 6(1)(f)), and handling a request about your rights on our legal obligation "
                       "(Article 6(1)(c)).", items)
@@ -504,10 +500,131 @@ class LiveAppCorrectionsTest(unittest.TestCase):
             self.assertTrue(one_paragraph(page, opening))
         self.assertIn("κλειδοθήκη (keychain)", one_paragraph(page, "Στο τηλέφωνό σου."))
         greek_emails = one_paragraph(page, "Τα email σου προς εμάς.")
-        for said in ("η διαγραφή του λογαριασμού σου δεν τα σβήνει", "τη διεύθυνση email σου", "της Anthropic",
+        for said in ("Η διαγραφή του λογαριασμού σου δεν τα σβήνει", "τη διεύθυνση email σου",
                      "η νομική μας υποχρέωση"):
             self.assertIn(said, greek_emails)
         self.assertIn("οι ρυθμίσεις, οι σημειώσεις και οι προσκλήσεις σου", one_paragraph(page, "Στο τηλέφωνό σου."))
+
+
+class RetentionPeriodsTest(unittest.TestCase):
+    """Fanis's periods of 30 Nov 2026, as GDPR Art. 13(2)(a) asks: the BigQuery copy 14 months (each
+    export table expires 425 days on) and emails 2 years after the last message, never "until we delete"."""
+
+    def items(self):
+        return [visible_text(li) for li in re.findall(r"<li>(.*?)</li>", main_html(current("privacy.html")), re.S)]
+
+    def test_how_long_we_keep_it_gives_both_periods(self):
+        items = self.items()
+        (bigquery,) = [i for i in items if i.startswith("The copy of analytics events in BigQuery:")]
+        self.assertIn("each day's copy is kept for about 14 months, and then BigQuery deletes it automatically", bigquery)
+        (emails,) = [i for i in items if i.startswith("Emails to us: for")]
+        self.assertEqual("Emails to us: for 2 years after the last message in the conversation, and then we delete "
+                         "them.", emails)
+        for item in (bigquery, emails):
+            self.assertNotIn("until we delete", item)
+
+    def test_the_emails_paragraph_and_what_survives_deletion_agree(self):
+        emails = one_paragraph(current("privacy.html"), "Emails to us.")
+        self.assertIn("We keep your emails for 2 years after the last message in the conversation, and then delete "
+                      "them.", emails)
+        (copy,) = [i for i in self.items() if i.startswith("Analytics events, and their copy in BigQuery, stay")]
+        self.assertIn("The copy in BigQuery is kept for about 14 months", copy)
+        (mail,) = [i for i in self.items() if i.startswith("Emails you sent us stay")]
+        self.assertIn("stay in our mailbox for 2 years after the last message in the conversation", mail)
+        for said in (emails, copy, mail):
+            self.assertNotIn("until we delete", said)
+            self.assertNotIn("fixed period", said)
+
+    def test_the_summary_in_greek_gives_both_periods(self):
+        page = current("privacy.html")
+        bigquery = one_paragraph(page, "Αντίγραφο των συμβάντων στο BigQuery.")
+        self.assertIn("Το αντίγραφο κάθε ημέρας το κρατάμε περίπου 14 μήνες και μετά το BigQuery το σβήνει αυτόματα",
+                      bigquery)
+        emails = one_paragraph(page, "Τα email σου προς εμάς.")
+        self.assertIn("Τα email σου τα κρατάμε για 2 χρόνια από το τελευταίο μήνυμα της συνομιλίας και μετά τα "
+                      "διαγράφουμε.", emails)
+        for old in ("ώσπου να το διαγράψουμε", "ώσπου να τα διαγράψουμε", "χωρίς ορισμένη λήξη",
+                    "Δεν έχουμε ορίσει συγκεκριμένο διάστημα"):
+            self.assertNotIn(old, bigquery + emails)
+
+    def test_the_newest_note_says_what_changed(self):
+        newest = next(p for p in paragraphs(current("privacy.html")) if p.startswith("What changed on "))
+        for said in ("Until now this policy said that we keep the copy of the analytics events in BigQuery, and the "
+                     "emails you send us, until we delete them.", "kept for about 14 months",
+                     "2 years after the last message in the conversation", "How long we keep it",
+                     "What survives deletion", "in the summary in Greek too"):
+            self.assertIn(said, newest)
+
+
+class EmailReadingTest(unittest.TestCase):
+    """Fanis, 2 Dec 2026: an AI assistant no longer reads the support mailbox, Google keeps it under its own terms,
+    and the page says what the assistant did without naming it; the 1 December note keeps its words."""
+
+    def test_the_emails_paragraph_says_who_handles_them_now(self):
+        emails = one_paragraph(current("privacy.html"), "Emails to us.")
+        for said in ("which is a Gmail account. Google processes these emails under its own terms and privacy "
+                     "policy, on its servers around the world.",
+                     "Until 2 December 2026, an AI assistant made by a US company read emails people sent us there, "
+                     "for example for our daily summary, and helped us answer some. We have stopped that. The "
+                     "company's group processed what the assistant read under its own terms and privacy policies, "
+                     "also outside the European Economic Area."):
+            self.assertIn(said, emails)
+        for gone in ("service provider", "reads", "opens the whole email"):
+            self.assertNotIn(gone, emails)
+
+    def test_the_summary_in_greek_agrees(self):
+        emails = one_paragraph(current("privacy.html"), "Τα email σου προς εμάς.")
+        for said in ("που είναι λογαριασμός Gmail. Η Google επεξεργάζεται αυτά τα email σύμφωνα με τους δικούς της "
+                     "όρους και την πολιτική απορρήτου της, στους διακομιστές της σε όλο τον κόσμο.",
+                     "Έως τις 2 Δεκεμβρίου 2026, ένας βοηθός τεχνητής νοημοσύνης μιας αμερικανικής εταιρείας διάβαζε "
+                     "email που μας έστελναν εκεί, για παράδειγμα για την ημερήσια σύνοψή μας, και μας βοηθούσε να "
+                     "απαντήσουμε σε μερικά. Το έχουμε σταματήσει. Ο όμιλος της εταιρείας, σύμφωνα με τους δικούς "
+                     "του όρους και τις πολιτικές απορρήτου του, επεξεργάστηκε ό,τι διάβασε ο βοηθός, και εκτός ΕΟΧ."):
+            self.assertIn(said, emails)
+        for gone in ("πάροχος υπηρεσιών", "διαβάζει", "ανοίγει ολόκληρο"):
+            self.assertNotIn(gone, emails)
+
+    def test_the_newest_note_and_the_chain_say_it(self):
+        page = current("privacy.html")
+        newest = next(p for p in paragraphs(page) if p.startswith("What changed on "))
+        for said in ("This version does not change what the apps collect",
+                     "and we no longer have an AI assistant read the emails you send us: we stopped that on 2 December "
+                     "2026.",
+                     "We also correct three things this policy said on 1 December: that the assistant read only the "
+                     "new emails, that it never replied, and that its maker and Google process your emails for us as "
+                     "service providers.",
+                     "The assistant also read older ones and sent some replies that we had approved. Google processes your "
+                     "emails under its own terms and privacy policy, and while the assistant read them, its maker's "
+                     "group did so under its own."):
+            self.assertIn(said, newest)
+        (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
+        self.assertIn("for 2 years after the last message, and that we no longer have an AI assistant read those emails, "
+                      "and supersedes the version dated 1 December 2026", chain)
+
+    def test_only_the_note_for_1_december_names_the_assistant_and_its_maker(self):
+        page = current("privacy.html")
+        items = [visible_text(li) for li in re.findall(r"<li>(.*?)</li>", main_html(page), re.S)]
+        (named,) = [p for p in paragraphs(page) + items if "Claude" in p or "Anthropic" in p]
+        self.assertTrue(named.startswith("What changed on 1 December 2026."), named[:60])
+        before, rest = page.split("What changed on 1 December 2026.", 1)
+        for name in ("claude", "anthropic"):  # links, titles and the head included
+            self.assertNotIn(name, (before + rest.split("</p>", 1)[1]).lower())
+        # An assistant is named as a kind, and only where the reading is described.
+        told = [p for p in paragraphs(page) + items if "AI assistant" in p or "βοηθός τεχνητής νοημοσύνης" in p]
+        for opening in ("What changed on 3 December 2026.", "What changed on 1 December 2026.", "Emails to us.",
+                        "If this policy changes,", "Τα email σου προς εμάς."):
+            self.assertEqual(1, sum(p.startswith(opening) for p in told), opening)
+        self.assertEqual(5, len(told))
+
+    def test_the_transfer_terms_leave_the_emails_out_in_both_languages(self):
+        page = current("privacy.html")
+        (english,) = [p for p in paragraphs(page) if p.startswith("When these services process your data outside")]
+        self.assertIn("The emails you send us are not under these terms: for them Google relies on the same framework "
+                      "and clauses under its own privacy policy, as its page on data transfers says.", english)
+        (greek,) = [p for p in paragraphs(page) if "Firebase Data Processing and Security Terms και" in p]
+        self.assertIn("Τα email που μας στέλνεις δεν υπάγονται σε αυτούς τους όρους: γι' αυτά η Google βασίζεται στο ίδιο "
+                      "πλαίσιο και στις ίδιες ρήτρες, σύμφωνα με τη δική της πολιτική απορρήτου, όπως λέει η σελίδα της για τις "
+                      "διαβιβάσεις δεδομένων.", greek)
 
 
 if __name__ == "__main__":
