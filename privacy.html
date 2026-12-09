@@ -39,11 +39,19 @@
 <main id="main" class="container">
 <article class="prose">
   <h1>RackUp Privacy Policy</h1>
-  <p class="muted">Effective date: 3 December 2026 · Applies to the RackUp apps for Android
+  <p class="muted">Effective date: 9 December 2026 · Applies to the RackUp apps for Android
   and iPhone (<code>com.rackup.app</code>)</p>
   <p lang="el"><a href="#el">Στα Ελληνικά</a></p>
 
   <div class="card">
+    <p><strong>What changed on 9 December 2026.</strong> We now describe the daily limits on
+    reports and feedback. Our security rules refuse more reports from an account or a guest that
+    sent 20 within 24 hours, and more feedback from one that sent 10, until 24 hours have passed
+    since the first of them. We also describe the record our server keeps under your user id or
+    guest identifier to count them, and the lines it writes to its logs when someone reaches a
+    limit or when three different players report the same player within 24 hours. We say so under
+    <em>Safety: reports and blocks</em>, <em>Feedback</em>, <em>How long we keep it</em> and
+    <em>What deletion removes</em>, and in the summary in Greek too.</p>
     <p><strong>What changed on 3 December 2026.</strong> This version does not change what the apps
     collect, but we have set how long we keep two things, and we no longer have an AI assistant read
     the emails you send us: we stopped that on 2 December 2026. Until now this policy said that we
@@ -761,11 +769,28 @@
   their user id in a private list of yours. Blocking is invisible to the person blocked. It hides
   their posts from your feed and keeps them out of your player search, and it hides their quick
   messages and direct challenges, which also stop notifying you.</p>
+  <p><strong>Daily limits.</strong> So that no one can flood us with reports, our security rules
+  refuse more reports from an account, or a guest, that sent 20 within 24 hours, until 24 hours
+  have passed since the first of those 20. To count them, our server keeps a record under your
+  user id, or your guest identifier. Each time you send a report, it writes there the id and time
+  of each report you sent in the last 24 hours, at most 20, and, once you reach the limit, when it
+  ends. No app can read that record, and it is deleted with your account or your guest
+  identifier. When you reach the limit, our server writes a line to its logs with your user id
+  and how many reports you sent. When three different players report the same player within 24
+  hours, it writes a line with that player's user id, how many different players reported them
+  in those 24 hours and how many reports about them it read, never who sent them. Each of these
+  lines alerts us, so that we can look into it sooner, and stays in the logs for 30 days. A line
+  changes nothing for a player by itself.</p>
 
   <h3>Feedback</h3>
   <p>The feedback form in Settings sends us your user id, the category you pick, your message,
   the app version and build, and which platform you are on. Like reports, no app can read this
-  back.</p>
+  back. In the same way as for reports, our security rules refuse more feedback from an account,
+  or a guest, that sent 10 messages within 24 hours, each <em>Suggest a correction</em> for a
+  hall counting as one, until 24 hours have passed since the first of those 10. Our server keeps
+  the same kind of record for them, with at most 10 entries, which is deleted in the same way.
+  Reaching this limit also writes a line to our server's logs with your user id and how many
+  messages you sent, which alerts us too.</p>
 
   <h3>Notifications</h3>
   <p>We store a Firebase Cloud Messaging token for each of your devices, Android or iPhone, along
@@ -1394,6 +1419,10 @@
     <li><strong>Abuse reports</strong>: reports about you are kept as a safety record even after
         you delete your account, because a moderation history that vanishes on request is not a
         moderation history.</li>
+    <li><strong>Daily limits on reports and feedback</strong>: the records of the reports and
+        feedback messages you sent, until your account or your guest identifier is deleted. Each
+        new report or message rewrites its record, keeping only those of the last 24 hours, at
+        most 20 reports or 10 messages.</li>
     <li><strong>Crash and analytics records</strong>: held by Google under the Firebase project's
         own retention settings. They are not linked to your account, so they are not affected by
         account deletion and we cannot single out an individual's records.</li>
@@ -1451,6 +1480,7 @@
     <li>the record that keeps each of your invites to at most 10 friends at a time and 5 pushes;</li>
     <li>the records that keep your ladder pushes to a few a week, and the board updates that your
         joins and player card start to 6 a day;</li>
+    <li>the records that keep your reports and feedback to their daily limits;</li>
     <li>the count of the games you have played with a confirmed score;</li>
     <li>your follows of other players, and other players' follows of you;</li>
     <li>the ratings other players gave you;</li>
@@ -1560,10 +1590,12 @@
 
   <h2>Changes to this policy</h2>
   <p>If this policy changes, the new version is published at this address with a new effective
-  date, and we say at the top what changed. This version, dated 3 December 2026, says that we
-  keep the copy of analytics events in BigQuery for about 14 months and the emails you send us for
-  2 years after the last message, and that we no longer have an AI assistant read those emails, and supersedes
-  the version dated 1 December 2026, which added five
+  date, and we say at the top what changed. This version, dated 9 December 2026, says that we
+  limit how many reports and feedback messages an account or a guest can send in 24 hours, and
+  supersedes the version dated 3 December 2026, which said that we keep the copy of analytics
+  events in BigQuery for about 14 months and the emails you send us for 2 years after the last
+  message, and that we no longer have an AI assistant read those emails, and superseded the
+  version dated 1 December 2026, which added five
   things the apps and we already do: the identifier for vendor that Firebase Analytics collects
   on iPhone and why it gets no advertising ID on Android, the daily copy of analytics
   events in BigQuery, what a crash report carries, what the app keeps on your phone and the emails
@@ -2158,6 +2190,21 @@
   την αίθουσα στα αγαπημένα μπορεί να πάρουν και ειδοποίηση ότι μόλις ήρθε ένας παίκτης, το πολύ
   μία την ώρα για κάθε αίθουσα, που επίσης δεν λέει ποιος. Αν αποθηκεύσεις μια αναζήτηση,
   κρατάμε την πόλη του φίλτρου της, ακόμη κι αν την πρότεινε η εφαρμογή από τη θέση σου.</p>
+  <p><strong>Όρια σε αναφορές και σχόλια.</strong> Για να μη μας κατακλύζει κανείς, οι κανόνες
+  ασφαλείας της βάσης μας δεν δέχονται άλλες αναφορές από λογαριασμό ή επισκέπτη που έστειλε 20
+  μέσα σε 24 ώρες, ούτε άλλα σχόλια από όποιον έστειλε 10, όπου κάθε «Πρότεινε διόρθωση» για μια
+  αίθουσα μετράει ως ένα, ώσπου να περάσουν 24 ώρες από το πρώτο από αυτά. Για να τα μετρά, ο
+  διακομιστής μας κρατά μια εγγραφή στον λογαριασμό σου ή στο αναγνωριστικό επισκέπτη σου: κάθε
+  φορά που στέλνεις αναφορά ή σχόλια, γράφει εκεί το αναγνωριστικό και την ώρα όσων έστειλες τις
+  τελευταίες 24 ώρες, το πολύ 20 αναφορών ή 10 σχολίων, και, όταν φτάσεις στο όριο, πότε λήγει.
+  Καμία εφαρμογή δεν διαβάζει αυτές τις εγγραφές, και σβήνονται μαζί με τον λογαριασμό ή το
+  αναγνωριστικό επισκέπτη σου. Όταν φτάσεις σε ένα από τα όρια, ο διακομιστής μας γράφει στα
+  αρχεία καταγραφής του μια γραμμή με το αναγνωριστικό χρήστη σου και πόσα έστειλες. Όταν τρεις
+  διαφορετικοί παίκτες κάνουν αναφορά για τον ίδιο παίκτη μέσα σε 24 ώρες, γράφει μια γραμμή με
+  το αναγνωριστικό χρήστη εκείνου του παίκτη, πόσοι διαφορετικοί παίκτες τον ανέφεραν σε εκείνες
+  τις 24 ώρες και πόσες αναφορές για αυτόν διάβασε, ποτέ ποιοι τις έκαναν. Κάθε τέτοια γραμμή μάς
+  ειδοποιεί, για να το εξετάσουμε νωρίτερα, και μένει στα αρχεία καταγραφής 30 ημέρες. Από μόνη
+  της δεν αλλάζει τίποτα για κανέναν παίκτη.</p>
   <p>Διαγραφή λογαριασμού: μέσα από την εφαρμογή (Προφίλ → Ρυθμίσεις → Διαγραφή λογαριασμού) ή με
   email στο <a href="mailto:rackupbilliard@gmail.com">rackupbilliard@gmail.com</a>. Μαζί με τον
   λογαριασμό σου διαγράφονται η κάρτα παίκτη σου και η θέση σου στην Κατάταξη, οι συμμετοχές σου

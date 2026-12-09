@@ -547,8 +547,8 @@ class RetentionPeriodsTest(unittest.TestCase):
                     "Δεν έχουμε ορίσει συγκεκριμένο διάστημα"):
             self.assertNotIn(old, bigquery + emails)
 
-    def test_the_newest_note_says_what_changed(self):
-        newest = next(p for p in paragraphs(current("privacy.html")) if p.startswith("What changed on "))
+    def test_the_3_december_note_says_what_changed(self):
+        newest = next(p for p in paragraphs(current("privacy.html")) if p.startswith("What changed on 3 December 2026."))
         for said in ("Until now this policy said that we keep the copy of the analytics events in BigQuery, and the "
                      "emails you send us, until we delete them.", "kept for about 14 months",
                      "2 years after the last message in the conversation", "How long we keep it",
@@ -584,9 +584,9 @@ class EmailReadingTest(unittest.TestCase):
         for gone in ("πάροχος υπηρεσιών", "διαβάζει", "ανοίγει ολόκληρο"):
             self.assertNotIn(gone, emails)
 
-    def test_the_newest_note_and_the_chain_say_it(self):
+    def test_the_3_december_note_and_the_chain_say_it(self):
         page = current("privacy.html")
-        newest = next(p for p in paragraphs(page) if p.startswith("What changed on "))
+        newest = next(p for p in paragraphs(page) if p.startswith("What changed on 3 December 2026."))
         for said in ("This version does not change what the apps collect",
                      "and we no longer have an AI assistant read the emails you send us: we stopped that on 2 December "
                      "2026.",
@@ -599,7 +599,7 @@ class EmailReadingTest(unittest.TestCase):
             self.assertIn(said, newest)
         (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
         self.assertIn("for 2 years after the last message, and that we no longer have an AI assistant read those emails, "
-                      "and supersedes the version dated 1 December 2026", chain)
+                      "and superseded the version dated 1 December 2026", chain)
 
     def test_only_the_note_for_1_december_names_the_assistant_and_its_maker(self):
         page = current("privacy.html")
@@ -625,6 +625,87 @@ class EmailReadingTest(unittest.TestCase):
         self.assertIn("Τα email που μας στέλνεις δεν υπάγονται σε αυτούς τους όρους: γι' αυτά η Google βασίζεται στο ίδιο "
                       "πλαίσιο και στις ίδιες ρήτρες, σύμφωνα με τη δική της πολιτική απορρήτου, όπως λέει η σελίδα της για τις "
                       "διαβιβάσεις δεδομένων.", greek)
+
+
+def list_items(page):
+    return [visible_text(li) for li in re.findall(r"<li>(.*?)</li>", main_html(page), re.S)]
+
+
+def one_item(page, opening):
+    (found,) = [i for i in list_items(page) if i.startswith(opening)]
+    return found
+
+
+class DailyLimitsTest(unittest.TestCase):
+    """The daily limits on reports and feedback (rackup functions/writeCaps.js, capHolds() in
+    firestore.rules): the limits, the sender's record and the lines in the logs, in both languages."""
+
+    def test_the_limits_and_the_record(self):
+        page = current("privacy.html")
+        reports = one_paragraph(page, "Daily limits.")
+        for said in ("our security rules refuse more reports from an account, or a guest, that sent 20 within 24 hours",
+                     "until 24 hours have passed since the first of those 20",
+                     "our server keeps a record under your user id, or your guest identifier.",
+                     "the id and time of each report you sent in the last 24 hours, at most 20",
+                     "once you reach the limit, when it ends",
+                     "No app can read that record, and it is deleted with your account or your guest identifier."):
+            self.assertIn(said, reports)
+        feedback = one_paragraph(page, "The feedback form in Settings sends us")
+        for said in ("refuse more feedback from an account, or a guest, that sent 10 messages within 24 hours",
+                     "each Suggest a correction for a hall counting as one",
+                     "until 24 hours have passed since the first of those 10", "with at most 10 entries"):
+            self.assertIn(said, feedback)
+
+    def test_the_lines_in_the_logs(self):
+        page = current("privacy.html")
+        reports = one_paragraph(page, "Daily limits.")
+        for said in ("a line to its logs with your user id and how many reports you sent",
+                     "When three different players report the same player within 24 hours",
+                     "that player's user id", "never who sent them", "alerts us", "stays in the logs for 30 days",
+                     "A line changes nothing for a player by itself."):
+            self.assertIn(said, reports)
+        self.assertIn("with your user id and how many messages you sent, which alerts us too",
+                      one_paragraph(page, "The feedback form in Settings sends us"))
+
+    def test_retention_and_deletion(self):
+        page = current("privacy.html")
+        kept = one_item(page, "Daily limits on reports and feedback")
+        for said in ("until your account or your guest identifier is deleted",
+                     "keeping only those of the last 24 hours, at most 20 reports or 10 messages"):
+            self.assertIn(said, kept)
+        one_item(page, "the records that keep your reports and feedback to their daily limits;")
+
+    def test_the_summary_in_greek_agrees(self):
+        greek = one_paragraph(current("privacy.html"), "Όρια σε αναφορές και σχόλια.")
+        for said in ("λογαριασμό ή επισκέπτη που έστειλε 20 μέσα σε 24 ώρες", "από όποιον έστειλε 10",
+                     "κάθε «Πρότεινε διόρθωση» για μια αίθουσα μετράει ως ένα",
+                     "ώσπου να περάσουν 24 ώρες από το πρώτο από αυτά",
+                     "Καμία εφαρμογή δεν διαβάζει αυτές τις εγγραφές",
+                     "σβήνονται μαζί με τον λογαριασμό ή το αναγνωριστικό επισκέπτη σου",
+                     "με το αναγνωριστικό χρήστη σου και πόσα έστειλες",
+                     "τρεις διαφορετικοί παίκτες κάνουν αναφορά για τον ίδιο παίκτη μέσα σε 24 ώρες",
+                     "ποτέ ποιοι τις έκαναν", "μένει στα αρχεία καταγραφής 30 ημέρες"):
+            self.assertIn(said, greek)
+        for wrong in ("σημείωση", "σφαιριστήριο"):
+            self.assertNotIn(wrong, greek)
+
+    def test_the_newest_note_and_the_chain_say_it(self):
+        page = current("privacy.html")
+        newest = next(p for p in paragraphs(page) if p.startswith("What changed on "))
+        self.assertTrue(newest.startswith("What changed on 9 December 2026."), newest[:40])
+        for said in ("We now describe the daily limits on reports and feedback.",
+                     "refuse more reports from an account or a guest that sent 20 within 24 hours, and more feedback "
+                     "from one that sent 10",
+                     "the record our server keeps under your user id or guest identifier",
+                     "when someone reaches a limit or when three different players report the same player within 24 "
+                     "hours",
+                     "Safety: reports and blocks, Feedback, How long we keep it and What deletion removes",
+                     "in the summary in Greek too"):
+            self.assertIn(said, newest)
+        (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
+        self.assertIn("This version, dated 9 December 2026, says that we limit how many reports and feedback messages "
+                      "an account or a guest can send in 24 hours, and supersedes the version dated 3 December 2026, "
+                      "which said that we keep the copy", chain)
 
 
 if __name__ == "__main__":
