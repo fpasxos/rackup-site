@@ -39,11 +39,27 @@
 <main id="main" class="container">
 <article class="prose">
   <h1>RackUp Privacy Policy</h1>
-  <p class="muted">Effective date: 9 December 2026 · Applies to the RackUp apps for Android
+  <p class="muted">Effective date: XX January 2027 · Applies to the RackUp apps for Android
   and iPhone (<code>com.rackup.app</code>)</p>
   <p lang="el"><a href="#el">Στα Ελληνικά</a></p>
 
   <div class="card">
+    <p><strong>What changed on XX January 2027.</strong> This version describes two changes.
+    First, from version 2.5.2, the apps send usage analytics only if you say yes. A card in the
+    app asks you, and the <em>Usage analytics</em> switch in Settings lets you change your answer
+    at any time. Until you say yes, Firebase Analytics collects nothing on your phone, and from
+    that version our lawful basis for usage analytics is your consent. The same version turns off
+    Analytics' collection of the iPhone's identifier for vendor and of the advertising ID on
+    Android, and Google's three advertising settings for Analytics. Versions before 2.5.2 keep
+    sending usage analytics, as before, until you update the app. Second, if your profile was
+    created at or after 00:00 UTC on XX January 2027, our server keeps two details of the first
+    move it records for you: when it was saved, and its kind. From our records we now also count, as
+    totals, how many new players are active in their second week after signing up and in their
+    fifth, and how many of the players who opened the app made a move. We say so under <em>Your
+    account</em>, <em>Looking around as a guest</em>, <em>Crash diagnostics</em>, <em>App usage
+    analytics</em>, <em>Where your data is stored, and who processes it</em>, <em>Our lawful
+    basis</em>, <em>How long we keep it</em>, <em>What deletion removes</em> and <em>Your
+    rights</em>, and in the summary in Greek too.</p>
     <p><strong>What changed on 9 December 2026.</strong> We now describe the daily limits on reports
     and feedback. Our security rules refuse more reports from an account or a guest that sent 20
     within 24 hours, and more feedback from one that sent 10, until 24 hours have passed since the
@@ -430,6 +446,27 @@
   entries that tell a player about a game that fits their post. We look only at those totals,
   never at a single player, to judge our social media posts and ads and to see whether games
   fill.</p>
+  <p><strong>Return to play.</strong> From our records we also count, for each week's new
+  players, how many were active in their second week, and how many in their fifth. Active means
+  one of the moves above, a game played or a check-in at a hall. We also count how many players
+  opened the app each week, and how many of the players who opened it over 28 days made one of
+  those moves in those days. Whether a player opened the app we
+  judge from when the app last updated their notification token, described under
+  <em>Notifications</em>. As with the counts above, we look only at the totals, never at a single
+  player, to see whether new players start playing and keep playing.</p>
+  <p><strong>Your first move.</strong> If your profile was created at or after 00:00 UTC on
+  XX January 2027, our server also keeps two details on it: when the first move it records for you
+  was saved, and the kind of that move. The kind is a post (a match or an open challenge
+  you post, a match your weekly schedule posts on your behalf, a direct challenge you send, or a
+  game at the table that you log and the other player confirms), a request to join a match, a
+  claim (an open challenge you claim or a direct challenge you accept) or a looking-for-a-game
+  post. Being challenged, being the other player in a game at the table, accepting a request to
+  join your match and checking in at a hall are not moves. Our server writes the two details once
+  and never changes them, and a profile created before then never gets them. We use them only in the
+  counts described above, as totals and never player by player: how many new players make a first
+  move, of which kind, and whether they keep playing. They are not shown in the apps, and other
+  players cannot see them. We keep them for as long as your account exists, and they are deleted
+  with it.</p>
 
   <h3 id="guest">Looking around as a guest</h3>
   <p>From version 2.3.0 of the apps, you can look around either app before you create an
@@ -485,7 +522,8 @@
   Firebase Analytics records the event <code>guest_browse_started</code>, with no
   detail, and from then on it records a guest's use of the app as it does a player's, described
   under app usage analytics below, keyed on its own per installation identifier, not on the
-  guest identifier.</p>
+  guest identifier. From version 2.5.2, it records them only if you said yes on that phone, as
+  described there.</p>
   <p>When you create an account or sign in, you use that account, which has its own user id.
   Your guest identifier is not merged into it. How long guest identifiers are kept is under
   <em>How long we keep it</em>, below.</p>
@@ -942,12 +980,34 @@
   attach your account to a crash report.</strong> The app never calls Crashlytics' user id
   function, so reports carry no user id, only random identifiers, such as Crashlytics' own
   installation identifier and the Firebase installation ID described under <em>Where your data
-  is stored, and who processes it</em>. We do not match them to a person.</p>
+  is stored, and who processes it</em>. We do not match them to a person. From version 2.5.2,
+  crash reports are sent whatever you answer about usage analytics, and without a yes they carry
+  no analytics events.</p>
 
   <h3>App usage analytics (both apps)</h3>
-  <p>Both apps include <strong>Firebase Analytics</strong>, and it is on by default. The old
-  version of this policy said the app had no analytics profiles. That was wrong, and correcting
-  it was the main reason for the version dated 4 September 2026.</p>
+  <p>Both apps include <strong>Firebase Analytics</strong>. Before version 2.5.2 it is on by
+  default. From version 2.5.2 it is off until you say yes, as the next paragraph describes. The
+  old version of this policy said the app had no analytics profiles. That was wrong, and
+  correcting it was the main reason for the version dated 4 September 2026.</p>
+  <p><strong>Your choice, from version 2.5.2.</strong> Until you say yes, Firebase Analytics
+  collects nothing on your phone, and the app gives it no events and no user properties. The app
+  asks on a card titled <em>Usage analytics</em>, at the foot of Discover, after any other
+  one-time cards, whether you have an account or are looking around as a guest. The card says:
+  "Can this phone send Google Analytics how you use RackUp, like the screens you open and whether
+  your posts and requests go through? That data carries a random ID, never your name or account.
+  You can change your answer anytime in Settings." It has a link to this policy and two buttons,
+  <em>No</em> and <em>Yes</em>. If you answer neither, it shows on at most three launches of the
+  app, and analytics stays off. In Settings, <em>Privacy policy</em> opens <em>Privacy</em>, with
+  the <em>Usage analytics</em> switch, which is off until you say yes. Your answer is kept on that
+  phone, for that installation of the app. It is never sent to us, and it is not linked to your
+  account. Each time you answer, on the card or with the switch, and on the third launch that
+  shows the card unanswered, the app clears the data Analytics keeps on the phone, and Analytics
+  gets a new identifier there. A no, or turning the switch off, stops collection from then on,
+  but does not delete what was already sent. Whatever you answer, the apps turn off Analytics'
+  collection of the iPhone's identifier for vendor and of the advertising ID on Android, as
+  described under <em>Device identifiers</em>, and Google's three advertising settings for
+  Analytics: ad storage, ad user data and ad personalization. From this version, our lawful basis
+  for usage analytics is your consent.</p>
   <p>We log 39 events about how the app is used, the same on both apps, or 37 before version 2.5.0,
   which adds <code>ladder_joined</code> and <code>ladder_opened</code>, 33 before version 2.4.9,
   which adds <code>invite_shared</code>, <code>invite_joined</code>, <code>invite_undone</code> and
@@ -1068,7 +1128,8 @@
   from a search in Google Play gets Play's own tag
   instead. We read these only as totals, never player by player: how many first opens of the
   app, and how many sign-ups, followed each kind of link. That shows us which of our social
-  media posts, ads and posters bring new players. On iPhone the app collects nothing for this.
+  media posts, ads and posters bring new players. From version 2.5.2, Firebase Analytics sends
+  these tags only from a phone where you said yes. On iPhone the app collects nothing for this.
   Apple tells us only totals, such as how many downloads came from each of our campaign links,
   from our ads on the App Store, or from another app or website.</p>
   <p><strong>Links from posters, invites and shared games.</strong> On Android, when you install
@@ -1080,21 +1141,24 @@
   described above, and when the game is another player's open match, opening it also logs
   <code>match_viewed</code>, with the game's hall, as opening any such match does. On iPhone the app
   reads nothing like this.</p>
-  <p><strong>Device identifiers.</strong> On iPhone, Firebase Analytics also collects your
-  iPhone's identifier for vendor (IDFV): an identifier that iOS gives the apps of one developer on
-  an iPhone, shared by all of them, which stays the same until you remove all of that developer's
-  apps. RackUp is our only app. Analytics attaches it to every event from that iPhone. On Android,
+  <p><strong>Device identifiers.</strong> Before version 2.5.2, on iPhone, Firebase Analytics
+  also collects your iPhone's identifier for vendor (IDFV): an identifier that iOS gives the
+  apps of one developer on an iPhone, shared by all of them, which stays the same until you remove
+  all of that developer's apps. RackUp is our only app. Analytics attaches it to every event from
+  that iPhone. From version 2.5.2, the iPhone app turns that collection off. On Android,
   the app removes the permission that lets an app read your phone's advertising ID. Google says
   that an app built for Android 13 or later without that permission receives no advertising ID.
   RackUp is such an app, so on every version of Android, Firebase Analytics gets none from it. We
   have found none in the events Analytics has sent since 9 November 2026, when the copy described
-  under <em>Where your data is stored, and who processes it</em> begins. We never read either
-  identifier ourselves.</p>
+  under <em>Where your data is stored, and who processes it</em> begins. From version 2.5.2,
+  the Android app also turns off Analytics' collection of the advertising ID. We never read
+  either identifier ourselves.</p>
   <p><strong>Analytics is not linked to your account.</strong> The app never calls Analytics'
   user id function, so Analytics keys on its own per installation identifier. One practical
   consequence, stated honestly: because these records are not tied to your account, we cannot
-  pick out an individual person's analytics records, and there is no in-app switch to turn
-  analytics off. Uninstalling the app stops collection.</p>
+  pick out an individual person's analytics records. Before version 2.5.2 there is no in-app
+  switch to turn analytics off, and uninstalling the app stops collection. From version 2.5.2,
+  the <em>Usage analytics</em> switch turns it off.</p>
 
   <h3>Location</h3>
   <p>Both apps can ask for your <strong>approximate</strong> location, never your precise one,
@@ -1250,7 +1314,8 @@
         <strong>BigQuery</strong>, Google's data warehouse, into a dataset of our own, which
         Google keeps in its <code>EU</code> multi-region, in the European Union. The copy holds
         each event with its details, the user properties and Analytics' per installation
-        identifier, the identifier for vendor from iPhones, the phone's model, operating system,
+        identifier, the identifier for vendor from iPhones with a version before 2.5.2, the
+        phone's model, operating system,
         language and time zone, where the install came from, and the approximate area, down to a
         city, that Analytics works out from the IP address. It holds no user id, name or email
         address. Only we can read it, and we read it only as totals.</li>
@@ -1355,22 +1420,28 @@
         and finding out which of our social media posts, ads and posters bring new players.
         This covers abuse reports, blocking, no show and dispute records, the profanity filter, the
         daily limits on reports and feedback with their records and log lines, crash diagnostics,
-        the app usage analytics described above, including where installs come from, the weekly
-        sign-up, update and fill counts described with your profile record, and the yes or no for
-        quiet cities described under <em>What you post and
-        write</em>. Our interest is in running a service that is safe for players and does not
-        crash, in knowing when enough players have updated to release a change, in seeing whether
-        games fill, in helping new posts in quiet cities find a player, and in spending our
-        advertising budget where it brings new players. We have
+        in versions before 2.5.2 the app usage analytics described above, including where installs
+        come from, the weekly sign-up, update, fill and return to play counts and the record of your
+        first move described with your profile record, and the yes or no for quiet cities described
+        under <em>What you post and write</em>. Our interest is in running a service that is safe
+        for players and does not crash, in knowing when enough players have updated to release a
+        change, in seeing whether games fill and whether new players start and keep playing, in
+        helping new posts in quiet cities find a player, and in spending our advertising budget
+        where it brings new players. We have
         kept the data to the minimum that serves it, and measuring our posts and ads collects
         nothing extra. We never tie anything that Firebase Analytics or Crashlytics collects to
         your account. The app version stored with your profile record and your notification tokens
-        is, and the counts come from those records and from your posts, join requests, challenge
-        claims, direct challenges and activity feed, but as with install sources we look only at
-        the totals, never at a single player. You can object to this processing at any time, at
-        the address below.</li>
+        is, and so is the record of your first move, and the counts come from those records and
+        from your posts, join requests, challenge claims, direct challenges, looking-for-a-game
+        posts, games, check-ins and activity feed, but as with install sources we look only at the
+        totals, never at a single player. You can object to this processing at any time, at the
+        address below.</li>
     <li><strong>Consent</strong> (Article 6(1)(a)): the optional approximate location permission
-        on both apps. You can withdraw it at any time in your device settings.</li>
+        on both apps. You can withdraw it at any time in your device settings. From version 2.5.2,
+        also the app usage analytics described above, including where installs come from. You
+        give it with <em>Yes</em> on the card or with the <em>Usage analytics</em> switch in
+        Settings, and you withdraw it with that switch, on each phone, at any time. Withdrawing
+        it does not affect what was sent before.</li>
     <li><strong>Emails to us</strong>: answering the messages you send us rests on our legitimate
         interests (Article 6(1)(f)), and handling a request about your rights on our legal
         obligation (Article 6(1)(c)).</li>
@@ -1426,7 +1497,9 @@
         20 reports or 10 messages.</li>
     <li><strong>Crash and analytics records</strong>: held by Google under the Firebase project's
         own retention settings. They are not linked to your account, so they are not affected by
-        account deletion and we cannot single out an individual's records.</li>
+        account deletion and we cannot single out an individual's records. From version 2.5.2,
+        a no, or turning off <em>Usage analytics</em>, stops new analytics records from that
+        phone, but does not delete the ones already sent.</li>
     <li><strong>Firebase installation IDs</strong>: kept by Google until they are deleted. We do
         not delete them, and deleting your account does not delete them either. Google deletes
         one once the app has not been used on that phone for 270 days, its current limit, and
@@ -1465,7 +1538,8 @@
   which removes:</p>
   <ul>
     <li>your profile record, and with it your name, email, category, country, city, usual hall,
-        games, photo link and player search setting;</li>
+        games, photo link, player search setting and, if our server recorded them, the two
+        details of your first move;</li>
     <li>your player card, and your place on the players' list in <em>Rankings</em>;</li>
     <li>your joins of hall ladders, with how many of your games counted, your place on every hall's
         ladder board, this season's and the last, your ladder badges, and every mention of you in
@@ -1555,11 +1629,14 @@
     <li><strong>Portability</strong>: receive your data in a structured, machine readable format,
         or have us send it to another controller where that is technically feasible.</li>
     <li><strong>Objection</strong>: object to processing we carry out on the basis of legitimate
-        interests, including the analytics and crash reporting described above.</li>
+        interests, including the crash reporting, the counts from our records and the record of
+        your first move described above, and the app usage analytics of versions before 2.5.2.</li>
     <li><strong>Restriction</strong>: ask us to stop processing your data while a dispute about
         it is resolved.</li>
     <li><strong>Withdraw consent</strong>: turn off the location permission, on either app, at any
-        time, without affecting anything we did before you did so. You can also turn notifications
+        time, without affecting anything we did before you did so. From version 2.5.2, turn off
+        <em>Usage analytics</em> in Settings, on each phone, at any time, without affecting what
+        was sent before. You can also turn notifications
         off at any time, in Settings or in your device's settings.</li>
   </ul>
   <p>To exercise any of these, email
@@ -1591,12 +1668,16 @@
 
   <h2>Changes to this policy</h2>
   <p>If this policy changes, the new version is published at this address with a new effective
-  date, and we say at the top what changed. This version, dated 9 December 2026, says that we
-  limit how many reports and feedback messages an account or a guest can send in 24 hours, and
-  supersedes the version dated 3 December 2026, which said that we keep the copy of analytics
-  events in BigQuery for about 14 months and the emails you send us for 2 years after the last
-  message, and that we no longer have an AI assistant read those emails, and superseded the
-  version dated 1 December 2026, which added five
+  date, and we say at the top what changed. This version, dated XX January 2027, says that from
+  version 2.5.2 the apps send usage analytics only if you say yes, on a card or with a switch in
+  Settings, with the identifier for vendor, the advertising ID and Google's advertising settings
+  for Analytics turned off, that our server keeps the time and kind of the first move it records
+  for a new player, and that we count return to play, and supersedes the version dated
+  9 December 2026, which said that we limit how many reports and feedback messages an account or
+  a guest can send in 24 hours, and superseded the version dated 3 December 2026, which said that
+  we keep the copy of analytics events in BigQuery for about 14 months and the emails you send us
+  for 2 years after the last message, and that we no longer have an AI assistant read those emails,
+  and superseded the version dated 1 December 2026, which added five
   things the apps and we already do: the identifier for vendor that Firebase Analytics collects
   on iPhone and why it gets no advertising ID on Android, the daily copy of analytics
   events in BigQuery, what a crash report carries, what the app keeps on your phone and the emails
@@ -1753,7 +1834,7 @@
   αποθήκη δεδομένων της Google, σε ένα δικό μας σύνολο δεδομένων που η Google κρατά στην περιοχή
   EU, μέσα στην Ευρωπαϊκή Ένωση. Το αντίγραφο έχει κάθε συμβάν με τα στοιχεία του, τις ιδιότητες
   χρήστη, το αναγνωριστικό εγκατάστασης του Analytics, το αναγνωριστικό προμηθευτή (IDFV), που
-  εξηγούμε παρακάτω, από τα iPhone,
+  εξηγούμε παρακάτω, από τα iPhone με έκδοση της εφαρμογής πριν από την 2.5.2,
   το μοντέλο, το λειτουργικό σύστημα, τη γλώσσα και τη ζώνη ώρας του τηλεφώνου, από πού ήρθε η
   εγκατάσταση και την κατά προσέγγιση περιοχή, έως την πόλη, που βγάζει το Analytics από τη
   διεύθυνση IP. Δεν έχει αναγνωριστικό χρήστη, όνομα ή email. Το διαβάζουμε μόνο εμείς, και μόνο ως
@@ -1836,7 +1917,9 @@
   Μπορείς επίσης να μας στείλεις σχόλια από την εφαρμογή, που κρατούν κι αυτά το αναγνωριστικό
   επισκέπτη στη θέση του αναγνωριστικού χρήστη. Για τον επισκέπτη δεν κρατάμε προφίλ, κάρτα
   παίκτη ούτε αναγνωριστικό ειδοποιήσεων. Το Firebase Analytics καταγράφει
-  ότι διάλεξες να ρίξεις μια ματιά, χωρίς καμία άλλη λεπτομέρεια. Όταν φτιάξεις λογαριασμό, αυτός
+  ότι διάλεξες να ρίξεις μια ματιά, χωρίς καμία άλλη λεπτομέρεια. Από την έκδοση 2.5.2, το
+  καταγράφει μόνο αν έχεις πει ναι στα «Στατιστικά χρήσης» σε εκείνο το τηλέφωνο. Όταν φτιάξεις
+  λογαριασμό, αυτός
   έχει δικό του αναγνωριστικό. Το αναγνωριστικό επισκέπτη μένει στο Firebase Authentication μέχρι
   να το διαγράψουμε: προς το παρόν δεν σβήνεται αυτόματα, ούτε όταν φτιάξεις λογαριασμό.</p>
   <p><strong>Ματς που βρήκαν αντίπαλο.</strong> Μετράμε τα ματς που βρήκαν αντίπαλο σε κάθε πόλη
@@ -2018,26 +2101,42 @@
   Κανένα συμβάν δεν περιέχει όνομα, email, κωδικό πρόσκλησης ή κείμενο που έγραψες, και όσα συλλέγουν τα δύο
   εργαλεία δεν τα συνδέουμε ποτέ με τον λογαριασμό σου: η εφαρμογή δεν στέλνει ποτέ το
   αναγνωριστικό χρήστη σε αυτές τις υπηρεσίες.</p>
+  <p><strong>Στατιστικά χρήσης.</strong> Από την έκδοση 2.5.2, ώσπου να πεις ναι, το Firebase
+  Analytics δεν συλλέγει τίποτα στο τηλέφωνό σου, και η εφαρμογή δεν του δίνει κανένα συμβάν ούτε
+  καμία ιδιότητα χρήστη. Η εφαρμογή σε ρωτά με μια κάρτα με τίτλο «Στατιστικά χρήσης», στο κάτω
+  μέρος της οθόνης «Ανακάλυψη», μετά από όποιες άλλες κάρτες δείχνει μία φορά, είτε έχεις
+  λογαριασμό είτε ρίχνεις μια ματιά ως επισκέπτης. Η κάρτα λέει: «Να στέλνει αυτό το κινητό στο
+  Google Analytics πώς χρησιμοποιείς το RackUp, όπως ποιες οθόνες ανοίγεις και αν περνούν οι
+  δημοσιεύσεις και τα αιτήματά σου; Τα δεδομένα αυτά έχουν ένα τυχαίο αναγνωριστικό, ποτέ το όνομα
+  ή τον λογαριασμό σου. Την απάντησή σου την αλλάζεις όποτε θέλεις στις Ρυθμίσεις.» Έχει σύνδεσμο
+  σε αυτή την πολιτική και δύο κουμπιά, «Όχι» και «Ναι». Αν δεν απαντήσεις, εμφανίζεται το πολύ σε
+  τρεις εκκινήσεις της εφαρμογής, και τα στατιστικά μένουν κλειστά. Στις Ρυθμίσεις, η «Πολιτική
+  απορρήτου» ανοίγει το «Απόρρητο», με τον διακόπτη «Στατιστικά χρήσης», που είναι κλειστός ώσπου
+  να πεις ναι. Η απάντησή σου μένει σε εκείνο το τηλέφωνο, για εκείνη την εγκατάσταση της
+  εφαρμογής: δεν μας στέλνεται ποτέ και δεν συνδέεται με τον λογαριασμό σου. Κάθε φορά που
+  απαντάς, στην κάρτα ή με τον διακόπτη, και στην τρίτη εκκίνηση που δείχνει την κάρτα χωρίς
+  απάντηση, η εφαρμογή σβήνει όσα κρατά το Analytics στο τηλέφωνο, και το Analytics παίρνει εκεί
+  νέο αναγνωριστικό. Το
+  «Όχι», ή ο διακόπτης όταν τον κλείνεις, σταματά τη συλλογή από εκεί και πέρα, αλλά δεν σβήνει
+  ό,τι έχει ήδη σταλεί. Ό,τι κι αν απαντήσεις, οι εφαρμογές κλείνουν τη συλλογή του
+  αναγνωριστικού προμηθευτή του iPhone και του διαφημιστικού αναγνωριστικού του Android από το
+  Analytics, καθώς και τις τρεις ρυθμίσεις διαφήμισης της Google για το Analytics. Από αυτή την
+  έκδοση, νομική βάση για τα στατιστικά χρήσης είναι η συγκατάθεσή σου, την οποία ανακαλείς όποτε
+  θέλεις με τον ίδιο διακόπτη, σε κάθε τηλέφωνο, χωρίς να επηρεάζεται ό,τι έχει ήδη σταλεί. Οι
+  εκδόσεις πριν από την 2.5.2 συνεχίζουν να στέλνουν στατιστικά χρήσης, όπως τα περιγράφουμε εδώ,
+  ώσπου να ενημερώσεις την εφαρμογή, με νομική βάση το έννομο συμφέρον μας.</p>
   <p>Στο Android, όταν εγκαθιστάς την εφαρμογή από σύνδεσμό μας, το Google Play δίνει στο Firebase
   Analytics τις ετικέτες του συνδέσμου και πότε τον πάτησες. Οι ετικέτες λένε την πηγή, το μέσο
   και την καμπάνια, ανάλογα με το πού ήταν ο σύνδεσμος: για παράδειγμα στην ιστοσελίδα μας, στη
   σελίδα μας στο Facebook, στο Instagram, σε μια διαφήμιση, σε κωδικό QR πάνω σε αφίσα ή σε
   σύνδεσμο ματς που μοιράστηκε άλλος παίκτης. Για τις διαφημίσεις μας στο Facebook και στο
   Instagram, οι ετικέτες λένε επίσης πού εμφανίστηκε η διαφήμιση, για παράδειγμα στη ροή του
-  Facebook ή στα Reels του Instagram. Στο iPhone η εφαρμογή δεν συλλέγει τίποτα γι' αυτό:
+  Facebook ή στα Reels του Instagram. Από την έκδοση 2.5.2, το Firebase Analytics τις στέλνει
+  μόνο από τηλέφωνο όπου είπες ναι. Τις βλέπουμε μόνο ως συνολικούς αριθμούς, ποτέ ανά παίκτη, για
+  να ξέρουμε ποιες αναρτήσεις, διαφημίσεις και αφίσες μας φέρνουν νέους παίκτες. Στο iPhone η
+  εφαρμογή δεν συλλέγει τίποτα γι' αυτό:
   η Apple μάς δίνει μόνο συνολικούς αριθμούς, όπως πόσες λήψεις ήρθαν από κάθε σύνδεσμο καμπάνιας
-  μας, από τις διαφημίσεις μας στο App Store ή από άλλη εφαρμογή ή ιστοσελίδα. Από τα στοιχεία
-  των λογαριασμών, και από όσα δημοσιεύεις και στέλνεις, μετράμε επίσης, για κάθε εβδομάδα, πόσοι
-  παίκτες γράφτηκαν, ανά πόλη και πλατφόρμα, και πόσοι από αυτούς μέσα στην πρώτη τους εβδομάδα
-  δημοσίευσαν ματς ή πρόκληση, ζήτησαν να μπουν σε ματς, διεκδίκησαν ή δέχτηκαν πρόκληση, ή
-  δήλωσαν ότι ψάχνουν παιχνίδι. Μετράμε και πόσα ματς και πόσες δηλώσεις ότι ψάχνει κάποιος
-  παιχνίδι βρίσκουν παίκτη, από τα ίδια τα ματς, τα αιτήματα συμμετοχής, τις διεκδικήσεις
-  προκλήσεων και τις ειδοποιήσεις της ροής δραστηριότητας που λένε σε έναν παίκτη ότι βρέθηκε ματς
-  που του ταιριάζει. Αυτά τα στοιχεία, σε αντίθεση με το Firebase Analytics, συνδέονται με τον
-  λογαριασμό σου. Όλα αυτά όμως τα βλέπουμε μόνο ως συνολικούς αριθμούς, ποτέ ανά παίκτη, για να
-  ξέρουμε ποιες αναρτήσεις, διαφημίσεις και αφίσες μας φέρνουν νέους παίκτες και αν γεμίζουν τα
-  ματς. Νομική βάση είναι το έννομο συμφέρον μας, και
-  μπορείς να αντιταχθείς όποτε θέλεις.</p>
+  μας, από τις διαφημίσεις μας στο App Store ή από άλλη εφαρμογή ή ιστοσελίδα.</p>
   <p><strong>Σύνδεσμοι από αφίσες, προσκλήσεις και κοινοποιημένα ματς.</strong> Στο Android, όταν
   εγκαθιστάς το RackUp από την αφίσα ή την κάρτα μιας αίθουσας, από την πρόσκληση ενός φίλου ή από
   τη σελίδα ενός ματς που σου έστειλαν, το Google Play δίνει στην εφαρμογή τις ίδιες ετικέτες που
@@ -2049,20 +2148,58 @@
   γράφουμε παραπάνω, και όταν το ματς είναι ανοιχτό ματς άλλου παίκτη, καταγράφει επίσης το
   <code>match_viewed</code>, με την αίθουσα του ματς, όπως για κάθε τέτοιο ματς που ανοίγεις. Στο
   iPhone η εφαρμογή δεν διαβάζει τίποτα τέτοιο.</p>
-  <p><strong>Αναγνωριστικά συσκευής και αναφορές σφαλμάτων.</strong> Στο iPhone, το Firebase
-  Analytics συλλέγει και το αναγνωριστικό προμηθευτή (identifier for vendor, IDFV) του iPhone σου:
+  <p><strong>Αναγνωριστικά συσκευής και αναφορές σφαλμάτων.</strong> Στις εκδόσεις πριν από την
+  2.5.2, στο iPhone, το Firebase Analytics συλλέγει και το αναγνωριστικό προμηθευτή (identifier for
+  vendor, IDFV) του iPhone σου:
   ένα αναγνωριστικό που δίνει το iOS στις εφαρμογές ενός προγραμματιστή σε ένα iPhone, κοινό για όλες,
   που μένει ίδιο ώσπου να αφαιρέσεις όλες τις εφαρμογές του. Το RackUp είναι η μόνη μας εφαρμογή.
-  Το Analytics το προσθέτει σε κάθε συμβάν από εκείνο το iPhone. Στο Android, η εφαρμογή αφαιρεί
+  Το Analytics το προσθέτει σε κάθε συμβάν από εκείνο το iPhone. Από την έκδοση 2.5.2, η εφαρμογή
+  του iPhone κλείνει αυτή τη συλλογή. Στο Android, η εφαρμογή αφαιρεί
   την άδεια που επιτρέπει σε μια εφαρμογή να διαβάσει το διαφημιστικό αναγνωριστικό του τηλεφώνου.
   Η Google λέει ότι μια εφαρμογή φτιαγμένη για Android 13 ή νεότερο χωρίς αυτή την άδεια δεν
   παίρνει διαφημιστικό αναγνωριστικό. Το RackUp είναι τέτοια εφαρμογή, οπότε σε κάθε έκδοση του
   Android το Firebase Analytics δεν παίρνει κανένα από αυτό. Στα συμβάντα που έχει στείλει από τις
-  9 Νοεμβρίου 2026, όταν ξεκινά το αντίγραφο στο BigQuery, δεν βρήκαμε κανένα. Εμείς δεν
+  9 Νοεμβρίου 2026, όταν ξεκινά το αντίγραφο στο BigQuery, δεν βρήκαμε κανένα. Από την έκδοση
+  2.5.2, η εφαρμογή του Android κλείνει επίσης τη συλλογή του διαφημιστικού αναγνωριστικού από το
+  Analytics. Εμείς δεν
   διαβάζουμε ποτέ κανένα από τα δύο. Μια αναφορά σφάλματος περιέχει επίσης τα συμβάντα χρήσης που
   κατέγραψε η εφαρμογή λίγο πριν από το σφάλμα και στοιχεία όπως πόση μνήμη και πόσο χώρο
   αποθήκευσης χρησιμοποιούσε το τηλέφωνο, τη στάθμη της μπαταρίας και αν φόρτιζε, τον
-  προσανατολισμό της οθόνης και αν στο τηλέφωνο έχει γίνει root ή jailbreak.</p>
+  προσανατολισμό της οθόνης και αν στο τηλέφωνο έχει γίνει root ή jailbreak. Από την έκδοση
+  2.5.2, οι αναφορές σφαλμάτων στέλνονται ό,τι κι αν απαντήσεις στα «Στατιστικά χρήσης», και χωρίς
+  «Ναι» δεν περιέχουν συμβάντα χρήσης. Νομική βάση γι' αυτές είναι το έννομο συμφέρον μας.</p>
+  <p><strong>Μετρήσεις από τα στοιχεία μας.</strong> Από τα στοιχεία των λογαριασμών, και από όσα
+  δημοσιεύεις και στέλνεις, μετράμε επίσης, για κάθε εβδομάδα, πόσοι παίκτες γράφτηκαν, ανά πόλη
+  και πλατφόρμα, και πόσοι από αυτούς μέσα στην πρώτη τους εβδομάδα δημοσίευσαν ματς ή πρόκληση,
+  ζήτησαν να μπουν σε ματς, διεκδίκησαν ή δέχτηκαν πρόκληση, ή δήλωσαν ότι ψάχνουν παιχνίδι.
+  Μετράμε και πόσα ματς και πόσες δηλώσεις ότι ψάχνει κάποιος παιχνίδι βρίσκουν παίκτη, από τα
+  ίδια τα ματς, τα αιτήματα συμμετοχής, τις διεκδικήσεις προκλήσεων και τις ειδοποιήσεις της ροής
+  δραστηριότητας που λένε σε έναν παίκτη ότι βρέθηκε ματς που του ταιριάζει. Μετράμε ακόμη πόσοι
+  από όσους γράφτηκαν ήταν ενεργοί τη δεύτερη εβδομάδα αφού γράφτηκαν και πόσοι την πέμπτη, δηλαδή
+  έκαναν κάτι από τα παραπάνω, έπαιξαν ένα ματς ή έκαναν check-in σε αίθουσα. Μετράμε επίσης πόσοι
+  παίκτες άνοιξαν την εφαρμογή κάθε εβδομάδα, και πόσοι από όσους την άνοιξαν μέσα σε 28 ημέρες
+  δημοσίευσαν, ζήτησαν να μπουν σε ματς, διεκδίκησαν ή δέχτηκαν πρόκληση, ή δήλωσαν ότι ψάχνουν
+  παιχνίδι μέσα σε εκείνες τις ημέρες. Το αν άνοιξε κάποιος την εφαρμογή το κρίνουμε από το πότε
+  ενημερώθηκε τελευταία το αναγνωριστικό ειδοποιήσεών του. Αυτά τα στοιχεία, σε αντίθεση με το
+  Firebase Analytics, συνδέονται με τον λογαριασμό σου. Τα βλέπουμε όμως μόνο ως συνολικούς
+  αριθμούς, ποτέ ανά παίκτη, για να ξέρουμε ποιες αναρτήσεις, διαφημίσεις και αφίσες μας φέρνουν
+  νέους παίκτες, αν γεμίζουν τα ματς και αν οι νέοι παίκτες ξεκινούν και συνεχίζουν να παίζουν.
+  Νομική βάση είναι το έννομο συμφέρον μας, και μπορείς να αντιταχθείς όποτε θέλεις.</p>
+  <p><strong>Η πρώτη σου κίνηση.</strong> Αν το προφίλ σου δημιουργήθηκε στις 00:00 UTC της
+  XX Ιανουαρίου 2027 ή αργότερα, ο διακομιστής μας κρατά σε αυτό δύο ακόμη στοιχεία: πότε
+  αποθηκεύτηκε η πρώτη κίνηση που καταγράφει για σένα και τι είδους κίνηση ήταν. Το είδος είναι
+  δημοσίευση (ματς ή ανοιχτή πρόκληση που δημοσιεύεις, ματς που δημοσιεύει για σένα το
+  εβδομαδιαίο πρόγραμμά σου, προσωπική πρόκληση που στέλνεις, ή παιχνίδι στο τραπέζι που
+  καταγράφεις και επιβεβαιώνει ο άλλος παίκτης), αίτημα συμμετοχής σε ματς, διεκδίκηση (ανοιχτή
+  πρόκληση που διεκδικείς ή προσωπική πρόκληση που δέχεσαι) ή δήλωση ότι ψάχνεις παιχνίδι. Δεν
+  είναι κίνηση να σε προκαλέσουν, να είσαι ο άλλος παίκτης σε παιχνίδι στο τραπέζι, να δεχτείς
+  αίτημα συμμετοχής στο ματς σου ή να κάνεις check-in σε αίθουσα. Ο διακομιστής μας γράφει τα δύο
+  στοιχεία μία φορά και δεν τα αλλάζει ποτέ, και ένα προφίλ που δημιουργήθηκε νωρίτερα δεν τα
+  παίρνει ποτέ. Τα χρησιμοποιούμε μόνο στις μετρήσεις που περιγράφουμε παραπάνω, ως συνολικούς
+  αριθμούς και ποτέ ανά παίκτη: πόσοι νέοι παίκτες κάνουν μια πρώτη κίνηση, τι είδους, και αν
+  συνεχίζουν να παίζουν. Δεν εμφανίζονται στις εφαρμογές και δεν τα βλέπουν άλλοι παίκτες. Τα
+  κρατάμε όσο υπάρχει ο λογαριασμός σου και σβήνονται μαζί του. Νομική βάση είναι το έννομο συμφέρον
+  μας, και μπορείς να αντιταχθείς όποτε θέλεις.</p>
   <p>Δεν υπάρχουν διαφημίσεις μέσα στις εφαρμογές ούτε παρακολούθηση σε εφαρμογές άλλων εταιρειών,
   και εμείς δεν διαβάζουμε ούτε χρησιμοποιούμε κανένα διαφημιστικό αναγνωριστικό. Δεν πουλάμε
   δεδομένα. Από την έκδοση 2.1.0
@@ -2210,7 +2347,8 @@
   είναι το έννομο συμφέρον μας, και μπορείς να αντιταχθείς όποτε θέλεις.</p>
   <p>Διαγραφή λογαριασμού: μέσα από την εφαρμογή (Προφίλ → Ρυθμίσεις → Διαγραφή λογαριασμού) ή με
   email στο <a href="mailto:rackupbilliard@gmail.com">rackupbilliard@gmail.com</a>. Μαζί με τον
-  λογαριασμό σου διαγράφονται η κάρτα παίκτη σου και η θέση σου στην Κατάταξη, οι συμμετοχές σου
+  λογαριασμό σου διαγράφονται η κάρτα παίκτη σου και η θέση σου στην Κατάταξη, τα δύο στοιχεία
+  της πρώτης σου κίνησης, αν τα κατέγραψε ο διακομιστής μας, οι συμμετοχές σου
   στις σκάλες των αιθουσών, η θέση σου σε αυτές, στην τρέχουσα και στην προηγούμενη σεζόν, τα
   σήματά σου από τις σκάλες, οι προσωπικές προκλήσεις, οι προσκλήσεις για παιχνίδι στο τραπέζι
   και τα γρήγορα μηνύματα που έστειλες ή έλαβες, οι προσκλήσεις σου σε φίλους και ό,τι
@@ -2225,7 +2363,9 @@
   λογαριασμού από τα δικά της αντίγραφα ασφαλείας μέσα σε 180 ημέρες. Διάβασε παραπάνω τι
   ακριβώς διαγράφεται και τι παραμένει.</p>
   <p>Έχεις δικαίωμα πρόσβασης, διόρθωσης, διαγραφής, φορητότητας, εναντίωσης και περιορισμού,
-  δικαίωμα να ανακαλέσεις όποτε θέλεις τη συγκατάθεσή σου για την τοποθεσία, καθώς και δικαίωμα
+  δικαίωμα να ανακαλέσεις όποτε θέλεις τη συγκατάθεσή σου για την τοποθεσία και, από την έκδοση
+  2.5.2, για τα στατιστικά χρήσης, με τον διακόπτη «Στατιστικά χρήσης» στις Ρυθμίσεις, καθώς και
+  δικαίωμα
   καταγγελίας στην εποπτική αρχή της χώρας της ΕΕ όπου μένεις.
   Στην Ελλάδα είναι η Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα
   (<a href="https://www.dpa.gr">dpa.gr</a>) και στην Κύπρο το Γραφείο Επιτρόπου Προστασίας

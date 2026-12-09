@@ -88,6 +88,8 @@ class SupportAndPrivacyTest(unittest.TestCase):
 
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December")
+GREEK_MONTHS = ("Ιανουαρίου", "Φεβρουαρίου", "Μαρτίου", "Απριλίου", "Μαΐου", "Ιουνίου", "Ιουλίου",
+                "Αυγούστου", "Σεπτεμβρίου", "Οκτωβρίου", "Νοεμβρίου", "Δεκεμβρίου")
 
 
 def as_date(text):
@@ -123,7 +125,9 @@ def superseded_date(page):
 
 
 def placeholders(page):
-    return re.findall(r"\b[A-Z]{2} (?:%s) \d{4}" % "|".join(MONTHS), visible_text(main_html(page)))
+    """Placeholder dates such as "XX January 2027", in English or in the summary in Greek."""
+    return re.findall(r"\b(?:[A-Z]{2}|[Α-Ω]{2}) (?:%s) \d{4}" % "|".join(MONTHS + GREEK_MONTHS),
+                      visible_text(main_html(page)))
 
 
 def paragraphs(page):
@@ -358,6 +362,8 @@ class PolicyDateTest(unittest.TestCase):
         self.assertEqual(["9 May 2027"] * 3, policy_dates(page))
         self.assertEqual("7 October 2026", superseded_date(page))
         self.assertEqual(["XX October 2026"], placeholders(page))
+        greek = "<main><p>από τις 00:00 UTC της XX Ιανουαρίου 2027, όχι στις 9 Νοεμβρίου 2026</p></main>"
+        self.assertEqual(["XX Ιανουαρίου 2027"], placeholders(greek))
 
 
 # The app's AnalyticsEvent names (core/presentation Analytics.kt). The app's AnalyticsTest
@@ -627,6 +633,16 @@ class EmailReadingTest(unittest.TestCase):
                       "διαβιβάσεις δεδομένων.", greek)
 
 
+# PR 4's card (rackup#788), from its string resources usage_analytics_card_body in English and Greek.
+CARD_TEXT = ("Can this phone send Google Analytics how you use RackUp, like the screens you open and whether your "
+             "posts and requests go through? That data carries a random ID, never your name or account. You can "
+             "change your answer anytime in Settings.")
+CARD_TEXT_EL = ("Να στέλνει αυτό το κινητό στο Google Analytics πώς χρησιμοποιείς το RackUp, όπως ποιες οθόνες "
+                "ανοίγεις και αν περνούν οι δημοσιεύσεις και τα αιτήματά σου; Τα δεδομένα αυτά έχουν ένα τυχαίο "
+                "αναγνωριστικό, ποτέ το όνομα ή τον λογαριασμό σου. Την απάντησή σου την αλλάζεις όποτε θέλεις "
+                "στις Ρυθμίσεις.")
+
+
 def list_items(page):
     return [visible_text(li) for li in re.findall(r"<li>(.*?)</li>", main_html(page), re.S)]
 
@@ -713,10 +729,12 @@ class DailyLimitsTest(unittest.TestCase):
         for wrong in ("σημείωση", "σφαιριστήριο"):
             self.assertNotIn(wrong, greek)
 
-    def test_the_newest_note_and_the_chain_say_it(self):
+    def test_its_note_and_the_chain_say_it(self):
         page = current("privacy.html")
-        newest = next(p for p in paragraphs(page) if p.startswith("What changed on "))
-        self.assertTrue(newest.startswith("What changed on 9 December 2026."), newest[:40])
+        notes = [p for p in paragraphs(page) if p.startswith("What changed on ")]
+        note = next(p for p in notes if p.startswith("What changed on 9 December 2026."))
+        self.assertTrue(notes[notes.index(note) + 1].startswith("What changed on 3 December 2026."),
+                        "the 9 December note sits right above the 3 December one")
         for said in ("We now describe the daily limits on reports and feedback.",
                      "refuse more reports from an account or a guest that sent 20 within 24 hours, and more feedback "
                      "from one that sent 10",
@@ -726,11 +744,250 @@ class DailyLimitsTest(unittest.TestCase):
                      "Safety: reports and blocks, Feedback, Our lawful basis, How long we keep it and What deletion "
                      "removes",
                      "in the summary in Greek too"):
-            self.assertIn(said, newest)
+            self.assertIn(said, note)
         (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
-        self.assertIn("This version, dated 9 December 2026, says that we limit how many reports and feedback messages "
-                      "an account or a guest can send in 24 hours, and supersedes the version dated 3 December 2026, "
-                      "which said that we keep the copy", chain)
+        self.assertIn("and supersedes the version dated 9 December 2026, which said that we limit how many reports "
+                      "and feedback messages an account or a guest can send in 24 hours, and superseded the version "
+                      "dated 3 December 2026, which said that we keep the copy", chain)
+
+
+class UsageAnalyticsConsentTest(unittest.TestCase):
+    """2.5.2 (rackup#786 and #788): usage analytics only after a yes, on the card or the switch, kept per
+    install; the resets; the identifiers and Google's advertising settings off; older versions as before."""
+
+    def test_the_choice_says_how_it_works(self):
+        choice = one_paragraph(current("privacy.html"), "Your choice, from version 2.5.2.")
+        for said in ("Until you say yes, Firebase Analytics collects nothing on your phone, and the app gives it no "
+                     "events and no user properties.", "a card titled Usage analytics, at the foot of Discover",
+                     "whether you have an account or are looking around as a guest", f'"{CARD_TEXT}"',
+                     "two buttons, No and Yes", "at most three launches",
+                     "In Settings, Privacy policy opens Privacy, with the Usage analytics switch, which is off until "
+                     "you say yes.", "kept on that phone, for that installation of the app", "It is never sent to us",
+                     "the app clears the data Analytics keeps on the phone, and Analytics gets a new identifier",
+                     "does not delete what was already sent", "ad storage, ad user data and ad personalization",
+                     "our lawful basis for usage analytics is your consent"):
+            self.assertIn(said, choice)
+        # Decision 7: no claim about backups or a new phone until the iPhone backup proof.
+        for unproven in ("backup", "another phone", "new phone"):
+            self.assertNotIn(unproven, choice)
+
+    def test_the_summary_in_greek_agrees(self):
+        choice = one_paragraph(current("privacy.html"), "Στατιστικά χρήσης.")
+        for said in ("ώσπου να πεις ναι, το Firebase Analytics δεν συλλέγει τίποτα στο τηλέφωνό σου",
+                     "κάρτα με τίτλο «Στατιστικά χρήσης»", "«Ανακάλυψη»", f"«{CARD_TEXT_EL}»", "«Όχι» και «Ναι»",
+                     "το πολύ σε τρεις εκκινήσεις", "η «Πολιτική απορρήτου» ανοίγει το «Απόρρητο», με τον διακόπτη "
+                     "«Στατιστικά χρήσης»", "δεν μας στέλνεται ποτέ", "νέο αναγνωριστικό",
+                     "δεν σβήνει ό,τι έχει ήδη σταλεί", "τις τρεις ρυθμίσεις διαφήμισης της Google",
+                     "Από αυτή την έκδοση, νομική βάση για τα στατιστικά χρήσης είναι η συγκατάθεσή σου",
+                     "Οι εκδόσεις πριν από την 2.5.2 συνεχίζουν",
+                     "με νομική βάση το έννομο συμφέρον μας"):
+            self.assertIn(said, choice)
+        for unproven in ("αντίγραφα ασφαλείας", "αντίγραφο ασφαλείας", "νέο τηλέφωνο", "άλλο τηλέφωνο"):
+            self.assertNotIn(unproven, choice)
+        # «γι' αυτά» would read as the basis for the identifiers, which are off whatever the answer.
+        self.assertNotIn("Νομική βάση γι' αυτά", choice)
+
+    def test_versions_before_2_5_2_keep_their_wording(self):
+        page = current("privacy.html")
+        self.assertIn("Before version 2.5.2 it is on by default.", one_paragraph(page, "Both apps include Firebase Analytics."))
+        self.assertIn("Before version 2.5.2 there is no in-app switch",
+                      one_paragraph(page, "Analytics is not linked to your account."))
+        self.assertIn("in versions before 2.5.2 the app usage analytics described above",
+                      one_item(page, "Legitimate interests (Article 6(1)(f))"))
+        consent = one_item(page, "Consent (Article 6(1)(a))")
+        for said in ("From version 2.5.2, also the app usage analytics described above, including where installs come "
+                     "from.", "you withdraw it with that switch, on each phone", "does not affect what was sent before"):
+            self.assertIn(said, consent)
+        self.assertIn("the app usage analytics of versions before 2.5.2", one_item(page, "Objection:"))
+        self.assertNotIn("objection", consent.lower())
+
+    def test_crash_reports_go_whatever_the_answer_without_events(self):
+        page = current("privacy.html")
+        self.assertIn("From version 2.5.2, crash reports are sent whatever you answer about usage analytics, and "
+                      "without a yes they carry no analytics events.",
+                      one_paragraph(page, "Both apps include Firebase Crashlytics."))
+        self.assertIn("Από την έκδοση 2.5.2, οι αναφορές σφαλμάτων στέλνονται ό,τι κι αν απαντήσεις στα «Στατιστικά "
+                      "χρήσης», και χωρίς «Ναι» δεν περιέχουν συμβάντα χρήσης. Νομική βάση γι' αυτές είναι το έννομο "
+                      "συμφέρον μας.", one_paragraph(page, "Αναγνωριστικά συσκευής και αναφορές σφαλμάτων."))
+
+    def test_the_identifiers_and_install_tags_from_2_5_2(self):
+        page = current("privacy.html")
+        english = one_paragraph(page, "Device identifiers.")
+        for said in ("Before version 2.5.2, on iPhone, Firebase Analytics also collects",
+                     "From version 2.5.2, the iPhone app turns that collection off.",
+                     "From version 2.5.2, the Android app also turns off Analytics' collection of the advertising ID."):
+            self.assertIn(said, english)
+        greek = one_paragraph(page, "Αναγνωριστικά συσκευής και αναφορές σφαλμάτων.")
+        for said in ("Στις εκδόσεις πριν από την 2.5.2, στο iPhone", "Από την έκδοση 2.5.2, η εφαρμογή του iPhone κλείνει "
+                     "αυτή τη συλλογή.", "η εφαρμογή του Android κλείνει επίσης τη συλλογή του διαφημιστικού "
+                     "αναγνωριστικού από το Analytics"):
+            self.assertIn(said, greek)
+        self.assertIn("From version 2.5.2, Firebase Analytics sends these tags only from a phone where you said yes.",
+                      one_paragraph(page, "Where new players come from."))
+        tags = one_paragraph(page, "Στο Android, όταν εγκαθιστάς την εφαρμογή από σύνδεσμό μας")
+        self.assertIn("Από την έκδοση 2.5.2, το Firebase Analytics τις στέλνει μόνο από τηλέφωνο όπου είπες ναι.", tags)
+        self.assertNotIn("έννομο συμφέρον", tags)
+        self.assertIn("the identifier for vendor from iPhones with a version before 2.5.2",
+                      one_item(page, "Firebase Analytics: the app usage events described above."))
+
+    def test_guests_retention_and_rights(self):
+        page = current("privacy.html")
+        self.assertIn("From version 2.5.2, it records them only if you said yes on that phone",
+                      one_paragraph(page, "We keep no profile record, no player card"))
+        self.assertIn("Από την έκδοση 2.5.2, το καταγράφει μόνο αν έχεις πει ναι στα «Στατιστικά χρήσης»",
+                      one_paragraph(page, "Από την έκδοση 2.3.0 της εφαρμογής, μπορείς να ρίξεις μια ματιά"))
+        self.assertIn("From version 2.5.2, a no, or turning off Usage analytics, stops new analytics records from that "
+                      "phone, but does not delete the ones already sent.", one_item(page, "Crash and analytics records:"))
+        self.assertIn("From version 2.5.2, turn off Usage analytics in Settings, on each phone, at any time, without "
+                      "affecting what was sent before.", one_item(page, "Withdraw consent:"))
+        self.assertIn("για τα στατιστικά χρήσης, με τον διακόπτη «Στατιστικά χρήσης» στις Ρυθμίσεις",
+                      one_paragraph(page, "Έχεις δικαίωμα πρόσβασης"))
+        counts = one_paragraph(page, "Μετρήσεις από τα στοιχεία μας.")
+        self.assertIn("Νομική βάση είναι το έννομο συμφέρον μας, και μπορείς να αντιταχθείς όποτε θέλεις.", counts)
+
+    def test_the_newest_note_and_the_chain_say_it(self):
+        page = current("privacy.html")
+        newest = next(p for p in paragraphs(page) if p.startswith("What changed on "))
+        self.assertFalse(newest.startswith("What changed on 9 December 2026."), "the 2.5.2 note must come first")
+        for said in ("from version 2.5.2, the apps send usage analytics only if you say yes.",
+                     "the Usage analytics switch in Settings", "our lawful basis for usage analytics is your consent",
+                     "identifier for vendor", "advertising ID", "Google's three advertising settings",
+                     "Versions before 2.5.2 keep sending usage analytics, as before, until you update the app.",
+                     "App usage analytics, Where your data is stored, and who processes it, Our lawful basis",
+                     "in the summary in Greek too"):
+            self.assertIn(said, newest)
+        self.assertNotIn("AI assistant", newest)
+        (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
+        self.assertIn("from version 2.5.2 the apps send usage analytics only if you say yes", chain)
+        self.assertIn("and supersedes the version dated 9 December 2026, which said that we limit how many", chain)
+
+
+def cut_offs(page):
+    """The first-move stamp's cut-off wherever the page gives it: English, then the summary in Greek."""
+    text = visible_text(main_html(page))
+    return (re.findall(r"created at or after 00:00 UTC on (.+?),", text),
+            re.findall(r"δημιουργήθηκε στις 00:00 UTC της (.+?) ή αργότερα", text))
+
+
+class FirstMoveAndCountsTest(unittest.TestCase):
+    """rackup#775's first-move stamp and #778's counts from our records, in English and in Greek."""
+
+    def test_the_first_move_says_what_is_kept_and_for_how_long(self):
+        page = current("privacy.html")
+        english = one_paragraph(page, "Your first move.")
+        for said in ("our server also keeps two details on it: when the first move it records for you was saved, "
+                     "and the kind of that move.", "a match your weekly schedule posts on your behalf",
+                     "a game at the table that you log and the other player confirms",
+                     "checking in at a hall are not moves", "Our server writes the two details once and never changes them",
+                     "We use them only in the counts described above, as totals and never player by player: how many "
+                     "new players make a first move, of which kind, and whether they keep playing.",
+                     "They are not shown in the apps, and other players cannot see them.",
+                     "We keep them for as long as your account exists, and they are deleted with it."):
+            self.assertIn(said, english)
+        greek = one_paragraph(page, "Η πρώτη σου κίνηση.")
+        for said in ("πότε αποθηκεύτηκε η πρώτη κίνηση που καταγράφει για σένα",
+                     "ματς που δημοσιεύει για σένα το εβδομαδιαίο πρόγραμμά σου",
+                     "Τα χρησιμοποιούμε μόνο στις μετρήσεις που περιγράφουμε παραπάνω",
+                     "τι είδους, και αν συνεχίζουν να παίζουν.",
+                     "Ο διακομιστής μας γράφει τα δύο στοιχεία μία φορά και δεν τα αλλάζει ποτέ",
+                     "Δεν εμφανίζονται στις εφαρμογές και δεν τα βλέπουν άλλοι παίκτες.",
+                     "Τα κρατάμε όσο υπάρχει ο λογαριασμός σου και σβήνονται μαζί του.",
+                     "Νομική βάση είναι το έννομο συμφέρον μας, και μπορείς να αντιταχθείς όποτε θέλεις."):
+            self.assertIn(said, greek)
+        # A UTC cut-off and no local zone; the player's own account may write the fields, so no promise it cannot.
+        # The time is the move's own save, mostly by the app (rackup functions/firstMove.js:99-100), not our server's.
+        for text in (english, greek):
+            for wrong in ("Athens", "Αθήν", "Europe/", "cannot be changed", "cannot change", "δεν μπορεί",
+                          "σημείωση", "σφαιριστήριο", "when it saved", "πότε αποθήκευσε"):
+                self.assertNotIn(wrong, text)
+
+    def test_the_cut_off_is_one_utc_midnight_in_both_languages(self):
+        page = current("privacy.html")
+        english, greek = cut_offs(page)
+        self.assertEqual(2, len(english), "the newest note and Your first move give the cut-off")
+        self.assertEqual(1, len(greek))
+        self.assertEqual(1, len(set(english)), english)
+        en_day, en_month, en_year = english[0].split()
+        el_day, el_month, el_year = greek[0].split()
+        self.assertEqual((en_day, MONTHS.index(en_month), en_year), (el_day, GREEK_MONTHS.index(el_month), el_year))
+        # Set on the server day; until then a placeholder, which PolicyDateTest refuses.
+        if not is_real_date(english[0]):
+            self.assertIn(english[0], placeholders(page))
+            self.assertIn(greek[0], placeholders(page))
+        elif is_real_date(policy_dates(page)[0]):
+            self.assertGreaterEqual(as_date(english[0]), as_date(policy_dates(page)[0]),
+                                    "the stamp starts after the page that describes it")
+
+    def test_return_to_play_and_the_players_seen(self):
+        page = current("privacy.html")
+        english = one_paragraph(page, "Return to play.")
+        for said in ("for each week's new players, how many were active in their second week, and how many in "
+                     "their fifth",
+                     "Active means one of the moves above, a game played or a check-in at a hall.",
+                     "how many players opened the app each week", "over 28 days",
+                     "when the app last updated their notification token", "never at a single player",
+                     "made one of those moves in those days"):
+            self.assertIn(said, english)
+        greek = one_paragraph(page, "Μετρήσεις από τα στοιχεία μας.")
+        for said in ("τη δεύτερη εβδομάδα αφού γράφτηκαν και πόσοι την πέμπτη",
+                     "έπαιξαν ένα ματς ή έκαναν check-in σε αίθουσα", "μέσα σε 28 ημέρες",
+                     "δημοσίευσαν, ζήτησαν να μπουν σε ματς, διεκδίκησαν ή δέχτηκαν πρόκληση, ή δήλωσαν ότι ψάχνουν "
+                     "παιχνίδι μέσα σε εκείνες τις ημέρες.",
+                     "το αναγνωριστικό ειδοποιήσεών του", "ποτέ ανά παίκτη"):
+            self.assertIn(said, greek)
+        # The 28-day count reads moves only, never the games and check-ins of return to play.
+        self.assertNotIn("κάτι από αυτά", greek)
+
+    def test_basis_objection_and_deletion(self):
+        page = current("privacy.html")
+        legitimate = one_item(page, "Legitimate interests (Article 6(1)(f))")
+        for said in ("the weekly sign-up, update, fill and return to play counts and the record of your first move",
+                     "whether new players start and keep playing",
+                     "looking-for-a-game posts, games, check-ins and activity feed",
+                     "and so is the record of your first move",
+                     "You can object to this processing at any time, at the address below."):
+            self.assertIn(said, legitimate)
+        objection = one_item(page, "Objection:")
+        self.assertIn("the counts from our records and the record of your first move described above, and the app "
+                      "usage analytics of versions before 2.5.2.", objection)
+        self.assertEqual(1, objection.count("usage analytics"), "from 2.5.2 analytics is consent, withdrawn by the switch")
+        # PR 3 stamps again once both fields are gone (rackup functions/firstMove.js:67), so nothing promises a deletion.
+        text = visible_text(main_html(page))
+        for promise in ("we delete the two details", "we delete its two details", "σβήνουμε τα δύο στοιχεία"):
+            self.assertNotIn(promise, text)
+        self.assertIn("the two details of your first move", one_item(page, "your profile record, and with it your name"))
+        self.assertIn("τα δύο στοιχεία της πρώτης σου κίνησης", one_paragraph(page, "Διαγραφή λογαριασμού:"))
+        # Objecting is by email: no switch stops the counts or the stamp.
+        for text in (one_paragraph(page, "Your first move."), one_paragraph(page, "Return to play."),
+                     one_paragraph(page, "Η πρώτη σου κίνηση.")):
+            self.assertNotIn("switch", text)
+            self.assertNotIn("διακόπτη", text)
+
+    def test_the_newest_note_names_the_stamp_and_the_counts(self):
+        newest = next(p for p in paragraphs(current("privacy.html")) if p.startswith("What changed on "))
+        for said in ("This version describes two changes.",
+                     "the first move it records for you: when it was saved, and its kind.",
+                     "active in their second week after signing up and in their fifth", "Your account",
+                     "What deletion removes"):
+            self.assertIn(said, newest)
+
+
+# Written for rackup#745 and #746 and cut from 2.5.2, which ships only rackup#786, #788, #775 and #778.
+NOT_SHIPPED = ("action_result", "launch_ready", "screen_frames", "device_signals", "sensitive_screen_recorded",
+               "profile_status", "sessionRevocations", "dataExport", "Sign out on all devices",
+               "Αποσύνδεση από όλες τις συσκευές", "copy of your data", "Αντίγραφο των δεδομένων σου", "App Attest",
+               "X.Y.Z", "Legal obligation")
+
+
+class NotShippedTest(unittest.TestCase):
+    """The old site#100 described more than 2.5.2 ships. None of the rest may reach the page with it."""
+
+    def test_nothing_cut_from_2_5_2_is_on_the_page(self):
+        page = current("privacy.html")
+        for name in NOT_SHIPPED:
+            self.assertNotIn(name, page, name)
+        self.assertEqual(1, visible_text(main_html(page)).count("6(1)(c)"), "a new legal obligation basis")
+        self.assertNotIn("alert", one_item(page, "Cloud Logging:"))
 
 
 if __name__ == "__main__":
