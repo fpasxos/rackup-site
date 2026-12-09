@@ -1,37 +1,44 @@
-RackUp Privacy Policy Effective date: 3 December 2026 · Applies to the RackUp apps for Android and
-iPhone (com.rackup.app) What changed on 3 December 2026. This version does not change what the apps
-collect, but we have set how long we keep two things, and we no longer have an AI assistant read the
-emails you send us: we stopped that on 2 December 2026. Until now this policy said that we keep the
-copy of the analytics events in BigQuery, and the emails you send us, until we delete them. Now
-BigQuery deletes each day's copy automatically once it has been kept for about 14 months, and we
-keep emails for 2 years after the last message in the conversation, and then delete them. We also
-correct three things this policy said on 1 December: that the assistant read only the new emails,
-that it never replied, and that its maker and Google process your emails for us as service
-providers. The assistant also read older ones and sent some replies that we had approved. Google
-processes your emails under its own terms and privacy policy, and while the assistant read them, its
-maker's group did so under its own. We say so under Where your data is stored, and who processes it,
-How long we keep it and What survives deletion, and in the summary in Greek too. What changed on 1
-December 2026. The apps did not change and collect nothing new, but this policy left out five things
-the apps and we already do. First, under App usage analytics: the iPhone app's Firebase Analytics
-collects your iPhone's identifier for vendor, and we say why Firebase Analytics gets no advertising
-ID on Android. We correct What we do not do to match. Second, under Where your data is stored, and
-who processes it: since 9 November 2026 Firebase Analytics also sends a daily copy of its events to
-BigQuery, Google's data warehouse, into a dataset of ours in the European Union, which we keep until
-we delete it. Third, under Crash diagnostics: a crash report also carries the analytics events the
-app logged shortly before it, and details about the phone, such as how much memory and storage it
-was using. Fourth, in the same section as the second: what the app keeps on your phone, and that
-signing out leaves most of it there. Fifth, there too: the emails you send us, which we keep in our
-Gmail mailbox and which Claude, an AI assistant made by Anthropic, reads for us. Our lawful basis
-now covers them too. We say so under How long we keep it and What survives deletion, and in the
-summary in Greek too. What changed on 30 November 2026. From version 2.5.0 of the apps, each hall
-has a ladder: a competition in seasons of 4 weeks among the players who join it. Under Hall ladders,
-a new section, we say what a hall's board shows: for each player who joined, their user id, display
-name, photo link and category, as on their player card, and, once a game of theirs counts, their
-place and points. Only players with an account can see a board, never guests, and how many of your
-games counted is for you alone. We also say there that leaving a ladder or turning off Show me in
-player search takes you off its board within about an hour, how long the board of a finished season
-is kept, that a season's winner gets a badge on their player card for 4 weeks, what our server keeps
-to build the boards, and that Apple's review account and automated test accounts are never on one.
+RackUp Privacy Policy Effective date: 9 December 2026 · Applies to the RackUp apps for Android and
+iPhone (com.rackup.app) What changed on 9 December 2026. We now describe the daily limits on reports
+and feedback. Our security rules refuse more reports from an account or a guest that sent 20 within
+24 hours, and more feedback from one that sent 10, until 24 hours have passed since the first of
+them. We also describe the record our server keeps under your user id or guest identifier to count
+them, and the lines it writes to its logs when someone reaches a limit or when three different
+players report the same player within 24 hours. We say so under Safety: reports and blocks,
+Feedback, How long we keep it and What deletion removes, and in the summary in Greek too. What
+changed on 3 December 2026. This version does not change what the apps collect, but we have set how
+long we keep two things, and we no longer have an AI assistant read the emails you send us: we
+stopped that on 2 December 2026. Until now this policy said that we keep the copy of the analytics
+events in BigQuery, and the emails you send us, until we delete them. Now BigQuery deletes each
+day's copy automatically once it has been kept for about 14 months, and we keep emails for 2 years
+after the last message in the conversation, and then delete them. We also correct three things this
+policy said on 1 December: that the assistant read only the new emails, that it never replied, and
+that its maker and Google process your emails for us as service providers. The assistant also read
+older ones and sent some replies that we had approved. Google processes your emails under its own
+terms and privacy policy, and while the assistant read them, its maker's group did so under its own.
+We say so under Where your data is stored, and who processes it, How long we keep it and What
+survives deletion, and in the summary in Greek too. What changed on 1 December 2026. The apps did
+not change and collect nothing new, but this policy left out five things the apps and we already do.
+First, under App usage analytics: the iPhone app's Firebase Analytics collects your iPhone's
+identifier for vendor, and we say why Firebase Analytics gets no advertising ID on Android. We
+correct What we do not do to match. Second, under Where your data is stored, and who processes it:
+since 9 November 2026 Firebase Analytics also sends a daily copy of its events to BigQuery, Google's
+data warehouse, into a dataset of ours in the European Union, which we keep until we delete it.
+Third, under Crash diagnostics: a crash report also carries the analytics events the app logged
+shortly before it, and details about the phone, such as how much memory and storage it was using.
+Fourth, in the same section as the second: what the app keeps on your phone, and that signing out
+leaves most of it there. Fifth, there too: the emails you send us, which we keep in our Gmail
+mailbox and which Claude, an AI assistant made by Anthropic, reads for us. Our lawful basis now
+covers them too. We say so under How long we keep it and What survives deletion, and in the summary
+in Greek too. What changed on 30 November 2026. From version 2.5.0 of the apps, each hall has a
+ladder: a competition in seasons of 4 weeks among the players who join it. Under Hall ladders, a new
+section, we say what a hall's board shows: for each player who joined, their user id, display name,
+photo link and category, as on their player card, and, once a game of theirs counts, their place and
+points. Only players with an account can see a board, never guests, and how many of your games
+counted is for you alone. We also say there that leaving a ladder or turning off Show me in player
+search takes you off its board within about an hour, how long the board of a finished season is
+kept, that a season's winner gets a badge on their player card for 4 weeks, what our server keeps to
+build the boards, and that Apple's review account and automated test accounts are never on one.
 Under Notifications we describe the pushes a ladder sends and the records that keep them to a few a
 week, and under App usage analytics two more events, 39 in all, ladder_joined and ladder_opened,
 which carry the hall's id but no name or user id, and the card a winner can share. We say so under
@@ -574,97 +581,112 @@ collection that no app can ever read back. Only we can read them, in the Firebas
 so to act on abuse. If you block a player, we store their user id in a private list of yours.
 Blocking is invisible to the person blocked. It hides their posts from your feed and keeps them out
 of your player search, and it hides their quick messages and direct challenges, which also stop
-notifying you. Feedback The feedback form in Settings sends us your user id, the category you pick,
-your message, the app version and build, and which platform you are on. Like reports, no app can
-read this back. Notifications We store a Firebase Cloud Messaging token for each of your devices,
-Android or iPhone, along with your language, the platform, the app version and build, and the time
-it was last updated, so we can send you push notifications about join requests, match updates,
-direct challenges, invitations to confirm a game at the table, quick messages, reminders, saved
-search alerts, new games from players you follow, from version 2.4.3 new games in your city, from
-version 2.5.0 the hall ladders you joined and, for halls you starred, new games and check-ins there.
-With the app version, that time also lets us count updates as totals, as described under Your
-account, and our server reads it to tell whether a player opened RackUp in the last 7 days, for
-quiet cities, as described under What you post and write. Our server also reads the app version
-stored with each token for your player card, as described under Your player card and player search,
-and, from version 2.5.0, to send a hall ladder's pushes only to a phone whose app can show the
-ladder. The iPhone app updates the token's record each time it starts. From version 2.4.4, the
-Android app updates it when it starts only if a day or more has passed since it last did, and
-whenever the token, your language or the app version changes. You control notifications with the
-switches in Settings and with your device's notification permission, with two exceptions to the
-switches: a no-show report against you reaches you even with Match updates off, because it affects
-your verified badge, and a starred hall's alerts follow the star. The Android app stores its token
-whether or not you allow notifications. The iPhone app asks for that permission once, after you sign
-in and finish the welcome tour, and stores a token only if you allow it, then keeps it until you
-sign out, even if you later turn notifications off in the iPhone's settings; its notifications are
-delivered through Apple's Push Notification service. Signing out removes the token for that device,
-and deleting your account removes all of them. A direct challenge adds an entry to the invited
-player's activity feed and sends them a push naming the sender, the hall and the time; the answer
-adds an entry and a push for the sender. A quick message comes only as a push, showing the sender's
-name and the message in your language, and adds nothing to your activity feed. The pushes for both
-follow the Match updates switch. An invitation to confirm a game at the table, described under What
-you post and write, adds an entry to the other player's activity feed and sends them a push, both
-naming the player who sent it and the hall. The push follows the Match updates switch, and none goes
-at night, from 23:00 to 09:00 at the hall's local time, or for 24 hours after they declined an
-invitation from the same player. While one invitation between two players is waiting, a second from
-the same player notifies nobody, and an invitation from a player you blocked does not notify you at
-all and simply runs out. The answer sends no notification. So that one player's invitations reach
-others at most 10 times a day, our server keeps, under that player's account, the day and how many
-of their invitations it showed that day. No app can read that record, and deleting the account
-deletes it. From version 2.4.9, when a friend joins with your invite, described under What you post
-and write, you get an entry in your activity feed and a push, both naming your friend and the hall.
-The push follows the Match updates switch, and none goes at night, from 23:00 to 09:00 at the hall's
-local time, nor later. One invite acts on at most 10 friends at a time and sends you at most 5
-pushes. So that it keeps to that, our server keeps, under your account, each running invite's code,
-when it ends, the time of each join with it that has not been undone, and how many pushes it sent,
-and drops an invite from that record within about a day of its end. No app can read that record, and
-deleting your account deletes it. From version 2.4.3 of the apps, when someone posts an open match
-at a hall in the city on your profile, we may send you a city alert: a push naming the player who
-posted it, the hall and when the game is, in your language. From three games on, the alert also says
-how many games in your city found an opponent this week or in the last month: only the number, with
-no names. It comes only as a push and adds nothing to your activity feed. It is only for the games
-you play, as on your profile, or for pool if you have not picked any, and never for your own match
-or one posted by a player you blocked or who blocked you. Nor do you get it for a match that already
-reaches you through a hall you starred, a saved search, your looking-for-a-game post or a player you
-follow. You get at most one a day, and only from 10:00 to 21:30 at the hall's local time. A match
-posted outside those hours waits until 10:00 and is announced then only if it is still open and has
-not started; while it waits, our server keeps only the match's id and when it was put on hold. The
-city alert is on until you turn off Games in my city in Settings. To keep to one a day, our server
-keeps, under your account, the day of the last city alert it sent you and the time it sent it, never
-which match it was about. No app can read that record, each new city alert replaces it, and deleting
-your account deletes it. Three more records like it, also under your account, keep other
-notifications to a few a day. When a match you post is announced to other players, through their
-starred halls, saved searches, follows, looking-for-a-game posts or the city alert, our server keeps
-the match's id and the time, and announces at most five of your matches in any 24 hours. When it
-sends another player a push about a direct challenge from you, it keeps the challenge's id, that
-player's user id and the time, so that in any 24 hours each player gets at most one such push from
-you, and at most 20 players get one. When a host has not answered your join request for a while, we
-may add a "No answer yet" entry to your activity feed and send you a push, which follows the Match
-updates switch, at most twice a day; for that our server keeps the day and how many it sent you that
-day. An entry older than a day drops out when its record is next updated. No app can read these
-records, and deleting your account deletes them. A join request also carries marks for the reminders
-and notices we send about it, with the time the host was last reminded about it, so that none goes
-twice; like the rest of the request, only you and the host can read them. A push about a new match
-at a hall you starred, about one that fits your saved search or your looking-for-a-game post, or
-about one posted by a player you follow, goes only from 09:00 to 23:00 at the hall's local time. For
-a match posted outside those hours it waits until 09:00 and goes then only if the match is still
-open and has not started, and not at all if the match starts before 09:00. The entry in your
-activity feed for a saved search, a looking-for-a-game post or a player you follow still comes at
-once. While such pushes wait, our server keeps only the match's id, when they were put on hold and
-which of them are waiting, with no names. No app can read that record, and it is deleted when the
-pushes are sent or dropped. A push about a check-in at a hall you starred is not sent from 23:00 to
-09:00 at the hall's local time, and is not sent later either. If a player who joined a match
-withdraws, the host gets a push that says so and, when players are still waiting for that match,
-names the one waiting or counts them. It follows the Match updates switch. From 23:00 to 09:00 at
-the hall's local time it waits until 09:00, unless the match starts within 3 hours. The players
-still waiting get one push that the place is free again, once per request, from 09:00 to 23:00 at
-the hall's local time; it follows Match updates too. The players who starred the hall may get one
-push as well, once per match, at most one a day, only from 10:00 to 21:30 at the hall's local time
-and only while the match is at least 90 minutes away. It is not sent if the seat was held for less
-than 15 minutes, to the player who held the seat or anyone who asked to join the match, or to a
-player who blocked the host or was blocked by them, and a starred hall's alerts follow the star. A
-push due outside its hours waits for the morning and goes only if the match is still open and not
-too close. While it waits, our server keeps only the match's id, when it was put on hold and which
-of these pushes are waiting, with no names. To send them, our server also keeps, in a separate
+notifying you. Daily limits. So that no one can flood us with reports, our security rules refuse
+more reports from an account, or a guest, that sent 20 within 24 hours, until 24 hours have passed
+since the first of those 20. To count them, our server keeps a record under your user id, or your
+guest identifier. Each time you send a report, it writes there the id and time of each report you
+sent in the last 24 hours, at most 20, and, once you reach the limit, when it ends. No app can read
+that record, and it is deleted with your account or your guest identifier. When you reach the limit,
+our server writes a line to its logs with your user id and how many reports you sent. When three
+different players report the same player within 24 hours, it writes a line with that player's user
+id, how many different players reported them in those 24 hours and how many reports about them it
+read, never who sent them. Each of these lines alerts us, so that we can look into it sooner, and
+stays in the logs for 30 days. A line changes nothing for a player by itself. Feedback The feedback
+form in Settings sends us your user id, the category you pick, your message, the app version and
+build, and which platform you are on. Like reports, no app can read this back. In the same way as
+for reports, our security rules refuse more feedback from an account, or a guest, that sent 10
+messages within 24 hours, each Suggest a correction for a hall counting as one, until 24 hours have
+passed since the first of those 10. Our server keeps the same kind of record for them, with at most
+10 entries, which is deleted in the same way. Reaching this limit also writes a line to our server's
+logs with your user id and how many messages you sent, which alerts us too. Notifications We store a
+Firebase Cloud Messaging token for each of your devices, Android or iPhone, along with your
+language, the platform, the app version and build, and the time it was last updated, so we can send
+you push notifications about join requests, match updates, direct challenges, invitations to confirm
+a game at the table, quick messages, reminders, saved search alerts, new games from players you
+follow, from version 2.4.3 new games in your city, from version 2.5.0 the hall ladders you joined
+and, for halls you starred, new games and check-ins there. With the app version, that time also lets
+us count updates as totals, as described under Your account, and our server reads it to tell whether
+a player opened RackUp in the last 7 days, for quiet cities, as described under What you post and
+write. Our server also reads the app version stored with each token for your player card, as
+described under Your player card and player search, and, from version 2.5.0, to send a hall ladder's
+pushes only to a phone whose app can show the ladder. The iPhone app updates the token's record each
+time it starts. From version 2.4.4, the Android app updates it when it starts only if a day or more
+has passed since it last did, and whenever the token, your language or the app version changes. You
+control notifications with the switches in Settings and with your device's notification permission,
+with two exceptions to the switches: a no-show report against you reaches you even with Match
+updates off, because it affects your verified badge, and a starred hall's alerts follow the star.
+The Android app stores its token whether or not you allow notifications. The iPhone app asks for
+that permission once, after you sign in and finish the welcome tour, and stores a token only if you
+allow it, then keeps it until you sign out, even if you later turn notifications off in the iPhone's
+settings; its notifications are delivered through Apple's Push Notification service. Signing out
+removes the token for that device, and deleting your account removes all of them. A direct challenge
+adds an entry to the invited player's activity feed and sends them a push naming the sender, the
+hall and the time; the answer adds an entry and a push for the sender. A quick message comes only as
+a push, showing the sender's name and the message in your language, and adds nothing to your
+activity feed. The pushes for both follow the Match updates switch. An invitation to confirm a game
+at the table, described under What you post and write, adds an entry to the other player's activity
+feed and sends them a push, both naming the player who sent it and the hall. The push follows the
+Match updates switch, and none goes at night, from 23:00 to 09:00 at the hall's local time, or for
+24 hours after they declined an invitation from the same player. While one invitation between two
+players is waiting, a second from the same player notifies nobody, and an invitation from a player
+you blocked does not notify you at all and simply runs out. The answer sends no notification. So
+that one player's invitations reach others at most 10 times a day, our server keeps, under that
+player's account, the day and how many of their invitations it showed that day. No app can read that
+record, and deleting the account deletes it. From version 2.4.9, when a friend joins with your
+invite, described under What you post and write, you get an entry in your activity feed and a push,
+both naming your friend and the hall. The push follows the Match updates switch, and none goes at
+night, from 23:00 to 09:00 at the hall's local time, nor later. One invite acts on at most 10
+friends at a time and sends you at most 5 pushes. So that it keeps to that, our server keeps, under
+your account, each running invite's code, when it ends, the time of each join with it that has not
+been undone, and how many pushes it sent, and drops an invite from that record within about a day of
+its end. No app can read that record, and deleting your account deletes it. From version 2.4.3 of
+the apps, when someone posts an open match at a hall in the city on your profile, we may send you a
+city alert: a push naming the player who posted it, the hall and when the game is, in your language.
+From three games on, the alert also says how many games in your city found an opponent this week or
+in the last month: only the number, with no names. It comes only as a push and adds nothing to your
+activity feed. It is only for the games you play, as on your profile, or for pool if you have not
+picked any, and never for your own match or one posted by a player you blocked or who blocked you.
+Nor do you get it for a match that already reaches you through a hall you starred, a saved search,
+your looking-for-a-game post or a player you follow. You get at most one a day, and only from 10:00
+to 21:30 at the hall's local time. A match posted outside those hours waits until 10:00 and is
+announced then only if it is still open and has not started; while it waits, our server keeps only
+the match's id and when it was put on hold. The city alert is on until you turn off Games in my city
+in Settings. To keep to one a day, our server keeps, under your account, the day of the last city
+alert it sent you and the time it sent it, never which match it was about. No app can read that
+record, each new city alert replaces it, and deleting your account deletes it. Three more records
+like it, also under your account, keep other notifications to a few a day. When a match you post is
+announced to other players, through their starred halls, saved searches, follows, looking-for-a-game
+posts or the city alert, our server keeps the match's id and the time, and announces at most five of
+your matches in any 24 hours. When it sends another player a push about a direct challenge from you,
+it keeps the challenge's id, that player's user id and the time, so that in any 24 hours each player
+gets at most one such push from you, and at most 20 players get one. When a host has not answered
+your join request for a while, we may add a "No answer yet" entry to your activity feed and send you
+a push, which follows the Match updates switch, at most twice a day; for that our server keeps the
+day and how many it sent you that day. An entry older than a day drops out when its record is next
+updated. No app can read these records, and deleting your account deletes them. A join request also
+carries marks for the reminders and notices we send about it, with the time the host was last
+reminded about it, so that none goes twice; like the rest of the request, only you and the host can
+read them. A push about a new match at a hall you starred, about one that fits your saved search or
+your looking-for-a-game post, or about one posted by a player you follow, goes only from 09:00 to
+23:00 at the hall's local time. For a match posted outside those hours it waits until 09:00 and goes
+then only if the match is still open and has not started, and not at all if the match starts before
+09:00. The entry in your activity feed for a saved search, a looking-for-a-game post or a player you
+follow still comes at once. While such pushes wait, our server keeps only the match's id, when they
+were put on hold and which of them are waiting, with no names. No app can read that record, and it
+is deleted when the pushes are sent or dropped. A push about a check-in at a hall you starred is not
+sent from 23:00 to 09:00 at the hall's local time, and is not sent later either. If a player who
+joined a match withdraws, the host gets a push that says so and, when players are still waiting for
+that match, names the one waiting or counts them. It follows the Match updates switch. From 23:00 to
+09:00 at the hall's local time it waits until 09:00, unless the match starts within 3 hours. The
+players still waiting get one push that the place is free again, once per request, from 09:00 to
+23:00 at the hall's local time; it follows Match updates too. The players who starred the hall may
+get one push as well, once per match, at most one a day, only from 10:00 to 21:30 at the hall's
+local time and only while the match is at least 90 minutes away. It is not sent if the seat was held
+for less than 15 minutes, to the player who held the seat or anyone who asked to join the match, or
+to a player who blocked the host or was blocked by them, and a starred hall's alerts follow the
+star. A push due outside its hours waits for the morning and goes only if the match is still open
+and not too close. While it waits, our server keeps only the match's id, when it was put on hold and
+which of these pushes are waiting, with no names. To send them, our server also keeps, in a separate
 record for each match, when its seat was last taken and when its hall was told; on the join request
 of the player the host accepted, the time of the acceptance; on each request still waiting, a mark
 that its player was told the place was free again; and, under your account, the day and time of the
@@ -1045,25 +1067,28 @@ season ends, and our server's own record for each ladder keeps only this season 
 winner's badge shows for 4 weeks, and then stays in their badge record, which keeps at most 5, until
 they win another season or delete their account. Abuse reports: reports about you are kept as a
 safety record even after you delete your account, because a moderation history that vanishes on
-request is not a moderation history. Crash and analytics records: held by Google under the Firebase
-project's own retention settings. They are not linked to your account, so they are not affected by
-account deletion and we cannot single out an individual's records. Firebase installation IDs: kept
-by Google until they are deleted. We do not delete them, and deleting your account does not delete
-them either. Google deletes one once the app has not been used on that phone for 270 days, its
-current limit, and says that the data tied to a deleted ID is removed from its live and backup
-systems within 180 days. Crashlytics keeps the ones in crash reports for 90 days before it starts
-removing them. The copy of analytics events in BigQuery: each day's copy is kept for about 14
-months, and then BigQuery deletes it automatically. After that, BigQuery can still restore it for up
-to 14 days. Like the events themselves, it is not linked to your account, so deleting your account
-does not delete your events there. What the app keeps on your phone: until you clear the app's data
-or remove the app, as described under Where your data is stored, and who processes it. Emails to us:
-for 2 years after the last message in the conversation, and then we delete them. Erasure records:
-when an account is erased we keep one small record holding the user id, a status, timestamps and the
-names of the steps that ran. It holds no name, no email, no photo and no message text. It is our
-evidence that the erasure happened, and no app can read it. Deleting your account In the app:
-Profile → Settings → Delete account → Yes, delete everything. If it has been a while since you
-signed in, Firebase will ask you to sign out and sign back in first. If you signed in with Apple,
-the app also asks Apple to revoke RackUp's access to your Apple Account. Without the app: email
+request is not a moderation history. Daily limits on reports and feedback: the records of the
+reports and feedback messages you sent, until your account or your guest identifier is deleted. Each
+new report or message rewrites its record, keeping only those of the last 24 hours, at most 20
+reports or 10 messages. Crash and analytics records: held by Google under the Firebase project's own
+retention settings. They are not linked to your account, so they are not affected by account
+deletion and we cannot single out an individual's records. Firebase installation IDs: kept by Google
+until they are deleted. We do not delete them, and deleting your account does not delete them
+either. Google deletes one once the app has not been used on that phone for 270 days, its current
+limit, and says that the data tied to a deleted ID is removed from its live and backup systems
+within 180 days. Crashlytics keeps the ones in crash reports for 90 days before it starts removing
+them. The copy of analytics events in BigQuery: each day's copy is kept for about 14 months, and
+then BigQuery deletes it automatically. After that, BigQuery can still restore it for up to 14 days.
+Like the events themselves, it is not linked to your account, so deleting your account does not
+delete your events there. What the app keeps on your phone: until you clear the app's data or remove
+the app, as described under Where your data is stored, and who processes it. Emails to us: for 2
+years after the last message in the conversation, and then we delete them. Erasure records: when an
+account is erased we keep one small record holding the user id, a status, timestamps and the names
+of the steps that ran. It holds no name, no email, no photo and no message text. It is our evidence
+that the erasure happened, and no app can read it. Deleting your account In the app: Profile →
+Settings → Delete account → Yes, delete everything. If it has been a while since you signed in,
+Firebase will ask you to sign out and sign back in first. If you signed in with Apple, the app also
+asks Apple to revoke RackUp's access to your Apple Account. Without the app: email
 rackupbilliard@gmail.com from your registered address with the subject "Account deletion request"
 and we will do it for you. What deletion removes Your sign-in account is deleted immediately. That
 automatically starts a server-side job which removes: your profile record, and with it your name,
@@ -1078,59 +1103,60 @@ hall that a place is free again; the records that keep the notifications about y
 direct challenges and invitations to games at the table, and your "No answer yet" notices, to a few
 a day; the record that keeps each of your invites to at most 10 friends at a time and 5 pushes; the
 records that keep your ladder pushes to a few a week, and the board updates that your joins and
-player card start to 6 a day; the count of the games you have played with a confirmed score; your
-follows of other players, and other players' follows of you; the ratings other players gave you;
-every match you hosted and every open challenge you posted, along with the requests other players
-made to join them; every join request and challenge claim you made on someone else's post; your
-looking-for-a-game post, if you have one; every direct challenge, and every invitation to a game at
-the table, you sent or received; the invites you made, and your joins through other players'
-invites; every quick message you sent or received, in any match, your read marks, and any record
-that you reached a match's limit of quick messages; the notifications in other players' activity
-feeds that name you, such as the one telling a host you asked to join their match; your venue
-check-ins; your feedback messages; the abuse reports you filed about other people. The job normally
-finishes within moments. If a step fails, a scheduled task retries the remaining steps every six
-hours until they are done. What survives deletion, and why We would rather be exact here than
-reassuring, so please read this part. Matches you only joined stay on the host's record. The post
-belongs to the other player, so we do not destroy it. It keeps the display name, category and user
-id you had at the time. Your photo file is deleted, so the picture stops loading. If you want your
-name removed from those records too, email us and we will do it. Ratings you wrote about other
-players stay, because they are the other player's reputation and that player did not ask for
-anything. We sever the link to you: the author field is overwritten with the fixed value [erased],
-which is the same value for everyone, so your ratings cannot be picked out or grouped afterwards.
-Open challenges you claimed but did not host stay, with your name and id cleared, and the slot
-reopens. Abuse reports filed about you stay, as a safety record. No app can read them. The erasure
-record described under retention stays. Backups keep your data for a while. Deleted data can remain
-for up to 7 days in the daily backup of our database and in its point-in-time recovery, which can
-restore the database as it was at any moment in the past 7 days. A deleted profile photo can also be
-restored for 7 days, and so can the copy in the United States that we delete after moving a photo.
-After that, those copies are gone. Separately, Google removes a deleted account's sign-in details
-from its own backup systems within 180 days. The Firebase installation ID of each phone you used the
-app on stays with Google until Google deletes it, as described under retention. The notification
-tokens we kept under your account, which were issued for the same installs, are deleted. Analytics
-events, and their copy in BigQuery, stay, because they are not linked to your account. The copy in
-BigQuery is kept for about 14 months, and how long the events themselves are kept is under How long
-we keep it. Server logs may contain your user id for a bounded period. Emails you sent us stay in
-our mailbox for 2 years after the last message in the conversation, as described under Where your
-data is stored, and who processes it. Tell us if you want them deleted sooner. What the app keeps on
-your phone stays there until you clear the app's data or remove the app. We do not claim that
-deleting your account erases every trace of you everywhere. The list above is what remains. Your
-rights (GDPR) If you are in the EU or the EEA you have the following rights over your personal data,
-and we will honour them all: Access: ask us for a copy of the personal data we hold about you.
-Rectification: have inaccurate data corrected. You can edit your name, category, city, the games you
-play and your photo in the app yourself, and change or remove your usual hall in Settings, under
-Your home venue. Erasure: have your data deleted, as described above. Portability: receive your data
-in a structured, machine readable format, or have us send it to another controller where that is
-technically feasible. Objection: object to processing we carry out on the basis of legitimate
-interests, including the analytics and crash reporting described above. Restriction: ask us to stop
-processing your data while a dispute about it is resolved. Withdraw consent: turn off the location
-permission, on either app, at any time, without affecting anything we did before you did so. You can
-also turn notifications off at any time, in Settings or in your device's settings. To exercise any
-of these, email rackupbilliard@gmail.com from the address on your account. We reply within one
-month, as the GDPR requires. There is no charge. If you are unhappy with how we have handled your
-data, you can complain to the supervisory authority in the EU country where you live. In Greece that
-is the Hellenic Data Protection Authority, at dpa.gr, and in Cyprus the Office of the Commissioner
-for Personal Data Protection, at gov.cy/dataprotection. Wherever you live, you can also complain to
-the Hellenic authority, which oversees RackUp. Children RackUp is not directed at children. The app
+player card start to 6 a day; the records that keep your reports and feedback to their daily limits;
+the count of the games you have played with a confirmed score; your follows of other players, and
+other players' follows of you; the ratings other players gave you; every match you hosted and every
+open challenge you posted, along with the requests other players made to join them; every join
+request and challenge claim you made on someone else's post; your looking-for-a-game post, if you
+have one; every direct challenge, and every invitation to a game at the table, you sent or received;
+the invites you made, and your joins through other players' invites; every quick message you sent or
+received, in any match, your read marks, and any record that you reached a match's limit of quick
+messages; the notifications in other players' activity feeds that name you, such as the one telling
+a host you asked to join their match; your venue check-ins; your feedback messages; the abuse
+reports you filed about other people. The job normally finishes within moments. If a step fails, a
+scheduled task retries the remaining steps every six hours until they are done. What survives
+deletion, and why We would rather be exact here than reassuring, so please read this part. Matches
+you only joined stay on the host's record. The post belongs to the other player, so we do not
+destroy it. It keeps the display name, category and user id you had at the time. Your photo file is
+deleted, so the picture stops loading. If you want your name removed from those records too, email
+us and we will do it. Ratings you wrote about other players stay, because they are the other
+player's reputation and that player did not ask for anything. We sever the link to you: the author
+field is overwritten with the fixed value [erased], which is the same value for everyone, so your
+ratings cannot be picked out or grouped afterwards. Open challenges you claimed but did not host
+stay, with your name and id cleared, and the slot reopens. Abuse reports filed about you stay, as a
+safety record. No app can read them. The erasure record described under retention stays. Backups
+keep your data for a while. Deleted data can remain for up to 7 days in the daily backup of our
+database and in its point-in-time recovery, which can restore the database as it was at any moment
+in the past 7 days. A deleted profile photo can also be restored for 7 days, and so can the copy in
+the United States that we delete after moving a photo. After that, those copies are gone.
+Separately, Google removes a deleted account's sign-in details from its own backup systems within
+180 days. The Firebase installation ID of each phone you used the app on stays with Google until
+Google deletes it, as described under retention. The notification tokens we kept under your account,
+which were issued for the same installs, are deleted. Analytics events, and their copy in BigQuery,
+stay, because they are not linked to your account. The copy in BigQuery is kept for about 14 months,
+and how long the events themselves are kept is under How long we keep it. Server logs may contain
+your user id for a bounded period. Emails you sent us stay in our mailbox for 2 years after the last
+message in the conversation, as described under Where your data is stored, and who processes it.
+Tell us if you want them deleted sooner. What the app keeps on your phone stays there until you
+clear the app's data or remove the app. We do not claim that deleting your account erases every
+trace of you everywhere. The list above is what remains. Your rights (GDPR) If you are in the EU or
+the EEA you have the following rights over your personal data, and we will honour them all: Access:
+ask us for a copy of the personal data we hold about you. Rectification: have inaccurate data
+corrected. You can edit your name, category, city, the games you play and your photo in the app
+yourself, and change or remove your usual hall in Settings, under Your home venue. Erasure: have
+your data deleted, as described above. Portability: receive your data in a structured, machine
+readable format, or have us send it to another controller where that is technically feasible.
+Objection: object to processing we carry out on the basis of legitimate interests, including the
+analytics and crash reporting described above. Restriction: ask us to stop processing your data
+while a dispute about it is resolved. Withdraw consent: turn off the location permission, on either
+app, at any time, without affecting anything we did before you did so. You can also turn
+notifications off at any time, in Settings or in your device's settings. To exercise any of these,
+email rackupbilliard@gmail.com from the address on your account. We reply within one month, as the
+GDPR requires. There is no charge. If you are unhappy with how we have handled your data, you can
+complain to the supervisory authority in the EU country where you live. In Greece that is the
+Hellenic Data Protection Authority, at dpa.gr, and in Cyprus the Office of the Commissioner for
+Personal Data Protection, at gov.cy/dataprotection. Wherever you live, you can also complain to the
+Hellenic authority, which oversees RackUp. Children RackUp is not directed at children. The app
 arranges meetings between adults at billiard halls, and we do not knowingly collect data from
 children under 16. There is no age verification in the app. If you believe a child has created an
 account, email us and we will remove it. Security All traffic between the apps and Firebase is
@@ -1142,120 +1168,121 @@ Android app additionally verifies itself with Firebase App Check. We are a small
 pretend to be immune to every risk, but if a breach affects your personal data we will notify the
 Hellenic Data Protection Authority and, where the law requires it, you. Changes to this policy If
 this policy changes, the new version is published at this address with a new effective date, and we
-say at the top what changed. This version, dated 3 December 2026, says that we keep the copy of
-analytics events in BigQuery for about 14 months and the emails you send us for 2 years after the
-last message, and that we no longer have an AI assistant read those emails, and supersedes the
-version dated 1 December 2026, which added five things the apps and we already do: the identifier
-for vendor that Firebase Analytics collects on iPhone and why it gets no advertising ID on Android,
-the daily copy of analytics events in BigQuery, what a crash report carries, what the app keeps on
-your phone and the emails you send us, and superseded the version dated 30 November 2026, which
-added hall ladders, from version 2.5.0 of the apps: what a hall's board shows and to whom, the
-numbers only you see, how long boards and badges are kept, what our server keeps to build them, the
-ladder pushes and the record that limits them, two analytics events and the card a winner can share,
-and superseded the version dated 18 November 2026, which added inviting a friend to play at a hall,
-how we tell you when a friend joins and the record of each running invite's joins and pushes, four
-analytics events, and the tags the Android app reads after an install from a hall's poster, a hall's
-share card, a friend's invite or a shared game's page, from version 2.4.9 of the apps, and
-superseded the version dated 15 November 2026, which added the analytics events screen_view and
-post_started, what match_posted, join_requested and match_viewed also record, three user properties,
-the card of the halls at the top of Rankings and what the link to a shared game carries, from
-version 2.4.8 of the apps, corrected how often the Android app updates its notification token's
-record, added that our server reads its time for quiet cities and its app version for your player
-card, added the text the apps show to what anyone can read without a sign-in, said that other
-players see only that someone has checked in at a hall, never who, and superseded the version dated
-13 November 2026, which said that, for quiet cities, our server tells whether a player opened RackUp
-in the last 7 days only by when their notification tokens were last updated, and superseded the
-earlier version of 13 November 2026, which said that the pushes about new matches at a hall you
-starred, a saved search, a looking-for-a-game post or a player you follow wait until 09:00 at night,
-and that check-in pushes are not sent at night, and superseded the version dated 12 November 2026,
-which added Rankings, the question whether a match is still on, the yes or no for quiet cities,
-games at the table and six analytics events, and superseded the earlier versions of 12 November
-2026. The second of those said that quick messages sent before a match are kept until 14 days after
-its start, added the record our server keeps once a player has sent 30 quick messages in one match,
-and superseded the first, which said that when a player who joined a match withdraws, the waiting
-players and the hall's fans may be told that the place is free again and the host's notification
-waits until 09:00 at night, and superseded the version dated 11 November 2026, which said that
-profile photos are kept in the European Union, in Belgium, and superseded the version dated 10
-November 2026, which said that our server keeps each player's recent wins and losses, win rate,
-reliability figure and verified badge on their player card, and superseded the version dated 9
-November 2026, which said where Apple handles your data for Sign in with Apple and iPhone
-notifications, described the Firebase installation ID, corrected what a guest session can read, and
-superseded an earlier version of the same day, which corrected where your profile photo is kept and
-where your sign-in details are processed, said where each service we use keeps or handles your data
-and how your data is protected outside the European Economic Area, what Firebase Authentication logs
-and how long backups keep deleted data, and dropped the item about your user id in another player's
-record of their challenge pushes, and superseded the version dated 5 November 2026, which added the
-analytics event match_viewed, what match_posted, request_accepted and looking_for_game_converted
-also record from version 2.4.5 of the apps, the "No answer yet" notice and the records that keep
-some notifications to a few a day, and superseded the version dated 4 November 2026, which added
-what the apps show from version 2.4.5 about games that found an opponent: nameless counts and recent
-games by city and hall, a host's count of games played, the status of a shared game and a count in
-the city alert, and superseded the version dated 28 October 2026, which added the city alert, a push
-about a new match in the city on your profile from version 2.4.3 of the apps, and the record of the
-last one that our server keeps so that it sends at most one a day, and superseded the version dated
-27 October 2026, which added that from version 2.4.2 the app may also use location you have already
-allowed to offer you a visit to another country where RackUp is open, and your phone's region to ask
-whether you play there, and named the supervisory authority for players who live in Cyprus, and
-superseded the version dated 21 October 2026, which added how the apps pick the country whose games
-a guest sees and the country sign-up suggests, ahead of version 2.4.0, and superseded the version
-dated 20 October 2026, which added that the tags of our Facebook and Instagram ad links say where
-the ad was shown, and superseded the version dated 16 October 2026, which added the country on your
-profile record, your player card and what you post or save, and the copies of open games kept for
-guests, ahead of version 2.3.3 of the apps, and superseded the version dated 15 October 2026, which
-said what the notification token's refresh time is also used for, that the city on your profile is
-approximate location, which halls we keep, that a saved search can keep a city suggested from your
-position, that the Android app stores its notification token whether or not notifications are
-allowed, that the token and your notifications rest on our contract with you, that the app version
-kept with your account is linked to it, that the Android map is Google Maps and that we count
-whether games fill, and superseded the version dated 7 October 2026, which added looking around as a
-guest, from version 2.3.0 of the apps, and superseded the version dated 5 October 2026, which added
-how we measure which of our social media posts, ads and posters bring new players and superseded the
-version dated 2 October 2026. That one described version 2.2.0 of the apps and replaced an earlier
-version of the same day that held only the corrections described at the top. Both superseded the
-version dated 1 October 2026, which superseded the version dated 29 September 2026. That one
-superseded the version dated 4 September 2026, which superseded the version dated 7 July 2026 in
-full. Σύνοψη στα Ελληνικά Το RackUp αποθηκεύει: όνομα, email, κατηγορία παίκτη, χώρα και πόλη,
-αίθουσα όπου παίζεις συνήθως, τι παίζεις, προαιρετική φωτογραφία προφίλ και όσα δημοσιεύεις ή
-στέλνεις μέσα στην εφαρμογή, δηλαδή ματς, προσωπικές προκλήσεις, σημειώσεις, σκορ, ακυρώσεις,
-δηλώσεις ότι ψάχνεις παιχνίδι, ποιους ακολουθείς, γρήγορα μηνύματα, βαθμολογίες αντιπάλων, check-in
-σε αίθουσες, τις σκάλες αιθουσών στις οποίες μπαίνεις, αναφορές και σχόλια. Η χώρα είναι εκείνη της
-πόλης ή της αίθουσας που διαλέγεις, ή, σε μια αποθηκευμένη αναζήτηση χωρίς πόλη ή αίθουσα, η χώρα
-του προφίλ σου. Σε ένα παλιότερο προφίλ χωρίς πόλη, η χώρα είναι η προεπιλεγμένη της εφαρμογής. Τη
-γράφουμε επίσης στην κάρτα παίκτη σου, στα ματς, στις προκλήσεις, στις δηλώσεις ότι ψάχνεις
-παιχνίδι, στις αποθηκευμένες αναζητήσεις και στο εβδομαδιαίο πρόγραμμά σου, ώστε τα ματς, οι
-αίθουσες, οι κατατάξεις και οι περισσότερες ειδοποιήσεις κάθε χώρας να μένουν σε αυτήν. Όλα
-βρίσκονται στο Google Firebase. Πού βρίσκονται τα δεδομένα σου. Στην Ευρωπαϊκή Ένωση βρίσκονται η
-βάση δεδομένων μας (Cloud Firestore), στη Βαρσοβία της Πολωνίας, ο διακομιστής μας (Cloud
-Functions), που τρέχει στο Βέλγιο, η φωτογραφία προφίλ σου (Cloud Storage), επίσης στο Βέλγιο, και
-το ημερήσιο αντίγραφο των συμβάντων χρήσης στο BigQuery, που περιγράφουμε παρακάτω. Μια φωτογραφία
-που ανεβαίνει από εφαρμογή παλιότερη της έκδοσης 2.4.6 αποθηκεύεται πρώτα στις Ηνωμένες Πολιτείες
-και τη μεταφέρουμε στο Βέλγιο αργότερα. Όταν τη μεταφέρουμε, διαγράφουμε μετά από λίγες ημέρες το
-αντίγραφό της στις Ηνωμένες Πολιτείες. Μόνο σε κέντρα δεδομένων στις Ηνωμένες Πολιτείες
-επεξεργάζεται η Google τα στοιχεία σύνδεσής σου και τα αναγνωριστικά επισκεπτών (Firebase
-Authentication). Για να σε συνδέει και να αποτρέπει την κατάχρηση, το Firebase Authentication
-επεξεργάζεται επίσης τη διεύθυνση IP σου και το user agent της εφαρμογής σου, μια σύντομη περιγραφή
-του λογισμικού του τηλεφώνου, και κρατά τις διευθύνσεις IP που καταγράφει για λίγες εβδομάδες. Το
-Firebase Crashlytics, το Firebase Analytics, το Firebase Cloud Messaging, που στέλνει τις
-ειδοποιήσεις push, και το Firebase App Check, με το οποίο η εφαρμογή Android επιβεβαιώνει, μέσω του
-Google Play, ότι είναι η γνήσια εφαρμογή μας, είναι παγκόσμιες υπηρεσίες της Google. Τα αρχεία
-καταγραφής του διακομιστή μας (Cloud Logging), που μπορεί να περιέχουν το αναγνωριστικό χρήστη σου,
-η Google τα κρατά σε οποιοδήποτε από τα κέντρα δεδομένων της στον κόσμο. Το Crashlytics, το
-Analytics και το Cloud Messaging χρησιμοποιούν επίσης το αναγνωριστικό εγκατάστασης του Firebase
-(Firebase installation ID): ένα τυχαίο αναγνωριστικό που δίνει η υπηρεσία Firebase Installations σε
-κάθε εγκατάσταση της εφαρμογής και που ξεχωρίζει την εγκατάσταση, όχι εσένα. Εμείς δεν το
-χρησιμοποιούμε, αλλά το αναγνωριστικό ειδοποιήσεων που κρατάμε στον λογαριασμό σου εκδίδεται για την
-ίδια εγκατάσταση και είναι δεμένο με αυτό, οπότε μέσω αυτού το αναγνωριστικό εγκατάστασης μπορεί να
-συνδεθεί με τον λογαριασμό σου. Η σελίδα του Firebase για το απόρρητο δεν λέει πού το επεξεργάζεται
-η Google. Η Google το κρατά μέχρι να διαγραφεί: εμείς δεν το διαγράφουμε, ούτε όταν διαγράφεις τον
-λογαριασμό σου, ενώ η Google το διαγράφει όταν η εφαρμογή μείνει 270 ημέρες αχρησιμοποίητη στο
-τηλέφωνο και αφαιρεί μέσα σε 180 ημέρες τα δεδομένα που συνδέονται με αυτό. Έτσι, όσα χειρίζονται
-αυτές οι υπηρεσίες μπορεί να επεξεργαστούν και εκτός του Ευρωπαϊκού Οικονομικού Χώρου (ΕΟΧ). Στις
-Ηνωμένες Πολιτείες ισχύει το πλαίσιο ΕΕ-ΗΠΑ για την προστασία των δεδομένων (EU-U.S. Data Privacy
-Framework): η Ευρωπαϊκή Επιτροπή έχει κρίνει ότι τα δεδομένα που διαβιβάζονται σε εταιρείες
-πιστοποιημένες σε αυτό προστατεύονται επαρκώς, και η Google LLC είναι πιστοποιημένη. Σε κάθε άλλη
-χώρα εκτός ΕΟΧ για την οποία η Επιτροπή δεν έχει κρίνει ότι προστατεύει επαρκώς τα δεδομένα, και
-στις Ηνωμένες Πολιτείες αν το πλαίσιο πάψει να ισχύει, τα δεδομένα σου τα προστατεύουν οι
-τυποποιημένες συμβατικές ρήτρες της Ευρωπαϊκής Επιτροπής, που περιλαμβάνονται στους όρους
+say at the top what changed. This version, dated 9 December 2026, says that we limit how many
+reports and feedback messages an account or a guest can send in 24 hours, and supersedes the version
+dated 3 December 2026, which said that we keep the copy of analytics events in BigQuery for about 14
+months and the emails you send us for 2 years after the last message, and that we no longer have an
+AI assistant read those emails, and superseded the version dated 1 December 2026, which added five
+things the apps and we already do: the identifier for vendor that Firebase Analytics collects on
+iPhone and why it gets no advertising ID on Android, the daily copy of analytics events in BigQuery,
+what a crash report carries, what the app keeps on your phone and the emails you send us, and
+superseded the version dated 30 November 2026, which added hall ladders, from version 2.5.0 of the
+apps: what a hall's board shows and to whom, the numbers only you see, how long boards and badges
+are kept, what our server keeps to build them, the ladder pushes and the record that limits them,
+two analytics events and the card a winner can share, and superseded the version dated 18 November
+2026, which added inviting a friend to play at a hall, how we tell you when a friend joins and the
+record of each running invite's joins and pushes, four analytics events, and the tags the Android
+app reads after an install from a hall's poster, a hall's share card, a friend's invite or a shared
+game's page, from version 2.4.9 of the apps, and superseded the version dated 15 November 2026,
+which added the analytics events screen_view and post_started, what match_posted, join_requested and
+match_viewed also record, three user properties, the card of the halls at the top of Rankings and
+what the link to a shared game carries, from version 2.4.8 of the apps, corrected how often the
+Android app updates its notification token's record, added that our server reads its time for quiet
+cities and its app version for your player card, added the text the apps show to what anyone can
+read without a sign-in, said that other players see only that someone has checked in at a hall,
+never who, and superseded the version dated 13 November 2026, which said that, for quiet cities, our
+server tells whether a player opened RackUp in the last 7 days only by when their notification
+tokens were last updated, and superseded the earlier version of 13 November 2026, which said that
+the pushes about new matches at a hall you starred, a saved search, a looking-for-a-game post or a
+player you follow wait until 09:00 at night, and that check-in pushes are not sent at night, and
+superseded the version dated 12 November 2026, which added Rankings, the question whether a match is
+still on, the yes or no for quiet cities, games at the table and six analytics events, and
+superseded the earlier versions of 12 November 2026. The second of those said that quick messages
+sent before a match are kept until 14 days after its start, added the record our server keeps once a
+player has sent 30 quick messages in one match, and superseded the first, which said that when a
+player who joined a match withdraws, the waiting players and the hall's fans may be told that the
+place is free again and the host's notification waits until 09:00 at night, and superseded the
+version dated 11 November 2026, which said that profile photos are kept in the European Union, in
+Belgium, and superseded the version dated 10 November 2026, which said that our server keeps each
+player's recent wins and losses, win rate, reliability figure and verified badge on their player
+card, and superseded the version dated 9 November 2026, which said where Apple handles your data for
+Sign in with Apple and iPhone notifications, described the Firebase installation ID, corrected what
+a guest session can read, and superseded an earlier version of the same day, which corrected where
+your profile photo is kept and where your sign-in details are processed, said where each service we
+use keeps or handles your data and how your data is protected outside the European Economic Area,
+what Firebase Authentication logs and how long backups keep deleted data, and dropped the item about
+your user id in another player's record of their challenge pushes, and superseded the version dated
+5 November 2026, which added the analytics event match_viewed, what match_posted, request_accepted
+and looking_for_game_converted also record from version 2.4.5 of the apps, the "No answer yet"
+notice and the records that keep some notifications to a few a day, and superseded the version dated
+4 November 2026, which added what the apps show from version 2.4.5 about games that found an
+opponent: nameless counts and recent games by city and hall, a host's count of games played, the
+status of a shared game and a count in the city alert, and superseded the version dated 28 October
+2026, which added the city alert, a push about a new match in the city on your profile from version
+2.4.3 of the apps, and the record of the last one that our server keeps so that it sends at most one
+a day, and superseded the version dated 27 October 2026, which added that from version 2.4.2 the app
+may also use location you have already allowed to offer you a visit to another country where RackUp
+is open, and your phone's region to ask whether you play there, and named the supervisory authority
+for players who live in Cyprus, and superseded the version dated 21 October 2026, which added how
+the apps pick the country whose games a guest sees and the country sign-up suggests, ahead of
+version 2.4.0, and superseded the version dated 20 October 2026, which added that the tags of our
+Facebook and Instagram ad links say where the ad was shown, and superseded the version dated 16
+October 2026, which added the country on your profile record, your player card and what you post or
+save, and the copies of open games kept for guests, ahead of version 2.3.3 of the apps, and
+superseded the version dated 15 October 2026, which said what the notification token's refresh time
+is also used for, that the city on your profile is approximate location, which halls we keep, that a
+saved search can keep a city suggested from your position, that the Android app stores its
+notification token whether or not notifications are allowed, that the token and your notifications
+rest on our contract with you, that the app version kept with your account is linked to it, that the
+Android map is Google Maps and that we count whether games fill, and superseded the version dated 7
+October 2026, which added looking around as a guest, from version 2.3.0 of the apps, and superseded
+the version dated 5 October 2026, which added how we measure which of our social media posts, ads
+and posters bring new players and superseded the version dated 2 October 2026. That one described
+version 2.2.0 of the apps and replaced an earlier version of the same day that held only the
+corrections described at the top. Both superseded the version dated 1 October 2026, which superseded
+the version dated 29 September 2026. That one superseded the version dated 4 September 2026, which
+superseded the version dated 7 July 2026 in full. Σύνοψη στα Ελληνικά Το RackUp αποθηκεύει: όνομα,
+email, κατηγορία παίκτη, χώρα και πόλη, αίθουσα όπου παίζεις συνήθως, τι παίζεις, προαιρετική
+φωτογραφία προφίλ και όσα δημοσιεύεις ή στέλνεις μέσα στην εφαρμογή, δηλαδή ματς, προσωπικές
+προκλήσεις, σημειώσεις, σκορ, ακυρώσεις, δηλώσεις ότι ψάχνεις παιχνίδι, ποιους ακολουθείς, γρήγορα
+μηνύματα, βαθμολογίες αντιπάλων, check-in σε αίθουσες, τις σκάλες αιθουσών στις οποίες μπαίνεις,
+αναφορές και σχόλια. Η χώρα είναι εκείνη της πόλης ή της αίθουσας που διαλέγεις, ή, σε μια
+αποθηκευμένη αναζήτηση χωρίς πόλη ή αίθουσα, η χώρα του προφίλ σου. Σε ένα παλιότερο προφίλ χωρίς
+πόλη, η χώρα είναι η προεπιλεγμένη της εφαρμογής. Τη γράφουμε επίσης στην κάρτα παίκτη σου, στα
+ματς, στις προκλήσεις, στις δηλώσεις ότι ψάχνεις παιχνίδι, στις αποθηκευμένες αναζητήσεις και στο
+εβδομαδιαίο πρόγραμμά σου, ώστε τα ματς, οι αίθουσες, οι κατατάξεις και οι περισσότερες ειδοποιήσεις
+κάθε χώρας να μένουν σε αυτήν. Όλα βρίσκονται στο Google Firebase. Πού βρίσκονται τα δεδομένα σου.
+Στην Ευρωπαϊκή Ένωση βρίσκονται η βάση δεδομένων μας (Cloud Firestore), στη Βαρσοβία της Πολωνίας, ο
+διακομιστής μας (Cloud Functions), που τρέχει στο Βέλγιο, η φωτογραφία προφίλ σου (Cloud Storage),
+επίσης στο Βέλγιο, και το ημερήσιο αντίγραφο των συμβάντων χρήσης στο BigQuery, που περιγράφουμε
+παρακάτω. Μια φωτογραφία που ανεβαίνει από εφαρμογή παλιότερη της έκδοσης 2.4.6 αποθηκεύεται πρώτα
+στις Ηνωμένες Πολιτείες και τη μεταφέρουμε στο Βέλγιο αργότερα. Όταν τη μεταφέρουμε, διαγράφουμε
+μετά από λίγες ημέρες το αντίγραφό της στις Ηνωμένες Πολιτείες. Μόνο σε κέντρα δεδομένων στις
+Ηνωμένες Πολιτείες επεξεργάζεται η Google τα στοιχεία σύνδεσής σου και τα αναγνωριστικά επισκεπτών
+(Firebase Authentication). Για να σε συνδέει και να αποτρέπει την κατάχρηση, το Firebase
+Authentication επεξεργάζεται επίσης τη διεύθυνση IP σου και το user agent της εφαρμογής σου, μια
+σύντομη περιγραφή του λογισμικού του τηλεφώνου, και κρατά τις διευθύνσεις IP που καταγράφει για
+λίγες εβδομάδες. Το Firebase Crashlytics, το Firebase Analytics, το Firebase Cloud Messaging, που
+στέλνει τις ειδοποιήσεις push, και το Firebase App Check, με το οποίο η εφαρμογή Android
+επιβεβαιώνει, μέσω του Google Play, ότι είναι η γνήσια εφαρμογή μας, είναι παγκόσμιες υπηρεσίες της
+Google. Τα αρχεία καταγραφής του διακομιστή μας (Cloud Logging), που μπορεί να περιέχουν το
+αναγνωριστικό χρήστη σου, η Google τα κρατά σε οποιοδήποτε από τα κέντρα δεδομένων της στον κόσμο.
+Το Crashlytics, το Analytics και το Cloud Messaging χρησιμοποιούν επίσης το αναγνωριστικό
+εγκατάστασης του Firebase (Firebase installation ID): ένα τυχαίο αναγνωριστικό που δίνει η υπηρεσία
+Firebase Installations σε κάθε εγκατάσταση της εφαρμογής και που ξεχωρίζει την εγκατάσταση, όχι
+εσένα. Εμείς δεν το χρησιμοποιούμε, αλλά το αναγνωριστικό ειδοποιήσεων που κρατάμε στον λογαριασμό
+σου εκδίδεται για την ίδια εγκατάσταση και είναι δεμένο με αυτό, οπότε μέσω αυτού το αναγνωριστικό
+εγκατάστασης μπορεί να συνδεθεί με τον λογαριασμό σου. Η σελίδα του Firebase για το απόρρητο δεν
+λέει πού το επεξεργάζεται η Google. Η Google το κρατά μέχρι να διαγραφεί: εμείς δεν το διαγράφουμε,
+ούτε όταν διαγράφεις τον λογαριασμό σου, ενώ η Google το διαγράφει όταν η εφαρμογή μείνει 270 ημέρες
+αχρησιμοποίητη στο τηλέφωνο και αφαιρεί μέσα σε 180 ημέρες τα δεδομένα που συνδέονται με αυτό. Έτσι,
+όσα χειρίζονται αυτές οι υπηρεσίες μπορεί να επεξεργαστούν και εκτός του Ευρωπαϊκού Οικονομικού
+Χώρου (ΕΟΧ). Στις Ηνωμένες Πολιτείες ισχύει το πλαίσιο ΕΕ-ΗΠΑ για την προστασία των δεδομένων
+(EU-U.S. Data Privacy Framework): η Ευρωπαϊκή Επιτροπή έχει κρίνει ότι τα δεδομένα που διαβιβάζονται
+σε εταιρείες πιστοποιημένες σε αυτό προστατεύονται επαρκώς, και η Google LLC είναι πιστοποιημένη. Σε
+κάθε άλλη χώρα εκτός ΕΟΧ για την οποία η Επιτροπή δεν έχει κρίνει ότι προστατεύει επαρκώς τα
+δεδομένα, και στις Ηνωμένες Πολιτείες αν το πλαίσιο πάψει να ισχύει, τα δεδομένα σου τα προστατεύουν
+οι τυποποιημένες συμβατικές ρήτρες της Ευρωπαϊκής Επιτροπής, που περιλαμβάνονται στους όρους
 επεξεργασίας δεδομένων της Google (Cloud Data Processing Addendum, Firebase Data Processing and
 Security Terms και, για το Analytics, Google Ads Data Processing Terms). Τα email που μας στέλνεις
 δεν υπάγονται σε αυτούς τους όρους: γι' αυτά η Google βασίζεται στο ίδιο πλαίσιο και στις ίδιες
@@ -1672,23 +1699,37 @@ check-in του καθενός, στρογγυλεμένη προς τα πάν�
 εκείνη την αίθουσα, συνήθως μέσα σε περίπου δύο ώρες. Όσοι έχουν την αίθουσα στα αγαπημένα μπορεί να
 πάρουν και ειδοποίηση ότι μόλις ήρθε ένας παίκτης, το πολύ μία την ώρα για κάθε αίθουσα, που επίσης
 δεν λέει ποιος. Αν αποθηκεύσεις μια αναζήτηση, κρατάμε την πόλη του φίλτρου της, ακόμη κι αν την
-πρότεινε η εφαρμογή από τη θέση σου. Διαγραφή λογαριασμού: μέσα από την εφαρμογή (Προφίλ → Ρυθμίσεις
-→ Διαγραφή λογαριασμού) ή με email στο rackupbilliard@gmail.com. Μαζί με τον λογαριασμό σου
-διαγράφονται η κάρτα παίκτη σου και η θέση σου στην Κατάταξη, οι συμμετοχές σου στις σκάλες των
-αιθουσών, η θέση σου σε αυτές, στην τρέχουσα και στην προηγούμενη σεζόν, τα σήματά σου από τις
-σκάλες, οι προσωπικές προκλήσεις, οι προσκλήσεις για παιχνίδι στο τραπέζι και τα γρήγορα μηνύματα
-που έστειλες ή έλαβες, οι προσκλήσεις σου σε φίλους και ό,τι καταγράψαμε όταν μπήκες με πρόσκληση
-άλλου, και οι ειδοποιήσεις στη ροή δραστηριότητας άλλων παικτών που αναφέρουν το όνομά σου. Τα
-διαγραμμένα δεδομένα μπορεί να μείνουν έως 7 ημέρες στο ημερήσιο αντίγραφο ασφαλείας της βάσης
-δεδομένων μας και στη λειτουργία που επαναφέρει τη βάση όπως ήταν οποιαδήποτε στιγμή των τελευταίων
-7 ημερών (point-in-time recovery), και μια διαγραμμένη φωτογραφία προφίλ μπορεί να ανακτηθεί για 7
-ημέρες, όπως και το αντίγραφο στις Ηνωμένες Πολιτείες που διαγράφουμε μετά τη μεταφορά μιας
-φωτογραφίας. Μετά από αυτό, τα αντίγραφα αυτά σβήνονται. Η Google, από την πλευρά της, αφαιρεί τα
-στοιχεία σύνδεσης ενός διαγραμμένου λογαριασμού από τα δικά της αντίγραφα ασφαλείας μέσα σε 180
-ημέρες. Διάβασε παραπάνω τι ακριβώς διαγράφεται και τι παραμένει. Έχεις δικαίωμα πρόσβασης,
-διόρθωσης, διαγραφής, φορητότητας, εναντίωσης και περιορισμού, δικαίωμα να ανακαλέσεις όποτε θέλεις
-τη συγκατάθεσή σου για την τοποθεσία, καθώς και δικαίωμα καταγγελίας στην εποπτική αρχή της χώρας
-της ΕΕ όπου μένεις. Στην Ελλάδα είναι η Αρχή Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (dpa.gr) και
-στην Κύπρο το Γραφείο Επιτρόπου Προστασίας Δεδομένων Προσωπικού Χαρακτήρα (gov.cy/dataprotection).
-Όπου κι αν μένεις, μπορείς να κάνεις καταγγελία και στην ελληνική Αρχή, που εποπτεύει το RackUp.
-RackUp · Ioannina, Greece · rackupbilliard@gmail.com Support · Home
+πρότεινε η εφαρμογή από τη θέση σου. Όρια σε αναφορές και σχόλια. Για να μη μας κατακλύζει κανείς,
+οι κανόνες ασφαλείας της βάσης μας δεν δέχονται άλλες αναφορές από λογαριασμό ή επισκέπτη που
+έστειλε 20 μέσα σε 24 ώρες, ούτε άλλα σχόλια από όποιον έστειλε 10, όπου κάθε «Πρότεινε διόρθωση»
+για μια αίθουσα μετράει ως ένα, ώσπου να περάσουν 24 ώρες από το πρώτο από αυτά. Για να τα μετρά, ο
+διακομιστής μας κρατά μια εγγραφή στον λογαριασμό σου ή στο αναγνωριστικό επισκέπτη σου: κάθε φορά
+που στέλνεις αναφορά ή σχόλια, γράφει εκεί το αναγνωριστικό και την ώρα όσων έστειλες τις τελευταίες
+24 ώρες, το πολύ 20 αναφορών ή 10 σχολίων, και, όταν φτάσεις στο όριο, πότε λήγει. Καμία εφαρμογή
+δεν διαβάζει αυτές τις εγγραφές, και σβήνονται μαζί με τον λογαριασμό ή το αναγνωριστικό επισκέπτη
+σου. Όταν φτάσεις σε ένα από τα όρια, ο διακομιστής μας γράφει στα αρχεία καταγραφής του μια γραμμή
+με το αναγνωριστικό χρήστη σου και πόσα έστειλες. Όταν τρεις διαφορετικοί παίκτες κάνουν αναφορά για
+τον ίδιο παίκτη μέσα σε 24 ώρες, γράφει μια γραμμή με το αναγνωριστικό χρήστη εκείνου του παίκτη,
+πόσοι διαφορετικοί παίκτες τον ανέφεραν σε εκείνες τις 24 ώρες και πόσες αναφορές για αυτόν διάβασε,
+ποτέ ποιοι τις έκαναν. Κάθε τέτοια γραμμή μάς ειδοποιεί, για να το εξετάσουμε νωρίτερα, και μένει
+στα αρχεία καταγραφής 30 ημέρες. Από μόνη της δεν αλλάζει τίποτα για κανέναν παίκτη. Διαγραφή
+λογαριασμού: μέσα από την εφαρμογή (Προφίλ → Ρυθμίσεις → Διαγραφή λογαριασμού) ή με email στο
+rackupbilliard@gmail.com. Μαζί με τον λογαριασμό σου διαγράφονται η κάρτα παίκτη σου και η θέση σου
+στην Κατάταξη, οι συμμετοχές σου στις σκάλες των αιθουσών, η θέση σου σε αυτές, στην τρέχουσα και
+στην προηγούμενη σεζόν, τα σήματά σου από τις σκάλες, οι προσωπικές προκλήσεις, οι προσκλήσεις για
+παιχνίδι στο τραπέζι και τα γρήγορα μηνύματα που έστειλες ή έλαβες, οι προσκλήσεις σου σε φίλους και
+ό,τι καταγράψαμε όταν μπήκες με πρόσκληση άλλου, και οι ειδοποιήσεις στη ροή δραστηριότητας άλλων
+παικτών που αναφέρουν το όνομά σου. Τα διαγραμμένα δεδομένα μπορεί να μείνουν έως 7 ημέρες στο
+ημερήσιο αντίγραφο ασφαλείας της βάσης δεδομένων μας και στη λειτουργία που επαναφέρει τη βάση όπως
+ήταν οποιαδήποτε στιγμή των τελευταίων 7 ημερών (point-in-time recovery), και μια διαγραμμένη
+φωτογραφία προφίλ μπορεί να ανακτηθεί για 7 ημέρες, όπως και το αντίγραφο στις Ηνωμένες Πολιτείες
+που διαγράφουμε μετά τη μεταφορά μιας φωτογραφίας. Μετά από αυτό, τα αντίγραφα αυτά σβήνονται. Η
+Google, από την πλευρά της, αφαιρεί τα στοιχεία σύνδεσης ενός διαγραμμένου λογαριασμού από τα δικά
+της αντίγραφα ασφαλείας μέσα σε 180 ημέρες. Διάβασε παραπάνω τι ακριβώς διαγράφεται και τι
+παραμένει. Έχεις δικαίωμα πρόσβασης, διόρθωσης, διαγραφής, φορητότητας, εναντίωσης και περιορισμού,
+δικαίωμα να ανακαλέσεις όποτε θέλεις τη συγκατάθεσή σου για την τοποθεσία, καθώς και δικαίωμα
+καταγγελίας στην εποπτική αρχή της χώρας της ΕΕ όπου μένεις. Στην Ελλάδα είναι η Αρχή Προστασίας
+Δεδομένων Προσωπικού Χαρακτήρα (dpa.gr) και στην Κύπρο το Γραφείο Επιτρόπου Προστασίας Δεδομένων
+Προσωπικού Χαρακτήρα (gov.cy/dataprotection). Όπου κι αν μένεις, μπορείς να κάνεις καταγγελία και
+στην ελληνική Αρχή, που εποπτεύει το RackUp. RackUp · Ioannina, Greece · rackupbilliard@gmail.com
+Support · Home
