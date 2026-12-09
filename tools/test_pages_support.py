@@ -659,18 +659,36 @@ class DailyLimitsTest(unittest.TestCase):
     def test_the_lines_in_the_logs(self):
         page = current("privacy.html")
         reports = one_paragraph(page, "Daily limits.")
-        for said in ("a line to its logs with your user id and how many reports you sent",
-                     "When three different players report the same player within 24 hours",
-                     "that player's user id", "never who sent them", "alerts us", "stays in the logs for 30 days",
+        for said in ("a line to its logs with your user id and how many reports you sent in those 24 hours.",
+                     "When three different players or guests report the same player within 24 hours",
+                     "how many different players or guests reported them in those 24 hours", "that player's user id",
+                     "never who sent them",
+                     "When such lines appear, our monitoring alerts us, so that we can look into it sooner, and each "
+                     "line stays in the logs for 30 days.",
                      "A line changes nothing for a player by itself."):
             self.assertIn(said, reports)
-        self.assertIn("with your user id and how many messages you sent, which alerts us too",
-                      one_paragraph(page, "The feedback form in Settings sends us"))
+        self.assertIn("with your user id and how many messages you sent in those 24 hours, like the lines about "
+                      "reports.", one_paragraph(page, "The feedback form in Settings sends us"))
+
+    def test_no_line_promises_its_own_alert(self):
+        # The alert sums the lines over 23 hours and emails only when an incident opens (rackup
+        # monitoring/policies/abuse-signals.json), so a line inside an open incident alerts nobody.
+        text = visible_text(main_html(current("privacy.html")))
+        for promise in ("Each of these lines alerts us", "which alerts us too", "Κάθε τέτοια γραμμή μάς ειδοποιεί"):
+            self.assertNotIn(promise, text)
+
+    def test_the_lawful_basis(self):
+        page = current("privacy.html")
+        self.assertIn("the profanity filter, the daily limits on reports and feedback with their records and log "
+                      "lines, crash diagnostics", one_item(page, "Legitimate interests (Article 6(1)(f))"))
+        self.assertTrue(one_paragraph(page, "Όρια σε αναφορές και σχόλια.").endswith(
+            "Νομική βάση είναι το έννομο συμφέρον μας, και μπορείς να αντιταχθείς όποτε θέλεις."))
 
     def test_retention_and_deletion(self):
         page = current("privacy.html")
         kept = one_item(page, "Daily limits on reports and feedback")
-        for said in ("until your account or your guest identifier is deleted",
+        for said in ("the records that count the reports and feedback messages you sent",
+                     "until your account or your guest identifier is deleted",
                      "keeping only those of the last 24 hours, at most 20 reports or 10 messages"):
             self.assertIn(said, kept)
         one_item(page, "the records that keep your reports and feedback to their daily limits;")
@@ -680,11 +698,17 @@ class DailyLimitsTest(unittest.TestCase):
         for said in ("λογαριασμό ή επισκέπτη που έστειλε 20 μέσα σε 24 ώρες", "από όποιον έστειλε 10",
                      "κάθε «Πρότεινε διόρθωση» για μια αίθουσα μετράει ως ένα",
                      "ώσπου να περάσουν 24 ώρες από το πρώτο από αυτά",
+                     "μια εγγραφή για τις αναφορές και μια για τα σχόλια", "γράφει στην αντίστοιχη εγγραφή",
+                     "το πολύ 20 αναφορών ή 10 σχολίων",
                      "Καμία εφαρμογή δεν διαβάζει αυτές τις εγγραφές",
                      "σβήνονται μαζί με τον λογαριασμό ή το αναγνωριστικό επισκέπτη σου",
-                     "με το αναγνωριστικό χρήστη σου και πόσα έστειλες",
-                     "τρεις διαφορετικοί παίκτες κάνουν αναφορά για τον ίδιο παίκτη μέσα σε 24 ώρες",
-                     "ποτέ ποιοι τις έκαναν", "μένει στα αρχεία καταγραφής 30 ημέρες"):
+                     "με το αναγνωριστικό χρήστη σου και πόσα έστειλες σε εκείνες τις 24 ώρες.",
+                     "τρεις διαφορετικοί παίκτες ή επισκέπτες κάνουν αναφορά για τον ίδιο παίκτη μέσα σε 24 ώρες",
+                     "πόσοι διαφορετικοί παίκτες ή επισκέπτες έκαναν αναφορά για αυτόν σε εκείνες τις 24 ώρες",
+                     "ποτέ ποιοι τις έκαναν",
+                     "Όταν εμφανίζονται τέτοιες γραμμές, ειδοποιούμαστε αυτόματα, για να το εξετάσουμε νωρίτερα, και "
+                     "κάθε γραμμή μένει στα αρχεία καταγραφής 30 ημέρες.",
+                     "Από μόνη της, μια γραμμή δεν αλλάζει τίποτα για κανέναν παίκτη."):
             self.assertIn(said, greek)
         for wrong in ("σημείωση", "σφαιριστήριο"):
             self.assertNotIn(wrong, greek)
@@ -696,10 +720,11 @@ class DailyLimitsTest(unittest.TestCase):
         for said in ("We now describe the daily limits on reports and feedback.",
                      "refuse more reports from an account or a guest that sent 20 within 24 hours, and more feedback "
                      "from one that sent 10",
-                     "the record our server keeps under your user id or guest identifier",
-                     "when someone reaches a limit or when three different players report the same player within 24 "
-                     "hours",
-                     "Safety: reports and blocks, Feedback, How long we keep it and What deletion removes",
+                     "the records our server keeps under your user id or guest identifier",
+                     "when someone reaches a limit or when three different players or guests report the same player "
+                     "within 24 hours",
+                     "Safety: reports and blocks, Feedback, Our lawful basis, How long we keep it and What deletion "
+                     "removes",
                      "in the summary in Greek too"):
             self.assertIn(said, newest)
         (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
