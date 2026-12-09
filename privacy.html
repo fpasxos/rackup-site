@@ -44,17 +44,22 @@
   <p lang="el"><a href="#el">Στα Ελληνικά</a></p>
 
   <div class="card">
-    <p><strong>What changed on XX January 2027.</strong> From version 2.5.2, the apps send usage
-    analytics only if you say yes. A card in the app asks you, and the <em>Usage analytics</em>
-    switch in Settings lets you change your answer at any time. Until you say yes, Firebase
-    Analytics collects nothing on your phone, and from that version our lawful basis for usage
-    analytics is your consent. The same version turns off Analytics' collection of the iPhone's
-    identifier for vendor and of the advertising ID on Android, and Google's three advertising
-    settings for Analytics. Versions before 2.5.2 keep sending usage analytics, as before, until
-    you update the app. We say so under <em>Looking around as a guest</em>, <em>Crash
-    diagnostics</em>, <em>App usage analytics</em>, <em>Where your data is stored, and who processes
-    it</em>, <em>Our lawful basis</em>, <em>How long we keep it</em> and <em>Your rights</em>, and
-    in the summary in Greek too.</p>
+    <p><strong>What changed on XX January 2027.</strong> This version describes two changes.
+    First, from version 2.5.2, the apps send usage analytics only if you say yes. A card in the
+    app asks you, and the <em>Usage analytics</em> switch in Settings lets you change your answer
+    at any time. Until you say yes, Firebase Analytics collects nothing on your phone, and from
+    that version our lawful basis for usage analytics is your consent. The same version turns off
+    Analytics' collection of the iPhone's identifier for vendor and of the advertising ID on
+    Android, and Google's three advertising settings for Analytics. Versions before 2.5.2 keep
+    sending usage analytics, as before, until you update the app. Second, if your profile was
+    created at or after 00:00 UTC on XX January 2027, our server keeps two details of the first
+    move it records for you: when it was saved, and its kind. From our records we now also count, as
+    totals, how many new players are active in their second week after signing up and in their
+    fifth, and how many of the players who opened the app made a move. We say so under <em>Your
+    account</em>, <em>Looking around as a guest</em>, <em>Crash diagnostics</em>, <em>App usage
+    analytics</em>, <em>Where your data is stored, and who processes it</em>, <em>Our lawful
+    basis</em>, <em>How long we keep it</em>, <em>What deletion removes</em> and <em>Your
+    rights</em>, and in the summary in Greek too.</p>
     <p><strong>What changed on 9 December 2026.</strong> We now describe the daily limits on reports
     and feedback. Our security rules refuse more reports from an account or a guest that sent 20
     within 24 hours, and more feedback from one that sent 10, until 24 hours have passed since the
@@ -441,6 +446,27 @@
   entries that tell a player about a game that fits their post. We look only at those totals,
   never at a single player, to judge our social media posts and ads and to see whether games
   fill.</p>
+  <p><strong>Return to play.</strong> From our records we also count, for each week's new
+  players, how many were active in their second week, and how many in their fifth. Active means
+  one of the moves above, a game played or a check-in at a hall. We also count how many players
+  opened the app each week, and how many of the players who opened it over 28 days made one of
+  those moves in those days. Whether a player opened the app we
+  judge from when the app last updated their notification token, described under
+  <em>Notifications</em>. As with the counts above, we look only at the totals, never at a single
+  player, to see whether new players start playing and keep playing.</p>
+  <p><strong>Your first move.</strong> If your profile was created at or after 00:00 UTC on
+  XX January 2027, our server also keeps two details on it: when the first move it records for you
+  was saved, and the kind of that move. The kind is a post (a match or an open challenge
+  you post, a match your weekly schedule posts on your behalf, a direct challenge you send, or a
+  game at the table that you log and the other player confirms), a request to join a match, a
+  claim (an open challenge you claim or a direct challenge you accept) or a looking-for-a-game
+  post. Being challenged, being the other player in a game at the table, accepting a request to
+  join your match and checking in at a hall are not moves. Our server writes the two details once
+  and never changes them, and a profile created before then never gets them. We use them only in the
+  counts described above, as totals and never player by player: how many new players make a first
+  move, of which kind, and whether they keep playing. They are not shown in the apps, and other
+  players cannot see them. We keep them for as long as your account exists, and they are deleted
+  with it.</p>
 
   <h3 id="guest">Looking around as a guest</h3>
   <p>From version 2.3.0 of the apps, you can look around either app before you create an
@@ -1395,19 +1421,21 @@
         This covers abuse reports, blocking, no show and dispute records, the profanity filter, the
         daily limits on reports and feedback with their records and log lines, crash diagnostics,
         in versions before 2.5.2 the app usage analytics described above, including where installs
-        come from, the weekly sign-up, update and fill counts described with your profile record,
-        and the yes or no for quiet cities described under <em>What you post and
-        write</em>. Our interest is in running a service that is safe for players and does not
-        crash, in knowing when enough players have updated to release a change, in seeing whether
-        games fill, in helping new posts in quiet cities find a player, and in spending our
-        advertising budget where it brings new players. We have
+        come from, the weekly sign-up, update, fill and return to play counts and the record of your
+        first move described with your profile record, and the yes or no for quiet cities described
+        under <em>What you post and write</em>. Our interest is in running a service that is safe
+        for players and does not crash, in knowing when enough players have updated to release a
+        change, in seeing whether games fill and whether new players start and keep playing, in
+        helping new posts in quiet cities find a player, and in spending our advertising budget
+        where it brings new players. We have
         kept the data to the minimum that serves it, and measuring our posts and ads collects
         nothing extra. We never tie anything that Firebase Analytics or Crashlytics collects to
         your account. The app version stored with your profile record and your notification tokens
-        is, and the counts come from those records and from your posts, join requests, challenge
-        claims, direct challenges and activity feed, but as with install sources we look only at
-        the totals, never at a single player. You can object to this processing at any time, at
-        the address below.</li>
+        is, and so is the record of your first move, and the counts come from those records and
+        from your posts, join requests, challenge claims, direct challenges, looking-for-a-game
+        posts, games, check-ins and activity feed, but as with install sources we look only at the
+        totals, never at a single player. You can object to this processing at any time, at the
+        address below.</li>
     <li><strong>Consent</strong> (Article 6(1)(a)): the optional approximate location permission
         on both apps. You can withdraw it at any time in your device settings. From version 2.5.2,
         also the app usage analytics described above, including where installs come from. You
@@ -1510,7 +1538,8 @@
   which removes:</p>
   <ul>
     <li>your profile record, and with it your name, email, category, country, city, usual hall,
-        games, photo link and player search setting;</li>
+        games, photo link, player search setting and, if our server recorded them, the two
+        details of your first move;</li>
     <li>your player card, and your place on the players' list in <em>Rankings</em>;</li>
     <li>your joins of hall ladders, with how many of your games counted, your place on every hall's
         ladder board, this season's and the last, your ladder badges, and every mention of you in
@@ -1600,8 +1629,8 @@
     <li><strong>Portability</strong>: receive your data in a structured, machine readable format,
         or have us send it to another controller where that is technically feasible.</li>
     <li><strong>Objection</strong>: object to processing we carry out on the basis of legitimate
-        interests, including the crash reporting and the counts from our records described above,
-        and the app usage analytics of versions before 2.5.2.</li>
+        interests, including the crash reporting, the counts from our records and the record of
+        your first move described above, and the app usage analytics of versions before 2.5.2.</li>
     <li><strong>Restriction</strong>: ask us to stop processing your data while a dispute about
         it is resolved.</li>
     <li><strong>Withdraw consent</strong>: turn off the location permission, on either app, at any
@@ -1642,12 +1671,13 @@
   date, and we say at the top what changed. This version, dated XX January 2027, says that from
   version 2.5.2 the apps send usage analytics only if you say yes, on a card or with a switch in
   Settings, with the identifier for vendor, the advertising ID and Google's advertising settings
-  for Analytics turned off, and supersedes the version dated 9 December 2026, which said that we
-  limit how many reports and feedback messages an account or a guest can send in 24 hours, and
-  superseded the version dated 3 December 2026, which said that we keep the copy of analytics
-  events in BigQuery for about 14 months and the emails you send us for 2 years after the last
-  message, and that we no longer have an AI assistant read those emails, and superseded the
-  version dated 1 December 2026, which added five
+  for Analytics turned off, that our server keeps the time and kind of the first move it records
+  for a new player, and that we count return to play, and supersedes the version dated
+  9 December 2026, which said that we limit how many reports and feedback messages an account or
+  a guest can send in 24 hours, and superseded the version dated 3 December 2026, which said that
+  we keep the copy of analytics events in BigQuery for about 14 months and the emails you send us
+  for 2 years after the last message, and that we no longer have an AI assistant read those emails,
+  and superseded the version dated 1 December 2026, which added five
   things the apps and we already do: the identifier for vendor that Firebase Analytics collects
   on iPhone and why it gets no advertising ID on Android, the daily copy of analytics
   events in BigQuery, what a crash report carries, what the app keeps on your phone and the emails
@@ -2144,11 +2174,32 @@
   ζήτησαν να μπουν σε ματς, διεκδίκησαν ή δέχτηκαν πρόκληση, ή δήλωσαν ότι ψάχνουν παιχνίδι.
   Μετράμε και πόσα ματς και πόσες δηλώσεις ότι ψάχνει κάποιος παιχνίδι βρίσκουν παίκτη, από τα
   ίδια τα ματς, τα αιτήματα συμμετοχής, τις διεκδικήσεις προκλήσεων και τις ειδοποιήσεις της ροής
-  δραστηριότητας που λένε σε έναν παίκτη ότι βρέθηκε ματς που του ταιριάζει. Αυτά τα στοιχεία, σε
-  αντίθεση με το Firebase Analytics, συνδέονται με τον λογαριασμό σου. Τα βλέπουμε όμως μόνο ως
-  συνολικούς αριθμούς, ποτέ ανά παίκτη, για να ξέρουμε ποιες αναρτήσεις, διαφημίσεις και αφίσες μας
-  φέρνουν νέους παίκτες και αν γεμίζουν τα ματς. Νομική βάση είναι το έννομο συμφέρον μας, και
-  μπορείς να αντιταχθείς όποτε θέλεις.</p>
+  δραστηριότητας που λένε σε έναν παίκτη ότι βρέθηκε ματς που του ταιριάζει. Μετράμε ακόμη πόσοι
+  από όσους γράφτηκαν ήταν ενεργοί τη δεύτερη εβδομάδα αφού γράφτηκαν και πόσοι την πέμπτη, δηλαδή
+  έκαναν κάτι από τα παραπάνω, έπαιξαν ένα ματς ή έκαναν check-in σε αίθουσα. Μετράμε επίσης πόσοι
+  παίκτες άνοιξαν την εφαρμογή κάθε εβδομάδα, και πόσοι από όσους την άνοιξαν μέσα σε 28 ημέρες
+  δημοσίευσαν, ζήτησαν να μπουν σε ματς, διεκδίκησαν ή δέχτηκαν πρόκληση, ή δήλωσαν ότι ψάχνουν
+  παιχνίδι μέσα σε εκείνες τις ημέρες. Το αν άνοιξε κάποιος την εφαρμογή το κρίνουμε από το πότε
+  ενημερώθηκε τελευταία το αναγνωριστικό ειδοποιήσεών του. Αυτά τα στοιχεία, σε αντίθεση με το
+  Firebase Analytics, συνδέονται με τον λογαριασμό σου. Τα βλέπουμε όμως μόνο ως συνολικούς
+  αριθμούς, ποτέ ανά παίκτη, για να ξέρουμε ποιες αναρτήσεις, διαφημίσεις και αφίσες μας φέρνουν
+  νέους παίκτες, αν γεμίζουν τα ματς και αν οι νέοι παίκτες ξεκινούν και συνεχίζουν να παίζουν.
+  Νομική βάση είναι το έννομο συμφέρον μας, και μπορείς να αντιταχθείς όποτε θέλεις.</p>
+  <p><strong>Η πρώτη σου κίνηση.</strong> Αν το προφίλ σου δημιουργήθηκε στις 00:00 UTC της
+  XX Ιανουαρίου 2027 ή αργότερα, ο διακομιστής μας κρατά σε αυτό δύο ακόμη στοιχεία: πότε
+  αποθηκεύτηκε η πρώτη κίνηση που καταγράφει για σένα και τι είδους κίνηση ήταν. Το είδος είναι
+  δημοσίευση (ματς ή ανοιχτή πρόκληση που δημοσιεύεις, ματς που δημοσιεύει για σένα το
+  εβδομαδιαίο πρόγραμμά σου, προσωπική πρόκληση που στέλνεις, ή παιχνίδι στο τραπέζι που
+  καταγράφεις και επιβεβαιώνει ο άλλος παίκτης), αίτημα συμμετοχής σε ματς, διεκδίκηση (ανοιχτή
+  πρόκληση που διεκδικείς ή προσωπική πρόκληση που δέχεσαι) ή δήλωση ότι ψάχνεις παιχνίδι. Δεν
+  είναι κίνηση να σε προκαλέσουν, να είσαι ο άλλος παίκτης σε παιχνίδι στο τραπέζι, να δεχτείς
+  αίτημα συμμετοχής στο ματς σου ή να κάνεις check-in σε αίθουσα. Ο διακομιστής μας γράφει τα δύο
+  στοιχεία μία φορά και δεν τα αλλάζει ποτέ, και ένα προφίλ που δημιουργήθηκε νωρίτερα δεν τα
+  παίρνει ποτέ. Τα χρησιμοποιούμε μόνο στις μετρήσεις που περιγράφουμε παραπάνω, ως συνολικούς
+  αριθμούς και ποτέ ανά παίκτη: πόσοι νέοι παίκτες κάνουν μια πρώτη κίνηση, τι είδους, και αν
+  συνεχίζουν να παίζουν. Δεν εμφανίζονται στις εφαρμογές και δεν τα βλέπουν άλλοι παίκτες. Τα
+  κρατάμε όσο υπάρχει ο λογαριασμός σου και σβήνονται μαζί του. Νομική βάση είναι το έννομο συμφέρον
+  μας, και μπορείς να αντιταχθείς όποτε θέλεις.</p>
   <p>Δεν υπάρχουν διαφημίσεις μέσα στις εφαρμογές ούτε παρακολούθηση σε εφαρμογές άλλων εταιρειών,
   και εμείς δεν διαβάζουμε ούτε χρησιμοποιούμε κανένα διαφημιστικό αναγνωριστικό. Δεν πουλάμε
   δεδομένα. Από την έκδοση 2.1.0
@@ -2296,7 +2347,8 @@
   είναι το έννομο συμφέρον μας, και μπορείς να αντιταχθείς όποτε θέλεις.</p>
   <p>Διαγραφή λογαριασμού: μέσα από την εφαρμογή (Προφίλ → Ρυθμίσεις → Διαγραφή λογαριασμού) ή με
   email στο <a href="mailto:rackupbilliard@gmail.com">rackupbilliard@gmail.com</a>. Μαζί με τον
-  λογαριασμό σου διαγράφονται η κάρτα παίκτη σου και η θέση σου στην Κατάταξη, οι συμμετοχές σου
+  λογαριασμό σου διαγράφονται η κάρτα παίκτη σου και η θέση σου στην Κατάταξη, τα δύο στοιχεία
+  της πρώτης σου κίνησης, αν τα κατέγραψε ο διακομιστής μας, οι συμμετοχές σου
   στις σκάλες των αιθουσών, η θέση σου σε αυτές, στην τρέχουσα και στην προηγούμενη σεζόν, τα
   σήματά σου από τις σκάλες, οι προσωπικές προκλήσεις, οι προσκλήσεις για παιχνίδι στο τραπέζι
   και τα γρήγορα μηνύματα που έστειλες ή έλαβες, οι προσκλήσεις σου σε φίλους και ό,τι
