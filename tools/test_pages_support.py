@@ -731,7 +731,10 @@ class DailyLimitsTest(unittest.TestCase):
 
     def test_its_note_and_the_chain_say_it(self):
         page = current("privacy.html")
-        note = next(p for p in paragraphs(page) if p.startswith("What changed on 9 December 2026."))
+        notes = [p for p in paragraphs(page) if p.startswith("What changed on ")]
+        note = next(p for p in notes if p.startswith("What changed on 9 December 2026."))
+        self.assertTrue(notes[notes.index(note) + 1].startswith("What changed on 3 December 2026."),
+                        "the 9 December note sits right above the 3 December one")
         for said in ("We now describe the daily limits on reports and feedback.",
                      "refuse more reports from an account or a guest that sent 20 within 24 hours, and more feedback "
                      "from one that sent 10",
