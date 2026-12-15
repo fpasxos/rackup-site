@@ -484,8 +484,9 @@
   tokens of all your phones, described under <em>Notifications</em>, and writes on the same record
   when it did so and which ask it answered. Each of your other phones with version X.Y.Z or later
   reads that time and signs out if it signed in before it. The phone you asked from signs out too,
-  even if our server has not answered yet. If our server cannot act on your ask within 10
-  minutes, it drops it, so that it never ends a sign-in you made after it, and you can ask again.
+  even if our server has not answered yet. If you sign in on that phone or any other before our
+  server acts on your ask, that sign-in may be ended too. If our server cannot act on your ask
+  within 10 minutes, it drops it, and you can ask again.
   For each ask, our server writes a line to its logs with your user id: that it ended your
   sign-ins and how many notification tokens it deleted, that it dropped your ask, or that it
   found no account. These lines never hold your email address, a notification token or an IP
@@ -2251,9 +2252,10 @@
   ειδοποιήσεων όλων των τηλεφώνων σου και γράφει στην ίδια εγγραφή πότε το έκανε και σε ποιο
   αίτημα απάντησε. Κάθε άλλο τηλέφωνό σου με την έκδοση X.Y.Z ή νεότερη διαβάζει αυτή την ώρα και
   αποσυνδέεται, αν συνδέθηκε πριν από αυτήν. Το τηλέφωνο από το οποίο το ζήτησες αποσυνδέεται κι
-  αυτό, ακόμη κι αν ο διακομιστής μας δεν έχει απαντήσει. Αν ο διακομιστής μας δεν μπορέσει να το
-  κάνει μέσα σε 10 λεπτά από το αίτημά σου, το εγκαταλείπει, ώστε να μην τερματίσει ποτέ μια
-  σύνδεση που έκανες μετά, και μπορείς να το ζητήσεις ξανά. Για κάθε αίτημα, ο διακομιστής μας
+  αυτό, ακόμη κι αν ο διακομιστής μας δεν έχει απαντήσει. Αν συνδεθείς σε αυτό ή σε οποιοδήποτε
+  άλλο τηλέφωνο πριν ο διακομιστής μας εκτελέσει το αίτημά σου, μπορεί να τερματιστεί κι αυτή η
+  σύνδεση. Αν ο διακομιστής μας δεν μπορέσει να το κάνει μέσα σε 10 λεπτά από το αίτημά σου, το
+  εγκαταλείπει, και μπορείς να το ζητήσεις ξανά. Για κάθε αίτημα, ο διακομιστής μας
   γράφει στα αρχεία καταγραφής του μια γραμμή με το αναγνωριστικό χρήστη σου: ότι τερμάτισε τις
   συνδέσεις σου και πόσα αναγνωριστικά ειδοποιήσεων έσβησε, ότι εγκατέλειψε το αίτημά σου ή ότι
   δεν βρήκε λογαριασμό. Αυτές οι γραμμές δεν έχουν ποτέ το email σου, αναγνωριστικό ειδοποιήσεων ή
