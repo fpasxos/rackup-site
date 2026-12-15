@@ -125,9 +125,11 @@ def superseded_date(page):
 
 
 def placeholders(page):
-    """Placeholder dates such as "XX January 2027", in English or in the summary in Greek."""
-    return re.findall(r"\b(?:[A-Z]{2}|[Α-Ω]{2}) (?:%s) \d{4}" % "|".join(MONTHS + GREEK_MONTHS),
-                      visible_text(main_html(page)))
+    """Placeholder dates such as "XX January 2027", in English or in the summary in Greek, and the
+    placeholder version "X.Y.Z" of an app version not yet fixed."""
+    text = visible_text(main_html(page))
+    return (re.findall(r"\b(?:[A-Z]{2}|[Α-Ω]{2}) (?:%s) \d{4}" % "|".join(MONTHS + GREEK_MONTHS), text)
+            + re.findall(r"\bX\.Y\.Z\b", text))
 
 
 def paragraphs(page):
@@ -343,7 +345,7 @@ class PolicyDateTest(unittest.TestCase):
     def test_the_policy_carries_one_real_date(self):
         # Merging publishes: a draft's placeholder date must be set to the merge day first.
         page = current("privacy.html")
-        self.assertEqual([], placeholders(page), "set every placeholder date")
+        self.assertEqual([], placeholders(page), "set every placeholder date and version")
         dates = policy_dates(page)
         self.assertTrue(all(is_real_date(d) for d in dates), f"set the policy date: {dates}")
         self.assertEqual(len(set(dates)), 1, f"the three dates differ: {dates}")
@@ -364,6 +366,8 @@ class PolicyDateTest(unittest.TestCase):
         self.assertEqual(["XX October 2026"], placeholders(page))
         greek = "<main><p>από τις 00:00 UTC της XX Ιανουαρίου 2027, όχι στις 9 Νοεμβρίου 2026</p></main>"
         self.assertEqual(["XX Ιανουαρίου 2027"], placeholders(greek))
+        self.assertEqual(["X.Y.Z"], placeholders("<main><p>From version X.Y.Z, not 2.5.2, a row.</p></main>"))
+        self.assertEqual([], placeholders("<main><p>From version 2.5.3, a row.</p></main>"))
 
 
 # The app's AnalyticsEvent names (core/presentation Analytics.kt). The app's AnalyticsTest
@@ -965,7 +969,8 @@ class FirstMoveAndCountsTest(unittest.TestCase):
 
     def test_the_newest_note_names_the_stamp_and_the_counts(self):
         newest = next(p for p in paragraphs(current("privacy.html")) if p.startswith("What changed on "))
-        for said in ("This version describes two changes.",
+        # Three since the security work's app piece joined this version with Sign out on all devices.
+        for said in ("This version describes three changes.",
                      "the first move it records for you: when it was saved, and its kind.",
                      "active in their second week after signing up and in their fifth", "Your account",
                      "What deletion removes"):
@@ -973,10 +978,12 @@ class FirstMoveAndCountsTest(unittest.TestCase):
 
 
 # Written for rackup#745 and #746 and cut from 2.5.2, which ships only rackup#786, #788, #775 and #778.
+# Sign out on all devices came back with the security work's app piece (SignOutOnAllDevicesTest), and
+# with it the version placeholder X.Y.Z, which PolicyDateTest refuses until it is set. No app offers a
+# copy of your data, and the page never names the record's collection.
 NOT_SHIPPED = ("action_result", "launch_ready", "screen_frames", "device_signals", "sensitive_screen_recorded",
-               "profile_status", "sessionRevocations", "dataExport", "Sign out on all devices",
-               "Αποσύνδεση από όλες τις συσκευές", "copy of your data", "Αντίγραφο των δεδομένων σου", "App Attest",
-               "X.Y.Z", "Legal obligation")
+               "profile_status", "sessionRevocations", "dataExport", "copy of your data",
+               "Αντίγραφο των δεδομένων σου", "App Attest", "Legal obligation")
 
 
 class NotShippedTest(unittest.TestCase):
@@ -988,6 +995,105 @@ class NotShippedTest(unittest.TestCase):
             self.assertNotIn(name, page, name)
         self.assertEqual(1, visible_text(main_html(page)).count("6(1)(c)"), "a new legal obligation basis")
         self.assertNotIn("alert", one_item(page, "Cloud Logging:"))
+
+
+def security_app_version(page):
+    """The app version of the security work's app piece, as Sign out on all devices gives it."""
+    found = [m.group(1) for m in (re.match(r"Sign out on all devices\. From version ([^,\s]+), if you have an "
+                                           r"account,", p) for p in paragraphs(page)) if m]
+    if len(found) != 1:
+        raise AssertionError(f"one paragraph should open Sign out on all devices with its version: {found}")
+    return found[0]
+
+
+# Each paragraph, the one it follows, and the facts it keeps; {v} is the app piece's version.
+SIGN_OUT_LINES = (
+    ("Your first move.", "Sign out on all devices.",
+     ("From version {v}, if you have an account, Settings has Sign out on all devices, under Sign out.",
+      "signs you out on that phone and on every other phone where you use RackUp", "Guests do not have it.",
+      "You can use it at most once a minute.",
+      "If the phone cannot reach our server, the app writes nothing and tells you so.",
+      "a record under your user id, which only you can read", "every sign-in of your account made until then",
+      "so one still in use stops working within the hour", "deletes the notification tokens of all your phones",
+      "Each of your other phones with version {v} or later reads that time and signs out if it signed in before it.",
+      "The phone you asked from signs out too, even if our server has not answered yet.",
+      "If our server cannot act on your ask within 10 minutes, it drops it", "a line to its logs with your user id",
+      "how many notification tokens it deleted",
+      "These lines never hold your email address, a notification token or an IP address",
+      "each line stays in the logs for 30 days",
+      "We keep it for as long as your account exists, and it is deleted with your account.")),
+    ("Η πρώτη σου κίνηση.", "Αποσύνδεση από όλες τις συσκευές.",
+     ("Από την έκδοση {v}, αν έχεις λογαριασμό, στις Ρυθμίσεις, κάτω από την «Αποσύνδεση», βρίσκεις την "
+      "«Αποσύνδεση από όλες τις συσκευές».", "Οι επισκέπτες δεν την έχουν.", "το πολύ μία φορά το λεπτό",
+      "η εφαρμογή δεν γράφει τίποτα και σου το λέει", "που τη διαβάζεις μόνο εσύ",
+      "σταματά να λειτουργεί μέσα σε μία ώρα", "Σβήνει επίσης τα αναγνωριστικά ειδοποιήσεων όλων των τηλεφώνων σου",
+      "Κάθε άλλο τηλέφωνό σου με την έκδοση {v} ή νεότερη", "ακόμη κι αν ο διακομιστής μας δεν έχει απαντήσει",
+      "μέσα σε 10 λεπτά", "μια γραμμή με το αναγνωριστικό χρήστη σου", "πόσα αναγνωριστικά ειδοποιήσεων έσβησε",
+      "δεν έχουν ποτέ το email σου, αναγνωριστικό ειδοποιήσεων ή διεύθυνση IP",
+      "κάθε γραμμή μένει στα αρχεία καταγραφής 30 ημέρες",
+      "Την κρατάμε όσο υπάρχει ο λογαριασμός σου και σβήνεται μαζί του.",
+      "Την αποσύνδεση και την εγγραφή της τις στηρίζουμε στη σύμβασή μας μαζί σου.",
+      "νομική βάση είναι το έννομο συμφέρον μας, και μπορείς να αντιταχθείς όποτε θέλεις.")),
+)
+
+
+class SignOutOnAllDevicesTest(unittest.TestCase):
+    """The security work's app piece: Sign out on all devices, whose server half runs since 8 December
+    2026 (rackup firestore.rules sessionRevocations, functions/sessionRevocation.js), in both languages."""
+
+    def test_each_paragraph_follows_your_first_move_and_keeps_its_facts(self):
+        page = current("privacy.html")
+        v, said = security_app_version(page), paragraphs(page)
+        for before, opening, facts in SIGN_OUT_LINES:
+            with self.subTest(paragraph=opening):
+                at = [i for i, p in enumerate(said) if p.startswith(before)]
+                self.assertEqual(len(at), 1, f"one paragraph should open {before!r}")
+                self.assertTrue(said[at[0] + 1].startswith(opening), f"{opening!r} is not right after {before!r}")
+                for fact in facts:
+                    self.assertIn(fact.format(v=v), said[at[0] + 1])
+                # The server half has no data copy in any app, and its alerts are not the page's to promise.
+                for unsaid in ("alert", "monitoring", "event", "copy", "App Check", "παρακολούθηση", "συμβάν",
+                               "αντίγραφο"):
+                    self.assertNotIn(unsaid, said[at[0] + 1])
+
+    def test_notifications_basis_retention_and_deletion_say_it(self):
+        page = current("privacy.html")
+        v = security_app_version(page)
+        self.assertIn("Signing out removes the token for that device, and deleting your account removes all of "
+                      f"them, as does, from version {v}, Sign out on all devices, described under Your account.",
+                      one_paragraph(page, "We store a Firebase Cloud Messaging token"))
+        self.assertIn(f"From version {v}, it also covers Sign out on all devices and the record it keeps.",
+                      one_item(page, "Performance of a contract"))
+        self.assertIn("crash diagnostics, the log lines of Sign out on all devices, in versions before 2.5.2",
+                      one_item(page, "Legitimate interests (Article 6(1)(f))"))
+        self.assertEqual("Sign out on all devices: the record of your last ask and of our server's last answer, "
+                         "until you delete your account. The lines about it in our server's logs stay for 30 days.",
+                         one_item(page, "Sign out on all devices:"))
+        self.assertIn("the record of your last Sign out on all devices;", list_items(page))
+        self.assertIn("η εγγραφή για την «Αποσύνδεση από όλες τις συσκευές»",
+                      one_paragraph(page, "Διαγραφή λογαριασμού:"))
+
+    def test_the_newest_note_and_the_chain_say_it(self):
+        page = current("privacy.html")
+        v = security_app_version(page)
+        newest = next(p for p in paragraphs(page) if p.startswith("What changed on "))
+        for said in (f"Third, from version {v}, if you have an account, Sign out on all devices in Settings signs "
+                     "you out on every phone where you use RackUp", "deletes the notification tokens of all your "
+                     "phones", "keeps a record of your last ask and its answer",
+                     "Your account, Looking around as a guest, Notifications, Crash diagnostics"):
+            self.assertIn(said, newest)
+        (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
+        self.assertIn(f"and that from version {v} Sign out on all devices signs your account out on all your "
+                      "phones, and supersedes the version dated 9 December 2026", chain)
+
+    def test_the_version_is_a_placeholder_until_it_is_set(self):
+        page = current("privacy.html")
+        v = security_app_version(page)
+        if v == "X.Y.Z":
+            self.assertIn(v, placeholders(page), "PolicyDateTest must refuse the version until it is set")
+        else:
+            self.assertRegex(v, r"^\d+\.\d+\.\d+$")
+            self.assertGreater(tuple(int(n) for n in v.split(".")), (2, 5, 2), "it ships after 2.5.2")
 
 
 if __name__ == "__main__":

@@ -44,7 +44,7 @@
   <p lang="el"><a href="#el">Στα Ελληνικά</a></p>
 
   <div class="card">
-    <p><strong>What changed on XX January 2027.</strong> This version describes two changes.
+    <p><strong>What changed on XX January 2027.</strong> This version describes three changes.
     First, from version 2.5.2, the apps send usage analytics only if you say yes. A card in the
     app asks you, and the <em>Usage analytics</em> switch in Settings lets you change your answer
     at any time. Until you say yes, Firebase Analytics collects nothing on your phone, and from
@@ -55,8 +55,12 @@
     created at or after 00:00 UTC on XX January 2027, our server keeps two details of the first
     move it records for you: when it was saved, and its kind. From our records we now also count, as
     totals, how many new players are active in their second week after signing up and in their
-    fifth, and how many of the players who opened the app made a move. We say so under <em>Your
-    account</em>, <em>Looking around as a guest</em>, <em>Crash diagnostics</em>, <em>App usage
+    fifth, and how many of the players who opened the app made a move. Third, from version X.Y.Z,
+    if you have an account, <em>Sign out on all devices</em> in Settings signs you out on every
+    phone where you use RackUp: our server ends your account's earlier sign-ins in Firebase
+    Authentication, deletes the notification tokens of all your phones, and keeps a record of your
+    last ask and its answer. We say so under <em>Your account</em>, <em>Looking around as a
+    guest</em>, <em>Notifications</em>, <em>Crash diagnostics</em>, <em>App usage
     analytics</em>, <em>Where your data is stored, and who processes it</em>, <em>Our lawful
     basis</em>, <em>How long we keep it</em>, <em>What deletion removes</em> and <em>Your
     rights</em>, and in the summary in Greek too.</p>
@@ -467,6 +471,25 @@
   move, of which kind, and whether they keep playing. They are not shown in the apps, and other
   players cannot see them. We keep them for as long as your account exists, and they are deleted
   with it.</p>
+  <p><strong>Sign out on all devices.</strong> From version X.Y.Z, if you have an account,
+  Settings has <em>Sign out on all devices</em>, under <em>Sign out</em>. It signs you out on that
+  phone and on every other phone where you use RackUp, for when you lose a phone or think someone
+  else is using your account. Guests do not have it. You can use it at most once a minute. If the
+  phone cannot reach our server, the app writes nothing and tells you so. Otherwise it writes the
+  time you asked to a record under your user id, which only you can read. Our server then ends, in
+  Firebase Authentication, every sign-in of your account made until then: none of them can be
+  renewed, so one still in use stops working within the hour. It also deletes the notification
+  tokens of all your phones, described under <em>Notifications</em>, and writes on the same record
+  when it did so and which ask it answered. Each of your other phones with version X.Y.Z or later
+  reads that time and signs out if it signed in before it. The phone you asked from signs out too,
+  even if our server has not answered yet. If our server cannot act on your ask within 10
+  minutes, it drops it, so that it never ends a sign-in you made after it, and you can ask again.
+  For each ask, our server writes a line to its logs with your user id: that it ended your
+  sign-ins and how many notification tokens it deleted, that it dropped your ask, or that it
+  found no account. These lines never hold your email address, a notification token or an IP
+  address, and each line stays in the logs for 30 days. The record keeps only the time of your
+  last ask, when our server last ended your sign-ins and which ask it last answered. We keep it
+  for as long as your account exists, and it is deleted with your account.</p>
 
   <h3 id="guest">Looking around as a guest</h3>
   <p>From version 2.3.0 of the apps, you can look around either app before you create an
@@ -854,7 +877,8 @@
   the welcome tour, and stores a token only if you allow it, then keeps it until you sign out,
   even if you later turn notifications off in the iPhone's settings; its notifications are
   delivered through Apple's Push Notification service. Signing out removes the token for that
-  device, and deleting your account removes all of them.</p>
+  device, and deleting your account removes all of them, as does, from version X.Y.Z,
+  <em>Sign out on all devices</em>, described under <em>Your account</em>.</p>
   <p>A direct challenge adds an entry to the invited player's activity feed and sends them a push
   naming the sender, the hall and the time; the answer adds an entry and a push for the sender.
   A quick message comes only as a push, showing the sender's name and the message in your
@@ -1415,11 +1439,13 @@
         notification token and sending you the notifications you leave on in Settings, which
         your device's notification permission can also stop. From version 2.3.0, before you have
         an account, the same basis covers the guest identifier that lets you look around, which
-        you ask for when you tap <em>Look around first</em>.</li>
+        you ask for when you tap <em>Look around first</em>. From version X.Y.Z, it also covers
+        <em>Sign out on all devices</em> and the record it keeps.</li>
     <li><strong>Legitimate interests</strong> (Article 6(1)(f)): keeping RackUp safe and working,
         and finding out which of our social media posts, ads and posters bring new players.
         This covers abuse reports, blocking, no show and dispute records, the profanity filter, the
         daily limits on reports and feedback with their records and log lines, crash diagnostics,
+        the log lines of <em>Sign out on all devices</em>,
         in versions before 2.5.2 the app usage analytics described above, including where installs
         come from, the weekly sign-up, update, fill and return to play counts and the record of your
         first move described with your profile record, and the yes or no for quiet cities described
@@ -1495,6 +1521,9 @@
         and feedback messages you sent, until your account or your guest identifier is deleted. Each
         new report or message rewrites its record, keeping only those of the last 24 hours, at most
         20 reports or 10 messages.</li>
+    <li><strong>Sign out on all devices</strong>: the record of your last ask and of our server's
+        last answer, until you delete your account. The lines about it in our server's logs stay
+        for 30 days.</li>
     <li><strong>Crash and analytics records</strong>: held by Google under the Firebase project's
         own retention settings. They are not linked to your account, so they are not affected by
         account deletion and we cannot single out an individual's records. From version 2.5.2,
@@ -1556,6 +1585,7 @@
     <li>the records that keep your ladder pushes to a few a week, and the board updates that your
         joins and player card start to 6 a day;</li>
     <li>the records that keep your reports and feedback to their daily limits;</li>
+    <li>the record of your last <em>Sign out on all devices</em>;</li>
     <li>the count of the games you have played with a confirmed score;</li>
     <li>your follows of other players, and other players' follows of you;</li>
     <li>the ratings other players gave you;</li>
@@ -1672,9 +1702,11 @@
   version 2.5.2 the apps send usage analytics only if you say yes, on a card or with a switch in
   Settings, with the identifier for vendor, the advertising ID and Google's advertising settings
   for Analytics turned off, that our server keeps the time and kind of the first move it records
-  for a new player, and that we count return to play, and supersedes the version dated
-  9 December 2026, which said that we limit how many reports and feedback messages an account or
-  a guest can send in 24 hours, and superseded the version dated 3 December 2026, which said that
+  for a new player, that we count return to play, and that from version X.Y.Z
+  <em>Sign out on all devices</em> signs your account out on all your phones, and supersedes the
+  version dated 9 December 2026, which said that we limit how many reports and feedback messages
+  an account or a guest can send in 24 hours, and superseded the version dated 3 December 2026,
+  which said that
   we keep the copy of analytics events in BigQuery for about 14 months and the emails you send us
   for 2 years after the last message, and that we no longer have an AI assistant read those emails,
   and superseded the version dated 1 December 2026, which added five
@@ -2200,6 +2232,31 @@
   συνεχίζουν να παίζουν. Δεν εμφανίζονται στις εφαρμογές και δεν τα βλέπουν άλλοι παίκτες. Τα
   κρατάμε όσο υπάρχει ο λογαριασμός σου και σβήνονται μαζί του. Νομική βάση είναι το έννομο συμφέρον
   μας, και μπορείς να αντιταχθείς όποτε θέλεις.</p>
+  <p><strong>Αποσύνδεση από όλες τις συσκευές.</strong> Από την έκδοση X.Y.Z, αν έχεις λογαριασμό,
+  στις Ρυθμίσεις, κάτω από την «Αποσύνδεση», βρίσκεις την «Αποσύνδεση από όλες τις συσκευές». Σε
+  αποσυνδέει από εκείνο το τηλέφωνο και από κάθε άλλο τηλέφωνο όπου χρησιμοποιείς το RackUp, για
+  όταν χάσεις ένα τηλέφωνο ή πιστεύεις ότι κάποιος άλλος χρησιμοποιεί τον λογαριασμό σου. Οι
+  επισκέπτες δεν την έχουν. Μπορείς να τη χρησιμοποιείς το πολύ μία φορά το λεπτό. Αν το
+  τηλέφωνο δεν μπορεί να επικοινωνήσει με τον διακομιστή μας, η εφαρμογή δεν γράφει τίποτα και
+  σου το λέει. Αλλιώς γράφει πότε το ζήτησες σε μια εγγραφή στον λογαριασμό σου, που τη διαβάζεις
+  μόνο εσύ. Ο διακομιστής μας τερματίζει τότε, στο Firebase Authentication, κάθε σύνδεση του
+  λογαριασμού σου που έγινε ως εκείνη τη στιγμή: καμία δεν μπορεί να ανανεωθεί, οπότε όποια
+  χρησιμοποιείται ακόμη σταματά να λειτουργεί μέσα σε μία ώρα. Σβήνει επίσης τα αναγνωριστικά
+  ειδοποιήσεων όλων των τηλεφώνων σου και γράφει στην ίδια εγγραφή πότε το έκανε και σε ποιο
+  αίτημα απάντησε. Κάθε άλλο τηλέφωνό σου με την έκδοση X.Y.Z ή νεότερη διαβάζει αυτή την ώρα και
+  αποσυνδέεται, αν συνδέθηκε πριν από αυτήν. Το τηλέφωνο από το οποίο το ζήτησες αποσυνδέεται κι
+  αυτό, ακόμη κι αν ο διακομιστής μας δεν έχει απαντήσει. Αν ο διακομιστής μας δεν μπορέσει να το
+  κάνει μέσα σε 10 λεπτά από το αίτημά σου, το εγκαταλείπει, ώστε να μην τερματίσει ποτέ μια
+  σύνδεση που έκανες μετά, και μπορείς να το ζητήσεις ξανά. Για κάθε αίτημα, ο διακομιστής μας
+  γράφει στα αρχεία καταγραφής του μια γραμμή με το αναγνωριστικό χρήστη σου: ότι τερμάτισε τις
+  συνδέσεις σου και πόσα αναγνωριστικά ειδοποιήσεων έσβησε, ότι εγκατέλειψε το αίτημά σου ή ότι
+  δεν βρήκε λογαριασμό. Αυτές οι γραμμές δεν έχουν ποτέ το email σου, αναγνωριστικό ειδοποιήσεων ή
+  διεύθυνση IP, και κάθε γραμμή μένει στα αρχεία καταγραφής 30 ημέρες. Η εγγραφή κρατά μόνο πότε
+  το ζήτησες τελευταία φορά, πότε τερμάτισε τελευταία φορά ο διακομιστής μας τις συνδέσεις σου και
+  σε ποιο αίτημα απάντησε τελευταία. Την κρατάμε όσο υπάρχει ο λογαριασμός σου και σβήνεται μαζί
+  του. Την αποσύνδεση και την εγγραφή της τις στηρίζουμε στη σύμβασή μας μαζί σου. Για τις
+  γραμμές στα αρχεία καταγραφής, νομική βάση είναι το έννομο συμφέρον μας, και μπορείς να
+  αντιταχθείς όποτε θέλεις.</p>
   <p>Δεν υπάρχουν διαφημίσεις μέσα στις εφαρμογές ούτε παρακολούθηση σε εφαρμογές άλλων εταιρειών,
   και εμείς δεν διαβάζουμε ούτε χρησιμοποιούμε κανένα διαφημιστικό αναγνωριστικό. Δεν πουλάμε
   δεδομένα. Από την έκδοση 2.1.0
@@ -2348,8 +2405,9 @@
   <p>Διαγραφή λογαριασμού: μέσα από την εφαρμογή (Προφίλ → Ρυθμίσεις → Διαγραφή λογαριασμού) ή με
   email στο <a href="mailto:rackupbilliard@gmail.com">rackupbilliard@gmail.com</a>. Μαζί με τον
   λογαριασμό σου διαγράφονται η κάρτα παίκτη σου και η θέση σου στην Κατάταξη, τα δύο στοιχεία
-  της πρώτης σου κίνησης, αν τα κατέγραψε ο διακομιστής μας, οι συμμετοχές σου
-  στις σκάλες των αιθουσών, η θέση σου σε αυτές, στην τρέχουσα και στην προηγούμενη σεζόν, τα
+  της πρώτης σου κίνησης, αν τα κατέγραψε ο διακομιστής μας, η εγγραφή για την «Αποσύνδεση
+  από όλες τις συσκευές», οι συμμετοχές σου στις σκάλες των αιθουσών, η θέση σου σε αυτές,
+  στην τρέχουσα και στην προηγούμενη σεζόν, τα
   σήματά σου από τις σκάλες, οι προσωπικές προκλήσεις, οι προσκλήσεις για παιχνίδι στο τραπέζι
   και τα γρήγορα μηνύματα που έστειλες ή έλαβες, οι προσκλήσεις σου σε φίλους και ό,τι
   καταγράψαμε όταν μπήκες με πρόσκληση άλλου, και
