@@ -5,3 +5,5 @@ exclude:
   - data
   - docs
   - .gitignore
+# Jekyll skips folders that start with a dot; /.well-known/ must be served (Android reads assetlinks.json there).
+include: [".well-known"]

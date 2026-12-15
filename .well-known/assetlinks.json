@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.rackup.app",
+      "sha256_cert_fingerprints": [
+        "1C:80:03:87:B6:D9:1C:E6:8A:D6:AD:85:6C:D4:91:46:45:1B:1C:70:CE:03:B7:2E:BC:5D:79:53:65:62:F9:1B"
+      ]
+    }
+  }
+]
