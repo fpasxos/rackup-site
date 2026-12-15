@@ -59,11 +59,13 @@
     if you have an account, <em>Sign out on all devices</em> in Settings signs you out on every
     phone where you use RackUp: our server ends your account's earlier sign-ins in Firebase
     Authentication, deletes the notification tokens of all your phones, and keeps a record of your
-    last ask and its answer. We say so under <em>Your account</em>, <em>Looking around as a
-    guest</em>, <em>Notifications</em>, <em>Crash diagnostics</em>, <em>App usage
-    analytics</em>, <em>Where your data is stored, and who processes it</em>, <em>Our lawful
-    basis</em>, <em>How long we keep it</em>, <em>What deletion removes</em> and <em>Your
-    rights</em>, and in the summary in Greek too.</p>
+    last ask and its answer. From the same version, if you signed in more than 4 minutes before,
+    the app asks you to confirm it is you before it deletes your account. We say so under
+    <em>Your account</em>, <em>Looking around as a guest</em>, <em>Notifications</em>, <em>Crash
+    diagnostics</em>, <em>App usage analytics</em>, <em>Where your data is stored, and who
+    processes it</em>, <em>Our lawful basis</em>, <em>How long we keep it</em>, <em>Deleting your
+    account</em>, <em>What deletion removes</em> and <em>Your rights</em>, and in the summary
+    in Greek too.</p>
     <p><strong>What changed on 9 December 2026.</strong> We now describe the daily limits on reports
     and feedback. Our security rules refuse more reports from an account or a guest that sent 20
     within 24 hours, and more feedback from one that sent 10, until 24 hours have passed since the
@@ -1553,9 +1555,13 @@
   <h2 id="delete">Deleting your account</h2>
   <div class="card">
     <p><strong>In the app</strong>: Profile → Settings → <em>Delete account</em> →
-    <em>Yes, delete everything</em>. If it has been a while since you signed in, Firebase will
-    ask you to sign out and sign back in first. If you signed in with Apple, the app also asks
-    Apple to revoke RackUp's access to your Apple Account.</p>
+    <em>Yes, delete everything</em>. From version X.Y.Z, if you signed in with an email address
+    and a password more than 4 minutes before, the app first asks for your password again. The
+    app sends the password to Firebase Authentication to check, as when you sign in, and does not
+    keep it. With a Google account on Android, it opens Google's sign-in screen instead. In
+    versions before X.Y.Z, if it has been a while since you signed in, Firebase will ask you to
+    sign out and sign back in first. If you signed in with Apple, the app also asks Apple to
+    revoke RackUp's access to your Apple Account.</p>
     <p><strong>Without the app</strong>: email
     <a href="mailto:rackupbilliard@gmail.com?subject=Account%20deletion%20request">rackupbilliard@gmail.com</a>
     from your registered address with the subject "Account deletion request" and we will do it
@@ -2403,8 +2409,12 @@
   καταγραφής 30 ημέρες. Από μόνη της, μια γραμμή δεν αλλάζει τίποτα για κανέναν παίκτη. Νομική βάση
   είναι το έννομο συμφέρον μας, και μπορείς να αντιταχθείς όποτε θέλεις.</p>
   <p>Διαγραφή λογαριασμού: μέσα από την εφαρμογή (Προφίλ → Ρυθμίσεις → Διαγραφή λογαριασμού) ή με
-  email στο <a href="mailto:rackupbilliard@gmail.com">rackupbilliard@gmail.com</a>. Μαζί με τον
-  λογαριασμό σου διαγράφονται η κάρτα παίκτη σου και η θέση σου στην Κατάταξη, τα δύο στοιχεία
+  email στο <a href="mailto:rackupbilliard@gmail.com">rackupbilliard@gmail.com</a>. Από την
+  έκδοση X.Y.Z, αν συνδέθηκες με email και κωδικό πρόσβασης πριν από περισσότερα από 4 λεπτά, η
+  εφαρμογή σού ζητά πρώτα ξανά τον κωδικό πρόσβασής σου. Τον στέλνει στο Firebase Authentication
+  για έλεγχο, όπως στη σύνδεση, και δεν τον κρατά. Με λογαριασμό Google στο Android, ανοίγει αντί
+  γι' αυτό την οθόνη σύνδεσης της Google. Μαζί με τον λογαριασμό σου διαγράφονται η κάρτα παίκτη
+  σου και η θέση σου στην Κατάταξη, τα δύο στοιχεία
   της πρώτης σου κίνησης, αν τα κατέγραψε ο διακομιστής μας, η εγγραφή για την «Αποσύνδεση
   από όλες τις συσκευές», οι συμμετοχές σου στις σκάλες των αιθουσών, η θέση σου σε αυτές,
   στην τρέχουσα και στην προηγούμενη σεζόν, τα

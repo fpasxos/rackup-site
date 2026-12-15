@@ -1096,6 +1096,36 @@ class SignOutOnAllDevicesTest(unittest.TestCase):
             self.assertGreater(tuple(int(n) for n in v.split(".")), (2, 5, 2), "it ships after 2.5.2")
 
 
+class PasswordBeforeDeletingTest(unittest.TestCase):
+    """The security work's app piece asks again before deleting an account signed in more than 4 minutes
+    before; the password goes to Firebase Authentication as at sign-in, and the app keeps it nowhere."""
+
+    def test_the_delete_card_and_the_summary_in_greek_say_it(self):
+        page = current("privacy.html")
+        v = security_app_version(page)
+        card = one_paragraph(page, "In the app: Profile → Settings → Delete account")
+        for said in (f"From version {v}, if you signed in with an email address and a password more than 4 minutes "
+                     "before, the app first asks for your password again.", "The app sends the password to Firebase "
+                     "Authentication to check, as when you sign in, and does not keep it.",
+                     "With a Google account on Android, it opens Google's sign-in screen instead.",
+                     f"In versions before {v}, if it has been a while since you signed in, Firebase will ask you to "
+                     "sign out and sign back in first."):
+            self.assertIn(said, card)
+        greek = one_paragraph(page, "Διαγραφή λογαριασμού:")
+        for said in (f"Από την έκδοση {v}, αν συνδέθηκες με email και κωδικό πρόσβασης πριν από περισσότερα από 4 "
+                     "λεπτά, η εφαρμογή σού ζητά πρώτα ξανά τον κωδικό πρόσβασής σου.", "Τον στέλνει στο Firebase "
+                     "Authentication για έλεγχο, όπως στη σύνδεση, και δεν τον κρατά.",
+                     "Με λογαριασμό Google στο Android, ανοίγει αντί γι' αυτό την οθόνη σύνδεσης της Google."):
+            self.assertIn(said, greek)
+
+    def test_the_newest_note_says_it(self):
+        page = current("privacy.html")
+        newest = next(p for p in paragraphs(page) if p.startswith("What changed on "))
+        self.assertIn("From the same version, if you signed in more than 4 minutes before, the app asks you to "
+                      "confirm it is you before it deletes your account.", newest)
+        self.assertIn("How long we keep it, Deleting your account, What deletion removes and Your rights", newest)
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--capture"]:
         capture()
