@@ -39,11 +39,20 @@
 <main id="main" class="container">
 <article class="prose">
   <h1>RackUp Privacy Policy</h1>
-  <p class="muted">Effective date: 9 December 2026 · Applies to the RackUp apps for Android
+  <p class="muted">Effective date: 24 December 2026 · Applies to the RackUp apps for Android
   and iPhone (<code>com.rackup.app</code>)</p>
   <p lang="el"><a href="#el">Στα Ελληνικά</a></p>
 
   <div class="card">
+    <p><strong>What changed on 24 December 2026.</strong> The apps collect nothing new. From version
+    2.5.2, when we ask whether your match is still on, you can also answer on Discover that you are
+    coming; you can turn the city alert back on there; and you can share a card about a hall from
+    its own page. We also add two things the apps already show: how far each hall is, if you allow
+    location, and that a host with fewer than three confirmed scores is new to RackUp. We say so
+    under <em>Rankings</em>, <em>What you post and write</em>, <em>Notifications</em>, <em>App usage
+    analytics</em>, <em>Location</em> and <em>Where your data is stored, and who processes it</em>,
+    and in the summary in Greek too. Under <em>Location</em> we also say how version 2.5.2 orders
+    Discover and the Venues tab.</p>
     <p><strong>What changed on 9 December 2026.</strong> We now describe the daily limits on reports
     and feedback. Our security rules refuse more reports from an account or a guest that sent 20
     within 24 hours, and more feedback from one that sent 10, until 24 hours have passed since the
@@ -576,6 +585,7 @@
   <p><strong>Sharing a hall.</strong> From the halls' list you can share a card about a hall:
   that it is busy, that it was the hall of the week, or an invitation to play there; from version
   2.4.8 also a card with up to three halls at the top of the list, with their places and flames.
+  From version 2.5.2, you can share a card about a hall from its own page too.
   Your phone draws the card, with each hall's name and city but never a player's name or a count,
   and hands it, with a link to our website, to the app you choose. We learn only that you opened
   the share sheet, as described under <em>App usage analytics</em>, never what you sent or to whom. On
@@ -750,7 +760,8 @@
   each city and hall, and show everyone who uses the app, guests included, those counts, the hours
   with the most games, and the hall, game, race and time of recent ones. These summaries never hold
   a name or a user id. Beside a host's name on their posts we show how many games they have played
-  with a confirmed score, from three on. A guest who opens a link to a game that has found an
+  with a confirmed score, from three on. From version 2.4.8, a host with fewer is shown as new to
+  RackUp. A guest who opens a link to a game that has found an
   opponent is told so and at which hall, never who is playing.</p>
   <p><strong>Quiet cities.</strong> Every 6 hours our server works out, for each city, whether
   three or fewer of the players whose home city it is opened RackUp in the last 7 days, judging by
@@ -854,7 +865,9 @@
   and only from 10:00 to 21:30 at the hall's local time. A match posted outside those hours waits
   until 10:00 and is announced then only if it is still open and has not started; while it waits,
   our server keeps only the match's id and when it was put on hold. The city alert is on until you
-  turn off <em>Games in my city</em> in Settings. To keep to one a day, our server keeps, under
+  turn off <em>Games in my city</em> in Settings. From version 2.5.2, when Discover shows
+  nothing open in your city, you can turn it back on there too.
+  To keep to one a day, our server keeps, under
   your account, the day of the last city alert it sent you and the time it sent it, never which
   match it was about. No app can read that record, each new city alert replaces it, and deleting
   your account deletes it.</p>
@@ -914,7 +927,8 @@
   message since then that they are coming, which our server checks in the match's 20 most recent
   quick messages, or when all of the player's apps are older than version 2.4.7. The player
   answers on the match page, with <em>Yes, I'm coming</em> or with <em>I can't make it</em>,
-  which offers to free their seat as withdrawing does. Once we have asked, the host sees on the
+  which offers to free their seat as withdrawing does. From version 2.5.2, they can also answer
+  on Discover, with <em>Yes, I'm coming</em>. Once we have asked, the host sees on the
   match page whether the player has said they are coming. On the player's join request we keep
   when we asked and when they said they are coming; like the rest of the request, only that
   player and the host can read them, and they are deleted with it. From version 2.4.7, a player still waiting
@@ -997,7 +1011,8 @@
         for <code>match_viewed</code>;
         <code>request_accepted</code>, with where you accepted it (a notification, the card on
         the board, the match page or the Requests tab); <code>seat_check_answered</code>, when
-        you say on the match page that you are coming, or free your seat after saying you can't
+        you say on the match page or, from version 2.5.2, on Discover that you are coming, or free
+        your seat after saying you can't
         make it, with which of the two; <code>table_game_logged</code>, when you send a game at
         the table for the other player to confirm, with where you started it (the post form, My
         matches, a hall's page, or another game from a game at the table) and the game type;
@@ -1098,10 +1113,11 @@
 
   <h3>Location</h3>
   <p>Both apps can ask for your <strong>approximate</strong> location, never your precise one,
-  to show the halls and games near you first. From version 2.4.2, if you have already allowed
+  to show the halls and games near you first, and how far each hall is. From version 2.4.2, if
+  you have already allowed
   location and you are in another country where RackUp is open, the app may also use it on your
   phone to offer you a visit there, and for this your position still never leaves your phone.
-  The app asks only after you tap the card at the top of the Venues tab that offers to show the
+  The app asks only after you tap the offer at the top of the Venues tab to show the
   venues closest to you first or,
   from version 2.3.0, choose the Nearest sort there, and it reads your location only while you
   are using it. The iPhone app asks from version 2.2.0;
@@ -1110,12 +1126,15 @@
   <p>The app uses your position on your phone, against venue coordinates it already has. From the
   hall nearest to you, the app works out your city. It orders every list of halls and games with
   your starred halls first, then your city, then everything else, nearest first, and it opens
-  Discover on that city. <strong>The app never sends your phone's position to us, and we never
+  Discover on that city. From version 2.5.2, Discover lists games by day, in this order within each
+  day, and the Venues tab can start with halls of your city that have an open match or a player
+  there now. <strong>The app never sends your phone's position to us, and we never
   store it.</strong> On Android, if you allowed location, the Venues map opens on your area, so
   Google Maps loads the map around you. The city worked out from your position orders what you
   see and is never written to your profile or to any post. If you save a search from Discover
-  without changing its city, the saved search keeps that city. If you say no, nothing else
-  changes: the lists put the city on your profile first instead, and the app works normally.
+  without changing its city, the saved search keeps that city. If you say no, you do not
+  see how far each hall is. Nothing else changes: the lists put the city on your profile first
+  instead, and the app works normally.
   Checking in at a venue is on the honour system and is not verified against your location.</p>
   <p>From version 2.4.0 of the apps, to choose which country's games a guest sees and which
   country sign-up suggests, the Android app looks at the country of the mobile network the phone
@@ -1277,8 +1296,8 @@
   some data in its own storage on your phone: a copy of the records it has read from our
   database, such as your profile, matches, activity feed and quick messages, up to 100 MB; your
   settings and small notes of what it has already shown you, such as the welcome tour; the last
-  invite you made for each hall; the profile photos it has loaded; and, on Android, the cards from
-  <em>Rankings</em> that you shared and, from version 2.5.0, the card of a season of a hall's ladder
+  invite you made for each hall; the profile photos it has loaded; and, on Android, the cards about
+  halls that you shared and, from version 2.5.0, the card of a season of a hall's ladder
   that you won, if you shared it. Firebase's own libraries also keep what they need there, such
   as your sign-in until you sign out. Signing out deletes that phone's notification token and ends
   a visit to another country, but it leaves the copy of our records, the photos, the cards and
@@ -1591,9 +1610,13 @@
 
   <h2>Changes to this policy</h2>
   <p>If this policy changes, the new version is published at this address with a new effective
-  date, and we say at the top what changed. This version, dated 9 December 2026, says that we
+  date, and we say at the top what changed. This version, dated 24 December 2026, says that from
+  version 2.5.2 you can answer that you are coming to a match, and turn the city alert back on,
+  from Discover too, and share a card about a hall from its own page, and that the apps show how
+  far each hall is and which hosts are new to RackUp, and supersedes the version dated
+  9 December 2026, which said that we
   limit how many reports and feedback messages an account or a guest can send in 24 hours, and
-  supersedes the version dated 3 December 2026, which said that we keep the copy of analytics
+  superseded the version dated 3 December 2026, which said that we keep the copy of analytics
   events in BigQuery for about 14 months and the emails you send us for 2 years after the last
   message, and that we no longer have an AI assistant read those emails, and superseded the
   version dated 1 December 2026, which added five
@@ -1766,7 +1789,7 @@
   που έχει διαβάσει από τη βάση μας, όπως το προφίλ σου, τα ματς, τη ροή δραστηριότητας και τα
   γρήγορα μηνύματα, έως 100 MB· τις ρυθμίσεις σου και μικρές σημειώσεις για όσα σου έχει ήδη
   δείξει, όπως τις οθόνες γνωριμίας της πρώτης εκκίνησης· την τελευταία πρόσκληση που έφτιαξες για
-  κάθε αίθουσα· τις φωτογραφίες προφίλ που έχει φορτώσει· και, στο Android, τις κάρτες της Κατάταξης
+  κάθε αίθουσα· τις φωτογραφίες προφίλ που έχει φορτώσει· και, στο Android, τις κάρτες για αίθουσες
   που μοιράστηκες και, από την έκδοση 2.5.0, την κάρτα μιας σεζόν που κέρδισες στη σκάλα μιας
   αίθουσας, αν τη μοιράστηκες. Οι βιβλιοθήκες του Firebase κρατούν επίσης εκεί όσα χρειάζονται, όπως τη σύνδεσή
   σου ώσπου να αποσυνδεθείς. Η αποσύνδεση σβήνει το αναγνωριστικό ειδοποιήσεων του τηλεφώνου και
@@ -1844,7 +1867,8 @@
   τους αριθμούς, τις ώρες με τα περισσότερα ματς, και την αίθουσα, το παιχνίδι, το race και την ώρα
   των πρόσφατων. Αυτές οι συνόψεις δεν περιέχουν ποτέ όνομα ή αναγνωριστικό χρήστη. Δίπλα στο όνομα
   του διοργανωτή στις δημοσιεύσεις του δείχνουμε πόσα ματς έχει παίξει με επιβεβαιωμένο σκορ, από
-  τρία και πάνω. Όποιος ανοίγει ως επισκέπτης σύνδεσμο για ματς που βρήκε αντίπαλο βλέπει ότι
+  τρία και πάνω. Από την έκδοση 2.4.8, αν έχει λιγότερα, τον δείχνουμε ως νέο μέλος στο RackUp.
+  Όποιος ανοίγει ως επισκέπτης σύνδεσμο για ματς που βρήκε αντίπαλο βλέπει ότι
   έκλεισε και σε ποια αίθουσα, ποτέ ποιοι παίζουν.</p>
   <p><strong>Κατάταξη.</strong> Από την έκδοση 2.4.7, η Κατάταξη δείχνει, για μία χώρα τη φορά,
   τις αίθουσες όπου παίζει ο κόσμος και τους παίκτες που παίζουν περισσότερο, στη θέση των
@@ -1863,7 +1887,9 @@
   βγάζει αμέσως από τη λίστα. Σε μια κάρτα που βλέπεις μόνο εσύ, η εφαρμογή σού δείχνει τη θέση
   σου και πόσα ματς και αντιπάλους είχες, όπως τα υπολογίζει το τηλέφωνό σου. Από τη λίστα των
   αιθουσών μπορείς να μοιραστείς μια κάρτα για μια αίθουσα και, από την έκδοση 2.4.8, μια κάρτα
-  με έως τρεις αίθουσες στην κορυφή της λίστας, με τη θέση και τις φλόγες τους. Τις φτιάχνει το
+  με έως τρεις αίθουσες στην κορυφή της λίστας, με τη θέση και τις φλόγες τους. Από την έκδοση
+  2.5.2, μπορείς να μοιραστείς μια κάρτα για μια αίθουσα και από τη σελίδα της. Τις κάρτες τις
+  φτιάχνει το
   τηλέφωνό σου χωρίς όνομα παίκτη και χωρίς να λένε πόσα ματς παίχτηκαν. Εμείς μαθαίνουμε μόνο
   ότι άνοιξες την κοινοποίηση, όχι τι έστειλες ή σε ποιον. Στο iPhone, για να σώσεις την κάρτα στις φωτογραφίες σου, το τηλέφωνο ζητά άδεια μόνο
   για να την προσθέσει, και η εφαρμογή δεν διαβάζει ποτέ τη βιβλιοθήκη σου.</p>
@@ -2094,7 +2120,9 @@
   αποκλείσει ή που σε έχει αποκλείσει, ούτε όταν σε ειδοποιεί ήδη γι' αυτό μια αγαπημένη σου
   αίθουσα, μια αποθηκευμένη αναζήτηση, η δήλωσή σου ότι ψάχνεις παιχνίδι ή ένας παίκτης που
   ακολουθείς. Την κλείνεις όποτε θέλεις με το «Ματς στην πόλη μου» στις Ρυθμίσεις, που είναι
-  αρχικά ανοιχτό. Για να μη στέλνουμε πάνω από μία την ημέρα, ο διακομιστής μας κρατά στον
+  αρχικά ανοιχτό. Από την έκδοση 2.5.2, όταν η «Ανακάλυψη» δεν δείχνει τίποτα ανοιχτό στην πόλη
+  σου, μπορείς να ανοίξεις ξανά αυτή την ειδοποίηση και από εκεί.
+  Για να μη στέλνουμε πάνω από μία την ημέρα, ο διακομιστής μας κρατά στον
   λογαριασμό σου την ημέρα και την ώρα της τελευταίας τέτοιας ειδοποίησης, χωρίς να γράφει ποιο
   ματς ήταν, και τις σβήνει όταν διαγράψεις τον λογαριασμό σου. Με τον ίδιο τρόπο, για να μένουν
   λίγες και άλλες ειδοποιήσεις, κρατά στον λογαριασμό σου τρία ακόμη αρχεία. Για κάθε ματς σου για
@@ -2150,12 +2178,15 @@
   23:00 έως τις 09:00, έρχεται στις 20:00 το προηγούμενο βράδυ ή στις 09:00, αν το ματς απέχει
   ακόμη τουλάχιστον 2 ώρες, αλλιώς καθόλου. Δεν ρωτάμε όποιον έγινε δεκτός λιγότερο από 3,5 ώρες
   πριν από την έναρξη, για παιχνίδι στο τραπέζι, όποιον έχει ήδη πει στον διοργανωτή με γρήγορο
-  μήνυμα ότι έρχεται, ούτε όποιον δεν έχει την έκδοση 2.4.7 ή νεότερη. Ο διοργανωτής βλέπει στη
+  μήνυμα ότι έρχεται, ούτε όποιον δεν έχει την έκδοση 2.4.7 ή νεότερη. Ο παίκτης απαντά στη σελίδα
+  του ματς και, από την έκδοση 2.5.2, μπορεί και από την «Ανακάλυψη» να πει ότι έρχεται. Ο
+  διοργανωτής βλέπει στη
   σελίδα του ματς αν ο παίκτης είπε ότι έρχεται. Στο αίτημα συμμετοχής του παίκτη κρατάμε πότε
   τον ρωτήσαμε και πότε είπε ότι έρχεται. Όπως και το υπόλοιπο αίτημα, τα βλέπουν μόνο ο ίδιος και ο
   διοργανωτής, και σβήνονται μαζί του. Και στις δύο εφαρμογές
   (στο iPhone από την έκδοση 2.2.0), αν επιτρέψεις την τοποθεσία, η κατά προσέγγιση τοποθεσία σου
-  χρησιμεύει για να βλέπεις πρώτα τις αίθουσες και τα ματς της πόλης σου, και <strong>η εφαρμογή
+  χρησιμεύει για να βλέπεις πρώτα τις αίθουσες και τα ματς της πόλης σου και πόσο απέχει κάθε
+  αίθουσα, και <strong>η εφαρμογή
   δεν μας στέλνει ποτέ τη θέση σου</strong>. Από την έκδοση 2.4.2, αν έχεις ήδη επιτρέψει την
   τοποθεσία και βρίσκεσαι σε άλλη χώρα όπου έχει ανοίξει το RackUp, η εφαρμογή μπορεί επίσης να
   τη χρησιμοποιήσει μέσα στο τηλέφωνο για να σου προτείνει μια επίσκεψη εκεί, και ούτε τότε η θέση
