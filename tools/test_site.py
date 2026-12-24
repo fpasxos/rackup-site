@@ -360,6 +360,14 @@ class MeaningTest(unittest.TestCase):
         for rel, text in published(".html"):
             self.assertNotRegex(text, r"από Pro έως E\.|from Pro down to E\.", f"{rel}: Casual is a category too")
 
+    def test_homes_describe_the_form_and_a_live_table_as_the_app_draws_them(self):
+        # Since app 2.5.2 the form is one page, in this order, and a table played now has no hour on its card.
+        for page, step, now in (("index.html", "Πότε, πού και τι παίζετε, όλα σε μία σελίδα.", "τώρα"),
+                                ("en/index.html", "When, where and what you play, all on one page.", "now")):
+            text = (b.ROOT / page).read_text(encoding="utf-8")
+            self.assertIn(step, text, page)
+            self.assertEqual(re.findall(r'<span class="when">([^<]*)</span></div><span class="live">LIVE', text), [now], page)
+
     def test_support_knows_quick_messages_and_iphone_photos(self):
         # App 2.2.0 brought preset quick messages and the photo picker on iPhone.
         text = (b.ROOT / "support.html").read_text(encoding="utf-8")
