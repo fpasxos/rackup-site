@@ -131,6 +131,35 @@ def paragraphs(page):
     return [visible_text(p) for p in re.findall(r"<p\b[^>]*>(.*?)</p>", main_html(page), re.S)]
 
 
+def change_notes(page):
+    """The notes at the top, newest first. A second version of one day makes the first "Earlier on"."""
+    return [p for p in paragraphs(page) if p.startswith(("What changed on ", "Earlier on "))]
+
+
+def change_note(page, words):
+    """The one note at the top that says these words."""
+    found = [p for p in change_notes(page) if words in p]
+    if len(found) != 1:
+        raise AssertionError(f"one note should say {words!r}, found {len(found)}")
+    return found[0]
+
+
+def note_date(note):
+    return re.match(r"(?:What changed|Earlier) on (.+?)[.,]", note).group(1)
+
+
+def version_chain(page):
+    """The one paragraph that says what this version says, and then every version before it."""
+    (chain,) = [p for p in paragraphs(page) if "This version, dated " in p]
+    return chain
+
+
+def version_links(page):
+    """That paragraph's versions, newest first: how it names each one, and its date."""
+    return re.findall(r"(This version, dated|the version dated|the earlier versions? of) (.+?)[,.]",
+                      version_chain(page))
+
+
 # From 2.4.9: each new paragraph, the one it must follow, and facts it must keep, in both languages.
 INVITE_LINES = (
     ("Sharing a game.", "Inviting a friend.",
@@ -365,20 +394,21 @@ class NewScreensPolicyTest(unittest.TestCase):
 
     def test_its_note_and_the_chain_say_it(self):
         page = current("privacy.html")
-        notes = [p for p in paragraphs(page) if p.startswith("What changed on ")]
-        (at,) = [i for i, p in enumerate(notes) if "The apps collect nothing new. From version 2.5.2" in p]
+        notes = change_notes(page)
+        at = notes.index(change_note(page, "The apps collect nothing new. From version 2.5.2"))
         self.assertTrue(notes[at + 1].startswith("What changed on 9 December 2026."), "right above 9 December's")
         for said in ("when we ask whether your match is still on, you can also answer on Discover that you are coming",
                      "you can turn the city alert back on there", "share a card about a hall from its own page",
                      "how far each hall is, if you allow location",
                      "that a host with fewer than three confirmed scores is new to RackUp",
                      "Rankings, What you post and write, Notifications, App usage analytics, Location and Where your "
-                     "data is stored, and who processes it, and in the summary in Greek too."):
+                     "data is stored, and who processes it, and in the summary in Greek too. Under Location we also "
+                     "say how version 2.5.2 orders Discover and the Venues tab."):
             self.assertIn(said, notes[at])
         self.assertIn("that from version 2.5.2 you can answer that you are coming to a match, and turn the city alert "
                       "back on, from Discover too, and share a card about a hall from its own page, and that the apps "
-                      "show how far each hall is and which hosts are new to RackUp, and",
-                      one_paragraph(page, "If this policy changes,"))
+                      "show how far each hall is and which hosts are new to RackUp, and superseded the version dated 9 "
+                      "December 2026,", version_chain(page))
 
 
 class PolicyDateTest(unittest.TestCase):
@@ -394,6 +424,27 @@ class PolicyDateTest(unittest.TestCase):
         if older is not None:
             self.assertTrue(is_real_date(older), f"the superseded date is not a date: {older}")
             self.assertGreater(as_date(dates[0]), as_date(older), "the new version predates the old")
+
+    def test_the_notes_and_the_chain_name_the_same_versions(self):
+        # A version's date stands in its note and in the chain, and a draft sets both by hand. Only from
+        # 9 December 2026 on: the oldest notes and links do not pair up one to one.
+        page = current("privacy.html")
+        noted = [note_date(note) for note in change_notes(page)]
+        chained = [date for _, date in version_links(page)]
+        since = noted.index("9 December 2026") + 1
+        self.assertEqual(noted[:since], chained[:since])
+        real = [as_date(date) for date in noted[:since] if is_real_date(date)]
+        self.assertEqual(sorted(real, reverse=True), real, "the newest comes first")
+
+    def test_two_versions_of_one_day_are_told_apart(self):
+        # The page's custom: the older note says "Earlier on", and the chain "the earlier version of".
+        page = current("privacy.html")
+        notes, links = change_notes(page), version_links(page)
+        for newer, older in zip(notes, notes[1:]):
+            same_day = note_date(newer) == note_date(older)
+            self.assertTrue(older.startswith("Earlier on " if same_day else "What changed on "), older[:40])
+        for (_, day), (named, before) in zip(links, links[1:]):
+            self.assertEqual(day == before, "earlier version" in named, f"{named} {before}, after {day}")
 
     def test_the_date_check_rejects_a_placeholder(self):
         self.assertFalse(is_real_date("XX October 2026"))
@@ -553,6 +604,68 @@ class LiveAppCorrectionsTest(unittest.TestCase):
         self.assertIn("οι ρυθμίσεις, οι σημειώσεις και οι προσκλήσεις σου", one_paragraph(page, "Στο τηλέφωνό σου."))
 
 
+class CrashRecordTest(unittest.TestCase):
+    """Crash reporting brings a part that sends Google a record at each start of the app, with no crash:
+    firebase-sessions on Android, FirebaseSessions on the iPhone. The page said only what a crash sends."""
+
+    def test_both_languages_say_when_it_goes_and_what_it_holds(self):
+        page = current("privacy.html")
+        english = one_paragraph(page, "Crashlytics also sends Google a small record")
+        for said in ("each time the app starts, and again when you come back to it after half an hour or more, even "
+                     "when nothing went wrong.",
+                     "We read it only as totals, to see how often the app runs without a crash and how many phones "
+                     "have each version.",
+                     "The record holds the Firebase installation ID, random identifiers made for that start, the time, "
+                     "and details such as your device model, your operating system version, the app version and the "
+                     "type of internet connection, such as Wi-Fi.",
+                     "It carries no user id either, and we do not match it to a person."):
+            self.assertIn(said, english)
+        greek = one_paragraph(page, "Το Crashlytics στέλνει επίσης στη Google μια μικρή αναφορά")
+        for said in ("κάθε φορά που ξεκινά η εφαρμογή, και ξανά όταν γυρίζεις σε αυτήν μετά από τουλάχιστον μισή "
+                     "ώρα, ακόμη κι αν όλα πήγαν καλά.",
+                     "Τη διαβάζουμε μόνο ως συνολικούς αριθμούς, για να βλέπουμε πόσο συχνά η εφαρμογή δουλεύει χωρίς "
+                     "σφάλμα και πόσα τηλέφωνα έχουν την κάθε έκδοση.",
+                     "Η αναφορά αυτή έχει το αναγνωριστικό εγκατάστασης του Firebase, τυχαία αναγνωριστικά που "
+                     "φτιάχνονται για εκείνη την εκκίνηση, την ώρα και στοιχεία όπως το μοντέλο του τηλεφώνου, την έκδοση του "
+                     "λειτουργικού συστήματος, την έκδοση της εφαρμογής και το είδος της σύνδεσης στο διαδίκτυο, όπως "
+                     "Wi-Fi.",
+                     "Δεν έχει αναγνωριστικό χρήστη, και δεν τη συνδέουμε με κανένα πρόσωπο."):
+            self.assertIn(said, greek)
+
+    def test_what_only_android_is_known_to_send_is_said_as_possible(self):
+        # Seen in the Android library, which sends crash reports the same way. Not seen for the iPhone: "can".
+        page = current("privacy.html")
+        self.assertIn("Like a crash report, it can also carry your language and region settings, your time zone and, "
+                      "on Android, the code of your SIM card's network.",
+                      one_paragraph(page, "Crashlytics also sends Google a small record"))
+        self.assertIn("Όπως και μια αναφορά σφάλματος, μπορεί να έχει επίσης τις ρυθμίσεις γλώσσας και περιοχής, τη "
+                      "ζώνη ώρας και, στο Android, τον κωδικό του δικτύου της κάρτας SIM σου.",
+                      one_paragraph(page, "Το Crashlytics στέλνει επίσης στη Google μια μικρή αναφορά"))
+
+    def test_it_stands_beside_the_crash_reports_and_at_the_installation_id(self):
+        page = current("privacy.html")
+        said = paragraphs(page)
+        for before, opening in (("Both apps include Firebase Crashlytics.", "Crashlytics also sends Google"),
+                                ("Αναγνωριστικά συσκευής και αναφορές σφαλμάτων.", "Το Crashlytics στέλνει επίσης")):
+            self.assertTrue(said[said.index(one_paragraph(page, before)) + 1].startswith(opening), opening)
+        self.assertIn("Crashlytics attaches it to crash reports and to the small record it sends each time the app "
+                      "starts, Cloud Messaging uses it", one_item(page, "Firebase Installations:"))
+
+    def test_its_note_and_the_chain_say_it(self):
+        page = current("privacy.html")
+        notes = change_notes(page)
+        note = change_note(page, "this policy left out one thing they already do")
+        self.assertIn("The apps collect nothing new. From version 2.5.2", notes[notes.index(note) + 1],
+                      "right above the note on the new screens")
+        for said in ("The apps did not change and collect nothing new,",
+                     "each time the app starts, Crashlytics sends Google a small record, even when nothing went wrong.",
+                     "under Crash diagnostics and Where your data is stored, and who processes it, and in the summary "
+                     "in Greek too."):
+            self.assertIn(said, note)
+        self.assertIn("that Crashlytics also sends Google a small record each time the app starts, and supersedes the ",
+                      version_chain(page))
+
+
 class RetentionPeriodsTest(unittest.TestCase):
     """Fanis's periods of 30 Nov 2026, as GDPR Art. 13(2)(a) asks: the BigQuery copy 14 months (each
     export table expires 425 days on) and emails 2 years after the last message, never "until we delete"."""
@@ -644,7 +757,7 @@ class EmailReadingTest(unittest.TestCase):
                      "emails under its own terms and privacy policy, and while the assistant read them, its maker's "
                      "group did so under its own."):
             self.assertIn(said, newest)
-        (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
+        chain = version_chain(page)
         self.assertIn("for 2 years after the last message, and that we no longer have an AI assistant read those emails, "
                       "and superseded the version dated 1 December 2026", chain)
 
@@ -776,8 +889,8 @@ class DailyLimitsTest(unittest.TestCase):
                      "removes",
                      "in the summary in Greek too"):
             self.assertIn(said, note)
-        (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
-        self.assertIn("and supersedes the version dated 9 December 2026, which said that we limit how many reports "
+        chain = version_chain(page)
+        self.assertIn("and superseded the version dated 9 December 2026, which said that we limit how many reports "
                       "and feedback messages an account or a guest can send in 24 hours, and superseded the version "
                       "dated 3 December 2026, which said that we keep the copy", chain)
 

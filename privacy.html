@@ -44,7 +44,12 @@
   <p lang="el"><a href="#el">Στα Ελληνικά</a></p>
 
   <div class="card">
-    <p><strong>What changed on 24 December 2026.</strong> The apps collect nothing new. From version
+    <p><strong>What changed on 24 December 2026.</strong> The apps did not change and collect
+    nothing new, but this policy left out one thing they already do: each time the app starts,
+    Crashlytics sends Google a small record, even when nothing went wrong. We say so, and what it
+    holds, under <em>Crash diagnostics</em> and <em>Where your data is stored, and who processes
+    it</em>, and in the summary in Greek too.</p>
+    <p><strong>Earlier on 24 December 2026.</strong> The apps collect nothing new. From version
     2.5.2, when we ask whether your match is still on, you can also answer on Discover that you are
     coming; you can turn the city alert back on there; and you can share a card about a hall from
     its own page. We also add two things the apps already show: how far each hall is, if you allow
@@ -957,6 +962,14 @@
   function, so reports carry no user id, only random identifiers, such as Crashlytics' own
   installation identifier and the Firebase installation ID described under <em>Where your data
   is stored, and who processes it</em>. We do not match them to a person.</p>
+  <p>Crashlytics also sends Google a small record each time the app starts, and again when you
+  come back to it after half an hour or more, even when nothing went wrong. We read it only as
+  totals, to see how often the app runs without a crash and how many phones have each version. The
+  record holds the Firebase installation ID, random identifiers made for that start, the time, and
+  details such as your device model, your operating system version, the app version and the type
+  of internet connection, such as Wi-Fi. Like a crash report, it can also carry your language and
+  region settings, your time zone and, on Android, the code of your SIM card's network. It carries
+  no user id either, and we do not match it to a person.</p>
 
   <h3>App usage analytics (both apps)</h3>
   <p>Both apps include <strong>Firebase Analytics</strong>, and it is on by default. The old
@@ -1281,7 +1294,8 @@
     <li><strong>Firebase Installations</strong>: it gives each install of the app a random
         <strong>Firebase installation ID</strong>, which identifies that install, not you: the
         app installed again, or another app on the same phone, gets a different one. Crashlytics
-        attaches it to crash reports, Cloud Messaging uses it to deliver notifications to the
+        attaches it to crash reports and to the small record it sends each time the app starts,
+        Cloud Messaging uses it to deliver notifications to the
         right phone, and Analytics may use it to measure how the app is used and where installs
         come from. We do not use it ourselves, but the notification token we keep under your
         account is issued for the same install and tied to it, so through that token the ID can
@@ -1610,10 +1624,12 @@
 
   <h2>Changes to this policy</h2>
   <p>If this policy changes, the new version is published at this address with a new effective
-  date, and we say at the top what changed. This version, dated 24 December 2026, says that from
+  date, and we say at the top what changed. This version, dated 24 December 2026, says that
+  Crashlytics also sends Google a small record each time the app starts, and supersedes the earlier
+  version of 24 December 2026, which said that from
   version 2.5.2 you can answer that you are coming to a match, and turn the city alert back on,
   from Discover too, and share a card about a hall from its own page, and that the apps show how
-  far each hall is and which hosts are new to RackUp, and supersedes the version dated
+  far each hall is and which hosts are new to RackUp, and superseded the version dated
   9 December 2026, which said that we
   limit how many reports and feedback messages an account or a guest can send in 24 hours, and
   superseded the version dated 3 December 2026, which said that we keep the copy of analytics
@@ -2089,6 +2105,16 @@
   κατέγραψε η εφαρμογή λίγο πριν από το σφάλμα και στοιχεία όπως πόση μνήμη και πόσο χώρο
   αποθήκευσης χρησιμοποιούσε το τηλέφωνο, τη στάθμη της μπαταρίας και αν φόρτιζε, τον
   προσανατολισμό της οθόνης και αν στο τηλέφωνο έχει γίνει root ή jailbreak.</p>
+  <p>Το Crashlytics στέλνει επίσης στη Google μια μικρή αναφορά κάθε φορά που ξεκινά η εφαρμογή,
+  και ξανά όταν γυρίζεις σε αυτήν μετά από τουλάχιστον μισή ώρα, ακόμη κι αν όλα πήγαν καλά. Τη
+  διαβάζουμε μόνο ως συνολικούς αριθμούς, για να βλέπουμε πόσο συχνά η εφαρμογή δουλεύει χωρίς
+  σφάλμα και πόσα τηλέφωνα έχουν την κάθε έκδοση. Η αναφορά αυτή έχει το αναγνωριστικό
+  εγκατάστασης του Firebase, τυχαία αναγνωριστικά που φτιάχνονται για εκείνη την εκκίνηση, την ώρα
+  και στοιχεία όπως το μοντέλο του τηλεφώνου, την έκδοση του λειτουργικού συστήματος, την έκδοση
+  της εφαρμογής και το είδος της σύνδεσης στο διαδίκτυο, όπως Wi-Fi. Όπως και μια αναφορά
+  σφάλματος, μπορεί να έχει επίσης τις ρυθμίσεις γλώσσας και περιοχής, τη ζώνη ώρας και, στο
+  Android, τον κωδικό του δικτύου της κάρτας SIM σου. Δεν έχει αναγνωριστικό χρήστη, και δεν τη
+  συνδέουμε με κανένα πρόσωπο.</p>
   <p>Δεν υπάρχουν διαφημίσεις μέσα στις εφαρμογές ούτε παρακολούθηση σε εφαρμογές άλλων εταιρειών,
   και εμείς δεν διαβάζουμε ούτε χρησιμοποιούμε κανένα διαφημιστικό αναγνωριστικό. Δεν πουλάμε
   δεδομένα. Από την έκδοση 2.1.0
