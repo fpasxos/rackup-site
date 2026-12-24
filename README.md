@@ -12,6 +12,7 @@ path on `getrackup.com`, so links already in the app and on QR codes keep workin
 | `en/index.html` | English home page, served at `/en/` | hand, likewise |
 | `404.html` | Bilingual page GitHub Pages serves for any missing path (root-relative links only) | hand, except the store links |
 | `support.html`, `privacy.html` | Support and privacy policy (store listings link here, so keep the URLs) | hand, except the store links in `support.html` |
+| `press/` | Press page: facts, logo files and app pictures, Greek with English below. Its pictures are the Play listing's own frames, `store-assets/play-screenshots/` in the app repo, each with a copy at half size to look at; its logo files are those of `store-assets/logo/` there, and `store-assets/icon-512.png` | hand, except the `data-count` spans, the store links and the pictures (`tools/make_images.py`) |
 | `mpiliardo/` | Greek hall directory: index, one page per city and a hub page per country in `HUBS` (Cyprus: `kypros/`) | generator |
 | `en/billiards/` | The same directory in English | generator |
 | `galliko-mpiliardo/`, `en/carom-billiards/` | Carom page: every hall known to have carom tables, by city, with the count where known | generator |

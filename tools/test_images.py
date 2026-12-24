@@ -1,6 +1,7 @@
 """Guards the screenshots and the social card. Python 3.8+, no packages:
 python -m unittest discover -s tools
 """
+import re
 import struct
 import sys
 import unittest
@@ -74,6 +75,27 @@ class ImagesTest(unittest.TestCase):
                          {Path(name).name for name in b.OG_CARD.values()} | set(RETIRED_CARDS))
         for name in RETIRED_CARDS:
             self.assertEqual(png_size((ROOT / "assets" / name).read_bytes()), (1200, 630), name)
+
+    def test_the_press_page_offers_every_press_picture_at_the_size_it_says(self):
+        """To download, the Play listing's frame; to look at, the same at half its size. No picture is left over."""
+        press = ROOT / "press"
+        page = (press / "index.html").read_text(encoding="utf-8")
+        offers = re.findall(r'<a href="(screenshots/(el|en)/[^"]+)\.png" download="rackup-[a-z-]+-(el|en)\.png">'
+                            r'<img src="([^"]+)" width="540" height="960"', page)
+        self.assertEqual(8, len(offers))
+        for shot, lang, saved_as, small in offers:
+            with self.subTest(picture=shot):
+                self.assertEqual(lang, saved_as, "it would be saved under the other language's name")
+                self.assertEqual(small, f"{shot}-540.webp", "the page shows one picture and offers another")
+                self.assertEqual(png_size((press / f"{shot}.png").read_bytes()), (1080, 1920))
+                data = (press / small).read_bytes()
+                self.assertEqual(webp_size(data), (540, 960))
+                self.assertLess(len(data), WEBP_MAX, f"{small} is {len(data)} bytes")
+        self.assertEqual(2, page.count("PNG, 1080 x 1920 px"), "each language says the size")
+        names = re.findall(r'download="([^"]+)"', page)
+        self.assertEqual(len(names), len(set(names)), "two downloads would share a name")
+        self.assertEqual({path.relative_to(press).as_posix() for path in (press / "screenshots").rglob("*.*")},
+                         {shot + end for shot, *_ in offers for end in (".png", "-540.webp")})
 
 
 if __name__ == "__main__":

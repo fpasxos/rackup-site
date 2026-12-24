@@ -2,12 +2,14 @@
 pip install Pillow && python tools/make_images.py [path/to/store-shots/raw/ios]
 After rendering tools/og-card.html and og-card-en.html to the files OG_CARD names in
 build_directory.py: python tools/make_images.py --og-card
+The press page's pictures come along: the Play listing's own frames, from play-screenshots beside store-shots.
 1-venues.png is left out: its hall count is a snapshot that goes stale as halls are added.
 A hall's own page has no picture here: it would name one hall of the directory over the rest.
 A screen with no capture there keeps the webp it has.
 Look at every picture after a run: none may show a hall's name.
 """
 import math
+import shutil
 import sys
 from pathlib import Path
 
@@ -69,8 +71,32 @@ def optimise_og_card():
         print(f"{path.relative_to(ROOT)}  {card.width}x{card.height}  {path.stat().st_size:,} bytes")
 
 
+PRESS = ROOT / "press" / "screenshots"
+PRESS_LANGS = {"el": "el-GR", "en": "en-GB"}
+FRAMES = ("1-post", "2-halls", "3-look", "4-game")
+
+
+def press(source):
+    """Each frame of the listing as it is, to download, and at half its size, to look at on the page."""
+    for lang, folder in PRESS_LANGS.items():
+        for name in FRAMES:
+            frame, out = source / folder / f"{name}.png", PRESS / lang / f"{name}.png"
+            if not frame.is_file():
+                print(f"kept press/screenshots/{lang}/{name}*: no {folder}/{name}.png in {source}")
+                continue
+            shutil.copyfile(frame, out)
+            with Image.open(out) as shot:
+                half = shot.convert("RGB").resize((shot.width // 2, shot.height // 2), Image.LANCZOS)
+            small = out.with_name(f"{name}-{half.width}.webp")
+            half.save(small, "WEBP", quality=80, method=6)
+            for path in (out, small):
+                print(f"{path.relative_to(ROOT)}  {path.stat().st_size:,} bytes")
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["--og-card"]:
         optimise_og_card()
     else:
-        build(Path(sys.argv[1]) if len(sys.argv) > 1 else SOURCE)
+        captures = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else SOURCE
+        build(captures)
+        press(captures.parents[2] / "play-screenshots")
