@@ -106,14 +106,16 @@ that way; `tools/test_site.py` fails on the old green and gold palette.
   πρόσκληση» kept whole is too wide there.
 - **Images.** `python tools/make_images.py` rebuilds the WebP screenshots from the
   app repo's unframed iPhone captures, `store-assets/store-shots/raw/ios/` (not
-  `1-venues.png`, its hall count goes stale; a screen with no capture keeps its WebP).
+  `1-venues.png`, its hall count goes stale, and no hall's own page, which would name one
+  hall over the rest; a screen with no capture keeps its WebP).
   The form's captures name a hall, so `SCREENS` there holds the rows to show of each,
-  clear of the name; look at every picture after a run. With `--og-card` it optimises
-  the social card rendered from `tools/og-card.html` and `og-card-en.html`. A changed
-  card gets a new file name in `OG_CARD`, on every page that uses it, because link
-  previews cache an image by its URL. The old file stays about 30 days, as
-  `RETIRED_CARDS` in `tools/test_images.py`, for previews cached before the switch,
-  then goes.
+  clear of the name; look at every picture after a run. On the home pages the hero's
+  line runs between two rows of the form, by the height of `.stage` in `assets/site.css`:
+  when the rows move, so must it. With `--og-card` it optimises the social card rendered
+  from `tools/og-card.html` and `og-card-en.html`. A changed card gets a new file name in
+  `OG_CARD`, on every page that uses it, because link previews cache an image by its URL.
+  The old file stays about 30 days, as `RETIRED_CARDS` in `tools/test_images.py`, for
+  previews cached before the switch, then goes.
 - **Checking a phone layout.** Headless Edge will not lay out narrower than 484 px,
   so load pages into a same-origin iframe of the width you want and compare
   `scrollWidth` with `clientWidth`.

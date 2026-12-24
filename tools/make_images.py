@@ -3,7 +3,8 @@ pip install Pillow && python tools/make_images.py [path/to/store-shots/raw/ios]
 After rendering tools/og-card.html and og-card-en.html to the files OG_CARD names in
 build_directory.py: python tools/make_images.py --og-card
 1-venues.png is left out: its hall count is a snapshot that goes stale as halls are added.
-A screen with no capture there (4-venue.png since 2.3.3) keeps the webp it has.
+A hall's own page has no picture here: it would name one hall of the directory over the rest.
+A screen with no capture there keeps the webp it has.
 Look at every picture after a run: none may show a hall's name.
 """
 import math
@@ -23,7 +24,6 @@ LANGS = {"el": "el", "en": "en-GB"}
 # hall it is for under "When" and again over its button. So `create` ends above the first, and `game` is
 # the strip between the two, which starts higher in English, where the hall's address takes one line less.
 SCREENS = {
-    "venue": ("4-venue.png", None),
     "create": ("2-create.png", {"el": (0, 2014), "en": (0, 2014)}),
     "game": ("6-carom.png", {"el": (1447, 2425), "en": (1402, 2380)}),
     "welcome": ("5-welcome.png", None),

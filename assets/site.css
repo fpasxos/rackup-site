@@ -93,20 +93,23 @@ p{margin:0 0 1em}
 .live-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(198,242,78,.6)}80%,100%{box-shadow:0 0 0 10px rgba(198,242,78,0)}}
 @keyframes float{50%{transform:translateY(-10px) rotate(-12deg)}}
-.stage{position:relative;--pw:min(58vw,264px);height:calc(var(--pw)*2.17 + 80px);margin:12px -20px 0}
+/* The phones stand behind the hero's line, which ends the front one above the hall that the form names next.
+   Each phone's height there is a part of its own width, so at every width the line runs between two rows of its screen. */
+.stage{position:relative;--pw:min(76vw,300px);height:calc(var(--pw)*1.362 + 24px);margin:40px -20px 0;clip-path:inset(-80px -80px 0)}
 .phone{position:absolute;width:var(--pw,264px);aspect-ratio:1320/2868;border-radius:calc(var(--pw,264px)*.16);background:#000;padding:calc(var(--pw,264px)*.033);box-shadow:0 0 0 1.5px #2b332f,0 40px 80px -20px rgba(0,0,0,.75)}
 .phone img{width:100%;height:100%;object-fit:cover;border-radius:calc(var(--pw,264px)*.13)}
-.phone-front{right:8%;top:24px;transform:rotate(-4deg);z-index:3}
-.phone-back{left:6%;top:76px;transform:rotate(7deg) scale(.88);z-index:2;opacity:.92}
-.toast{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;max-width:calc(100% - 24px);padding:11px 16px 11px 11px;border-radius:18px;background:rgba(24,34,28,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #2c3832;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);font-size:.88rem;line-height:1.3}
+.phone-front{right:5%;top:24px;aspect-ratio:auto;padding-bottom:0;border-radius:calc(var(--pw)*.16) calc(var(--pw)*.16) 0 0;transform:rotate(-4deg);z-index:3}
+.phone-front img{height:auto;border-radius:calc(var(--pw)*.13) calc(var(--pw)*.13) 0 0}
+.phone-back{--pw:min(58vw,229px);left:2%;bottom:calc(var(--pw)*-.52);transform:rotate(7deg) scale(.88);z-index:2;opacity:.92}
+.toast{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 20px);padding:11px 16px 11px 11px;border-radius:18px;background:rgba(24,34,28,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #2c3832;box-shadow:0 20px 40px -10px rgba(0,0,0,.6);font-size:.88rem;line-height:1.3}
 .toast b{display:block;font-weight:600;color:var(--ink)}
 .toast span{color:var(--muted);font-size:.8rem}
 .toast-icon{width:36px;height:36px;flex:none;border-radius:11px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:700 .95rem var(--display)}
 .toast-icon.good{background:var(--good)}
-.toast-1{left:12px;bottom:56px}
-.toast-2{right:12px;top:0;display:none}
-.float-ball{position:absolute;right:4%;bottom:16px;z-index:4;--s:68px;transform:rotate(-12deg);animation:float 6s ease-in-out infinite}
-.strip{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border-top:1px solid var(--outline);padding:24px 0 28px;margin-top:8px}
+.toast-1{right:12px;top:-24px}
+.toast-2{left:0;bottom:18px;display:none}
+.float-ball{position:absolute;right:1%;bottom:14px;z-index:4;--s:min(60px,13.4vw);transform:rotate(-12deg);animation:float 6s ease-in-out infinite}
+.strip{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;border-top:1px solid var(--outline);padding:24px 0 28px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 7px;border-radius:999px;background:var(--surface);border:1px solid var(--outline);font-weight:600;font-size:.9rem;color:var(--ink);text-decoration:none}
 @media (hover:hover){a.chip:hover{border-color:var(--accent)}}
@@ -264,8 +267,11 @@ p{margin:0 0 1em}
 }
 @media (min-width:600px){
   .container{padding:0 32px}
-  .stage{margin:12px 0 0}
+  .stage{--pw:340px;margin:40px 0 0}
+  .phone-back{--pw:264px;left:4%}
+  .toast-1{right:0}
   .toast-2{display:flex}
+  .float-ball{--s:68px}
   .cta-card{grid-template-columns:1fr auto}
   .foot{grid-template-columns:1fr auto;align-items:end}
 }
@@ -278,12 +284,14 @@ p{margin:0 0 1em}
 }
 @media (min-width:980px){
   .hero{padding-top:36px}
-  .hero-grid{grid-template-columns:1.05fr .95fr;gap:40px;min-height:600px}
-  .stage{--pw:270px;height:640px}
-  .phone-front{right:12%;top:20px}
-  .phone-back{left:2%;top:70px}
-  .toast-1{left:-4%;bottom:110px}
-  .toast-2{right:0;top:64px}
+  /* As high as the English words need, or the phones, which stand at its foot, move when the font comes late. */
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:40px;min-height:682px}
+  .hero-grid>:first-child{padding-bottom:32px}
+  .stage{--pw:clamp(300px,29.7vw,380px);align-self:end;margin:0}
+  .phone-front{right:3%}
+  .phone-back{--pw:clamp(213px,21.1vw,270px);left:-2%}
+  .toast-1,.float-ball{right:-2%}
+  .toast-2{left:auto;right:calc(3% + var(--pw)*.9);bottom:8px}
   .bento{grid-template-columns:repeat(3,1fr)}
   .rack-bg{right:-60px;top:20px;width:640px}
 }
@@ -309,7 +317,6 @@ html{overflow-wrap:break-word}
   .city-grid a{padding:12px 14px}
 }
 @media (max-width:379px){
-  .float-ball{--s:56px;bottom:0}
   .cta-band{padding:44px 16px}
   .cta-band .balls .ball{--s:46px}
 }
