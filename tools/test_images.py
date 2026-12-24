@@ -12,7 +12,7 @@ import build_directory as b  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "assets" / "img"
 WEBPS = [IMG / f"{lang}-{screen}-{width}.webp"
-         for lang in ("el", "en") for screen in ("venue", "create", "welcome") for width in (360, 720)]
+         for lang in ("el", "en") for screen in ("venue", "create", "game", "welcome") for width in (360, 720)]
 WEBP_MAX = 60 * 1024
 OG_MAX = 300 * 1024
 # Old cards that link previews cached before the switch still fetch by URL. No page names them

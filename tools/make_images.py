@@ -4,6 +4,7 @@ After rendering tools/og-card.html and og-card-en.html to the files OG_CARD name
 build_directory.py: python tools/make_images.py --og-card
 1-venues.png is left out: its hall count is a snapshot that goes stale as halls are added.
 A screen with no capture there (4-venue.png since 2.3.3) keeps the webp it has.
+Look at every picture after a run: none may show a hall's name.
 """
 import math
 import sys
@@ -18,19 +19,38 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT.parent / "rackup" / "store-assets" / "store-shots" / "raw" / "ios"
 OUT = ROOT / "assets" / "img"
 LANGS = {"el": "el", "en": "en-GB"}
-SCREENS = {"venue": "4-venue.png", "create": "2-create.png", "welcome": "5-welcome.png"}
+# A picture's capture, and the rows of it that are shown; None is the whole screen. The form names the
+# hall it is for under "When" and again over its button. So `create` ends above the first, and `game` is
+# the strip between the two, which starts higher in English, where the hall's address takes one line less.
+SCREENS = {
+    "venue": ("4-venue.png", None),
+    "create": ("2-create.png", {"el": (0, 2014), "en": (0, 2014)}),
+    "game": ("6-carom.png", {"el": (1447, 2425), "en": (1402, 2380)}),
+    "welcome": ("5-welcome.png", None),
+}
 WIDTHS = (360, 720)
+
+
+def part(shot, rows, name):
+    """Those rows of a capture. Both cuts must run through empty screen; in one whose rows moved they rarely do."""
+    top, bottom = rows
+    for row in (top, bottom - 1):
+        if any(low != high for low, high in shot.crop((0, row, shot.width, row + 1)).getextrema()):
+            sys.exit(f"{name}: row {row} cuts through something. Read this capture's rows into SCREENS.")
+    return shot.crop((0, top, shot.width, bottom))
 
 
 def build(source):
     OUT.mkdir(parents=True, exist_ok=True)
     for lang, folder in LANGS.items():
-        for screen, name in SCREENS.items():
+        for screen, (name, rows) in SCREENS.items():
             if not (source / folder / name).is_file():
                 print(f"kept assets/img/{lang}-{screen}-*.webp: no {folder}/{name} in {source}")
                 continue
             with Image.open(source / folder / name) as shot:
                 shot = shot.convert("RGB")
+                if rows:
+                    shot = part(shot, rows[lang], f"{folder}/{name}")
                 # 1x height rounded up so 2x is exactly double; srcset pairs stay true density pairs.
                 one_x = math.ceil(WIDTHS[0] * shot.height / shot.width)
                 for width in WIDTHS:
