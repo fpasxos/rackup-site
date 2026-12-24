@@ -334,6 +334,53 @@ class HallLadderPolicyTest(unittest.TestCase):
             self.assertIn(said, text)
 
 
+class NewScreensPolicyTest(unittest.TestCase):
+    """2.5.2's new screens collect nothing new, but ask and show some things in more places. Each sentence
+    names its version, so the page is true for 2.5.1 too and can go live before the release."""
+
+    def test_both_languages_say_where(self):
+        english, greek = map(visible_text, main_html(current("privacy.html")).split('<h2 id="el">'))
+        for said in ("From version 2.5.2, they can also answer on Discover, with Yes, I'm coming.",
+                     "seat_check_answered, when you say on the match page or, from version 2.5.2, on Discover that you "
+                     "are coming, or free your seat after saying you can't make it, with which of the two;",
+                     "From version 2.5.2, when Discover shows nothing open in your city, you can turn it back on there "
+                     "too.",
+                     "If you say no, you do not see how far each hall is. Nothing else changes: the lists put the city",
+                     "From version 2.5.2, you can share a card about a hall from its own page too.",
+                     "on Android, the cards about halls that you shared",
+                     "From version 2.4.8, a host with fewer is shown as new to RackUp.",
+                     "to show the halls and games near you first, and how far each hall is.",
+                     "From version 2.5.2, Discover lists games by day, in this order within each day, and the Venues "
+                     "tab can start with halls of your city that have an open match or a player there now."):
+            self.assertIn(said, english)
+        for said in ("Ο παίκτης απαντά στη σελίδα του ματς και, από την έκδοση 2.5.2, μπορεί και από την "
+                     "«Ανακάλυψη» να πει ότι έρχεται.",
+                     "Από την έκδοση 2.5.2, όταν η «Ανακάλυψη» δεν δείχνει τίποτα ανοιχτό στην πόλη σου, μπορείς "
+                     "να ανοίξεις ξανά αυτή την ειδοποίηση και από εκεί.",
+                     "Από την έκδοση 2.5.2, μπορείς να μοιραστείς μια κάρτα για μια αίθουσα και από τη σελίδα της.",
+                     "στο Android, τις κάρτες για αίθουσες που μοιράστηκες",
+                     "Από την έκδοση 2.4.8, αν έχει λιγότερα, τον δείχνουμε ως νέο μέλος στο RackUp.",
+                     "τις αίθουσες και τα ματς της πόλης σου και πόσο απέχει κάθε αίθουσα"):
+            self.assertIn(said, greek)
+
+    def test_its_note_and_the_chain_say_it(self):
+        page = current("privacy.html")
+        notes = [p for p in paragraphs(page) if p.startswith("What changed on ")]
+        (at,) = [i for i, p in enumerate(notes) if "The apps collect nothing new. From version 2.5.2" in p]
+        self.assertTrue(notes[at + 1].startswith("What changed on 9 December 2026."), "right above 9 December's")
+        for said in ("when we ask whether your match is still on, you can also answer on Discover that you are coming",
+                     "you can turn the city alert back on there", "share a card about a hall from its own page",
+                     "how far each hall is, if you allow location",
+                     "that a host with fewer than three confirmed scores is new to RackUp",
+                     "Rankings, What you post and write, Notifications, App usage analytics, Location and Where your "
+                     "data is stored, and who processes it, and in the summary in Greek too."):
+            self.assertIn(said, notes[at])
+        self.assertIn("that from version 2.5.2 you can answer that you are coming to a match, and turn the city alert "
+                      "back on, from Discover too, and share a card about a hall from its own page, and that the apps "
+                      "show how far each hall is and which hosts are new to RackUp, and",
+                      one_paragraph(page, "If this policy changes,"))
+
+
 class PolicyDateTest(unittest.TestCase):
 
     def test_the_policy_carries_one_real_date(self):
@@ -713,10 +760,12 @@ class DailyLimitsTest(unittest.TestCase):
         for wrong in ("σημείωση", "σφαιριστήριο"):
             self.assertNotIn(wrong, greek)
 
-    def test_the_newest_note_and_the_chain_say_it(self):
+    def test_its_note_and_the_chain_say_it(self):
         page = current("privacy.html")
-        newest = next(p for p in paragraphs(page) if p.startswith("What changed on "))
-        self.assertTrue(newest.startswith("What changed on 9 December 2026."), newest[:40])
+        notes = [p for p in paragraphs(page) if p.startswith("What changed on ")]
+        note = next(p for p in notes if p.startswith("What changed on 9 December 2026."))
+        self.assertTrue(notes[notes.index(note) + 1].startswith("What changed on 3 December 2026."),
+                        "the 9 December note sits right above the 3 December one")
         for said in ("We now describe the daily limits on reports and feedback.",
                      "refuse more reports from an account or a guest that sent 20 within 24 hours, and more feedback "
                      "from one that sent 10",
@@ -726,11 +775,11 @@ class DailyLimitsTest(unittest.TestCase):
                      "Safety: reports and blocks, Feedback, Our lawful basis, How long we keep it and What deletion "
                      "removes",
                      "in the summary in Greek too"):
-            self.assertIn(said, newest)
+            self.assertIn(said, note)
         (chain,) = [p for p in paragraphs(page) if "supersedes the version dated" in p]
-        self.assertIn("This version, dated 9 December 2026, says that we limit how many reports and feedback messages "
-                      "an account or a guest can send in 24 hours, and supersedes the version dated 3 December 2026, "
-                      "which said that we keep the copy", chain)
+        self.assertIn("and supersedes the version dated 9 December 2026, which said that we limit how many reports "
+                      "and feedback messages an account or a guest can send in 24 hours, and superseded the version "
+                      "dated 3 December 2026, which said that we keep the copy", chain)
 
 
 if __name__ == "__main__":
