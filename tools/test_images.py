@@ -16,8 +16,8 @@ WEBPS = [IMG / f"{lang}-{screen}-{width}.webp"
 WEBP_MAX = 60 * 1024
 OG_MAX = 300 * 1024
 # Old cards that link previews cached before the switch still fetch by URL. No page names them
-# (tools/test_site.py). Delete them, and this, after about 12 December 2026.
-RETIRED_CARDS = ("og-card.png", "og-card-en.png")
+# (tools/test_site.py). Each pair is added in a block of its own, and goes with it about 30 days later.
+RETIRED_CARDS = ()
 
 
 def webp_size(data):
