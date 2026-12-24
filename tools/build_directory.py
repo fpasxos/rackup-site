@@ -701,7 +701,7 @@ PRELOAD_FONT = {"el": "commissioner-greek.woff2", "en": "space-grotesk-latin.wof
 OG_ALT = {"el": "RackUp: Βρες αντίπαλο. Εσύ λες πότε και πού.", "en": "RackUp: find an opponent. You say when and where."}
 # The card itself, rendered from tools/og-card.html and og-card-en.html. A new card takes a new
 # file name: link previews cache an image by its URL. Hand pages carry the same URLs.
-OG_CARD = {"el": "assets/og-card-2026-11-12.png", "en": "assets/og-card-2026-11-12-en.png"}
+OG_CARD = {"el": "assets/og-card-252.png", "en": "assets/og-card-252-en.png"}
 
 
 def page(*, lang, title, description, path, alt_path, depth, body, data):

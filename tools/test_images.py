@@ -19,6 +19,9 @@ OG_MAX = 300 * 1024
 # (tools/test_site.py). Each pair is added in a block of its own, and goes with it about 30 days later.
 RETIRED_CARDS = ()
 
+# Until about 30 days after the card with 2.5.2's form is live.
+RETIRED_CARDS += ("og-card-2026-11-12.png", "og-card-2026-11-12-en.png")
+
 
 def webp_size(data):
     """(width, height) from a RIFF/WEBP header with a VP8, VP8L or VP8X first chunk."""
