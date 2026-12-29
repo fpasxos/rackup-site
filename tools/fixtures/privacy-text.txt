@@ -1,151 +1,155 @@
-RackUp Privacy Policy Effective date: 24 December 2026 · Applies to the RackUp apps for Android and
-iPhone (com.rackup.app) What changed on 24 December 2026. The apps did not change and collect
-nothing new, but this policy left out one thing they already do: each time the app starts,
-Crashlytics sends Google a small record, even when nothing went wrong. We say so, and what it holds,
-under Crash diagnostics and Where your data is stored, and who processes it, and in the summary in
-Greek too. Earlier on 24 December 2026. The apps collect nothing new. From version 2.5.2, when we
-ask whether your match is still on, you can also answer on Discover that you are coming; you can
-turn the city alert back on there; and you can share a card about a hall from its own page. We also
-add two things the apps already show: how far each hall is, if you allow location, and that a host
-with fewer than three confirmed scores is new to RackUp. We say so under Rankings, What you post and
-write, Notifications, App usage analytics, Location and Where your data is stored, and who processes
-it, and in the summary in Greek too. Under Location we also say how version 2.5.2 orders Discover
-and the Venues tab. What changed on 9 December 2026. We now describe the daily limits on reports and
-feedback. Our security rules refuse more reports from an account or a guest that sent 20 within 24
-hours, and more feedback from one that sent 10, until 24 hours have passed since the first of them.
-We also describe the records our server keeps under your user id or guest identifier to count them,
-and the lines it writes to its logs when someone reaches a limit or when three different players or
-guests report the same player within 24 hours. We say so under Safety: reports and blocks, Feedback,
-Our lawful basis, How long we keep it and What deletion removes, and in the summary in Greek too.
-What changed on 3 December 2026. This version does not change what the apps collect, but we have set
-how long we keep two things, and we no longer have an AI assistant read the emails you send us: we
-stopped that on 2 December 2026. Until now this policy said that we keep the copy of the analytics
-events in BigQuery, and the emails you send us, until we delete them. Now BigQuery deletes each
-day's copy automatically once it has been kept for about 14 months, and we keep emails for 2 years
-after the last message in the conversation, and then delete them. We also correct three things this
-policy said on 1 December: that the assistant read only the new emails, that it never replied, and
-that its maker and Google process your emails for us as service providers. The assistant also read
-older ones and sent some replies that we had approved. Google processes your emails under its own
-terms and privacy policy, and while the assistant read them, its maker's group did so under its own.
-We say so under Where your data is stored, and who processes it, How long we keep it and What
-survives deletion, and in the summary in Greek too. What changed on 1 December 2026. The apps did
-not change and collect nothing new, but this policy left out five things the apps and we already do.
-First, under App usage analytics: the iPhone app's Firebase Analytics collects your iPhone's
-identifier for vendor, and we say why Firebase Analytics gets no advertising ID on Android. We
-correct What we do not do to match. Second, under Where your data is stored, and who processes it:
-since 9 November 2026 Firebase Analytics also sends a daily copy of its events to BigQuery, Google's
-data warehouse, into a dataset of ours in the European Union, which we keep until we delete it.
-Third, under Crash diagnostics: a crash report also carries the analytics events the app logged
-shortly before it, and details about the phone, such as how much memory and storage it was using.
-Fourth, in the same section as the second: what the app keeps on your phone, and that signing out
-leaves most of it there. Fifth, there too: the emails you send us, which we keep in our Gmail
-mailbox and which Claude, an AI assistant made by Anthropic, reads for us. Our lawful basis now
-covers them too. We say so under How long we keep it and What survives deletion, and in the summary
-in Greek too. What changed on 30 November 2026. From version 2.5.0 of the apps, each hall has a
-ladder: a competition in seasons of 4 weeks among the players who join it. Under Hall ladders, a new
-section, we say what a hall's board shows: for each player who joined, their user id, display name,
-photo link and category, as on their player card, and, once a game of theirs counts, their place and
-points. Only players with an account can see a board, never guests, and how many of your games
-counted is for you alone. We also say there that leaving a ladder or turning off Show me in player
-search takes you off its board within about an hour, how long the board of a finished season is
-kept, that a season's winner gets a badge on their player card for 4 weeks, what our server keeps to
-build the boards, and that Apple's review account and automated test accounts are never on one.
-Under Notifications we describe the pushes a ladder sends and the records that keep them to a few a
-week, and under App usage analytics two more events, 39 in all, ladder_joined and ladder_opened,
-which carry the hall's id but no name or user id, and the card a winner can share. We say so under
-Who can see what, How long we keep it and What deletion removes, and in the summary in Greek too.
-What changed on 18 November 2026. From version 2.4.9 of the apps you can invite a friend to play at
-a hall, with a link or a QR code. Under What you post and write we say what an invite keeps, who can
-read it, what happens when your friend joins with it, and when we delete it; under Notifications,
-how we tell you, and the record our server keeps of each running invite's joins and pushes; and
-under How long we keep it and What deletion removes, when invites go. Under App usage analytics we
-add that from the same version, on Android, the app reads once, on your phone, the tags Google Play
-passes on after an install from a hall's poster, a hall's share card, a friend's invite or a shared
-game's page, to open that hall, that invite or that game; that of these tags only the hall, the
-invite's code and the game they name can reach us, when the app loads them; and that the app logs
-that it opened one, as link_opened, and a game also as match_viewed when it is another player's open
-match. That version also logs four more analytics events, 37 in all: invite_shared, invite_joined,
-invite_undone and link_opened, none of which carries a name, a user id or an invite's code. We say
-so in the summary in Greek too. What changed on 15 November 2026. Version 2.4.8 of the apps logs two
-more analytics events, 33 in all: screen_view, when you open Discover, Matches, Rankings, Venues or
-Profile, and post_started, when you open the form for a new match or a new looking-for-a-game post.
-In that version, match_posted also says where you opened the form and about how long it was open,
-join_requested says how you got to the match's page, and match_viewed, for a match opened from the
-board, says its place there and how many matches the board showed. None of them carries a name, a
-user id or a match id. That version also gives Firebase Analytics three user properties: the country
-on your profile, whether you have an account or are looking around as a guest, and which Theme you
-chose in Settings, Dark, Light or System default, and with System default, which of the two your
-phone shows. And it stops Firebase Analytics from recording screen views by itself, so that every
-screen_view is one of ours. Version 2.4.8 also lets you share, from the halls' list in Rankings, a
-card with up to three halls at the top of the list, and share_opened then records that kind of card
-with no hall id. And from that version, a link to a game you share also carries the game type, any
-race or points, the date and time at the hall and the hall's id, so that the game's page on our
-website can show them, with no name and no user id. Also, under Notifications, we correct how often
-your notification token's record is updated. We said that the app updates it each time it starts,
-but since version 2.4.4 the Android app does so only if a day or more has passed since it last did,
-or when the token, your language or the app version has changed. We also add there that our server
-reads the time of that update for quiet cities. And our server now also reads the app version stored
-with your notification tokens to tell whether your player card says that your app can confirm a game
-at the table, which it used to tell from the app version on your profile alone. We also add, under
-What you post and write, something this policy left out: when you check in at a hall, other players
-see only that someone is there, never who. For each hall our server keeps a count with no names,
-which anyone using the app can read, and players who starred the hall may get a push that does not
-say who either. We describe all of this under App usage analytics, Rankings, What you post and
-write, Notifications and Your player card and player search, and in the summary in Greek too.
-Finally, under Who can see what, we add that, with no sign-in at all, our database also lets anyone
-read the text the apps show on screen, which holds no personal data. What changed on 13 November
-2026. The apps collect nothing new, but to tell whether a player opened RackUp in the last 7 days,
-for quiet cities, our server now looks only at when their notification tokens were last updated.
-Until now this policy said that it also looked at when their profile was last updated. Under What
-you post and write we say so, and in the summary in Greek too. Earlier on 13 November 2026. The apps
-collect nothing new, but since 12 November our server sends fewer notifications at night. A push
-about a new match at a hall you starred, about one that fits your saved search or your
-looking-for-a-game post, or about one posted by a player you follow, now goes only from 09:00 to
-23:00 at the hall's local time, and one due at night waits until 09:00. A push about a check-in at a
-hall you starred is not sent at night at all. Under Notifications we say so, and describe the small
-record, with no names, that our server keeps while such a push waits. What changed on 12 November
-2026. Four things. First, under Rankings, a new section: our server now works out every hour, for
-each country, which halls are busiest and which players played the most games with a confirmed score
-in the last 30 days. The halls' list names no player, and anyone using the app can read it. The
-players' list holds each listed player's user id, name, photo link, category and city and, from 3
-on, how many games they played and against how many opponents. It lists only players who appear in
-player search, and only players with an account can read it. From version 2.4.7, Rankings replaces
-the monthly leaderboards in Profile. Second, under Notifications: from version 2.4.7, we ask the
-player who joined a match whether it is still on, on its day or the evening before, and keep on
-their join request when we asked and when they said they are coming. A player still waiting when a
-place opens again now also gets an entry in their activity feed. Third, under What you post and
-write: our server keeps, for each city, a yes or no for whether three or fewer of the players whose
-home city it is opened RackUp in the last 7 days, and from version 2.4.7 the app uses it to suggest
-sending a new post to a friend. Fourth, in the same section, games at the table, from version 2.4.7:
-when a player logs a game they are already playing with another player at a hall, we keep an
-invitation that only the two of them can read, and once the other player confirms it, our server
-records it as a match with both of them in it. It counts in their games and results, but not towards
-the verified badge or the reliability figure, nor in the public counts of games that found an
-opponent or in the halls' list in Rankings, and your player card now also says whether your app can
-confirm one. Under App usage analytics, version 2.4.7 logs six more events, 31 in all. Earlier on 12
-November 2026. Two earlier versions of this policy were published that day, and in neither did the
-apps collect anything new. In the first, our server began to do more when a player who joined a
-match withdraws. The players still waiting for that match, and the players who starred its hall, may
-get a notification that the place is free again, and the host's notification about the withdrawal
-now waits until 09:00 at night. To do this our server keeps a few small records, with no names,
-which we describe under Notifications. In the second, our server changed in two ways. Under How long
-we keep it: we used to delete each quick message once it was 14 days old, so on a match set more
-than two weeks ahead, the first messages could be gone before it was played. Now a daily job deletes
-a message once more than 14 days have passed both since it was sent and since its match's start
-time, so messages sent before a match stay until 14 days after its start. A match can be set up to a
-year ahead, so that can be more than a year after they were sent. Each read mark still goes at the
-same time as the newest message it marks. And under What you post and write: once a player has sent
-30 quick messages in one match, our server adds a record to that match's messages saying that they
-reached the limit, so that they can send no more there. Only that player can read it. It is deleted
-by the same rule as a message, and when that player deletes their account. What changed on 11
-November 2026. The apps collect nothing new, but we have moved your profile photo to Europe. Until
-now this policy said that profile photos are kept in Google's us-east1 region, in the United States.
-They are now kept in Google's europe-west1 region, in Belgium, in the European Union. Photos set
-with version 2.4.6 of the apps go there directly. A photo uploaded from an older app is first stored
-in the United States, and we move it to Belgium afterwards. When we move a photo we delete its copy
-in the United States, a few days later, and Google can restore a deleted photo for 7 days. Under
-Where your data is stored, and who processes it and What survives deletion we say so, and in the
-summary in Greek too. Firebase Authentication, which handles your sign-in details and guest
+RackUp Privacy Policy Effective date: 30 December 2026 · Applies to the RackUp apps for Android and
+iPhone (com.rackup.app) What changed on 30 December 2026. The apps did not change and collect
+nothing new, but this policy said that your feedback messages are visible only to us. That was
+wrong: an AI assistant made by a US company already reads the feedback and hall corrections you send
+us from the app. We say so, and what for, under Feedback and Who can see what, and in the summary in
+Greek too. The assistant still does not read the emails you send us. What changed on 24 December
+2026. The apps did not change and collect nothing new, but this policy left out one thing they
+already do: each time the app starts, Crashlytics sends Google a small record, even when nothing
+went wrong. We say so, and what it holds, under Crash diagnostics and Where your data is stored, and
+who processes it, and in the summary in Greek too. Earlier on 24 December 2026. The apps collect
+nothing new. From version 2.5.2, when we ask whether your match is still on, you can also answer on
+Discover that you are coming; you can turn the city alert back on there; and you can share a card
+about a hall from its own page. We also add two things the apps already show: how far each hall is,
+if you allow location, and that a host with fewer than three confirmed scores is new to RackUp. We
+say so under Rankings, What you post and write, Notifications, App usage analytics, Location and
+Where your data is stored, and who processes it, and in the summary in Greek too. Under Location we
+also say how version 2.5.2 orders Discover and the Venues tab. What changed on 9 December 2026. We
+now describe the daily limits on reports and feedback. Our security rules refuse more reports from
+an account or a guest that sent 20 within 24 hours, and more feedback from one that sent 10, until
+24 hours have passed since the first of them. We also describe the records our server keeps under
+your user id or guest identifier to count them, and the lines it writes to its logs when someone
+reaches a limit or when three different players or guests report the same player within 24 hours. We
+say so under Safety: reports and blocks, Feedback, Our lawful basis, How long we keep it and What
+deletion removes, and in the summary in Greek too. What changed on 3 December 2026. This version
+does not change what the apps collect, but we have set how long we keep two things, and we no longer
+have an AI assistant read the emails you send us: we stopped that on 2 December 2026. Until now this
+policy said that we keep the copy of the analytics events in BigQuery, and the emails you send us,
+until we delete them. Now BigQuery deletes each day's copy automatically once it has been kept for
+about 14 months, and we keep emails for 2 years after the last message in the conversation, and then
+delete them. We also correct three things this policy said on 1 December: that the assistant read
+only the new emails, that it never replied, and that its maker and Google process your emails for us
+as service providers. The assistant also read older ones and sent some replies that we had approved.
+Google processes your emails under its own terms and privacy policy, and while the assistant read
+them, its maker's group did so under its own. We say so under Where your data is stored, and who
+processes it, How long we keep it and What survives deletion, and in the summary in Greek too. What
+changed on 1 December 2026. The apps did not change and collect nothing new, but this policy left
+out five things the apps and we already do. First, under App usage analytics: the iPhone app's
+Firebase Analytics collects your iPhone's identifier for vendor, and we say why Firebase Analytics
+gets no advertising ID on Android. We correct What we do not do to match. Second, under Where your
+data is stored, and who processes it: since 9 November 2026 Firebase Analytics also sends a daily
+copy of its events to BigQuery, Google's data warehouse, into a dataset of ours in the European
+Union, which we keep until we delete it. Third, under Crash diagnostics: a crash report also carries
+the analytics events the app logged shortly before it, and details about the phone, such as how much
+memory and storage it was using. Fourth, in the same section as the second: what the app keeps on
+your phone, and that signing out leaves most of it there. Fifth, there too: the emails you send us,
+which we keep in our Gmail mailbox and which Claude, an AI assistant made by Anthropic, reads for
+us. Our lawful basis now covers them too. We say so under How long we keep it and What survives
+deletion, and in the summary in Greek too. What changed on 30 November 2026. From version 2.5.0 of
+the apps, each hall has a ladder: a competition in seasons of 4 weeks among the players who join it.
+Under Hall ladders, a new section, we say what a hall's board shows: for each player who joined,
+their user id, display name, photo link and category, as on their player card, and, once a game of
+theirs counts, their place and points. Only players with an account can see a board, never guests,
+and how many of your games counted is for you alone. We also say there that leaving a ladder or
+turning off Show me in player search takes you off its board within about an hour, how long the
+board of a finished season is kept, that a season's winner gets a badge on their player card for 4
+weeks, what our server keeps to build the boards, and that Apple's review account and automated test
+accounts are never on one. Under Notifications we describe the pushes a ladder sends and the records
+that keep them to a few a week, and under App usage analytics two more events, 39 in all,
+ladder_joined and ladder_opened, which carry the hall's id but no name or user id, and the card a
+winner can share. We say so under Who can see what, How long we keep it and What deletion removes,
+and in the summary in Greek too. What changed on 18 November 2026. From version 2.4.9 of the apps
+you can invite a friend to play at a hall, with a link or a QR code. Under What you post and write
+we say what an invite keeps, who can read it, what happens when your friend joins with it, and when
+we delete it; under Notifications, how we tell you, and the record our server keeps of each running
+invite's joins and pushes; and under How long we keep it and What deletion removes, when invites go.
+Under App usage analytics we add that from the same version, on Android, the app reads once, on your
+phone, the tags Google Play passes on after an install from a hall's poster, a hall's share card, a
+friend's invite or a shared game's page, to open that hall, that invite or that game; that of these
+tags only the hall, the invite's code and the game they name can reach us, when the app loads them;
+and that the app logs that it opened one, as link_opened, and a game also as match_viewed when it is
+another player's open match. That version also logs four more analytics events, 37 in all:
+invite_shared, invite_joined, invite_undone and link_opened, none of which carries a name, a user id
+or an invite's code. We say so in the summary in Greek too. What changed on 15 November 2026.
+Version 2.4.8 of the apps logs two more analytics events, 33 in all: screen_view, when you open
+Discover, Matches, Rankings, Venues or Profile, and post_started, when you open the form for a new
+match or a new looking-for-a-game post. In that version, match_posted also says where you opened the
+form and about how long it was open, join_requested says how you got to the match's page, and
+match_viewed, for a match opened from the board, says its place there and how many matches the board
+showed. None of them carries a name, a user id or a match id. That version also gives Firebase
+Analytics three user properties: the country on your profile, whether you have an account or are
+looking around as a guest, and which Theme you chose in Settings, Dark, Light or System default, and
+with System default, which of the two your phone shows. And it stops Firebase Analytics from
+recording screen views by itself, so that every screen_view is one of ours. Version 2.4.8 also lets
+you share, from the halls' list in Rankings, a card with up to three halls at the top of the list,
+and share_opened then records that kind of card with no hall id. And from that version, a link to a
+game you share also carries the game type, any race or points, the date and time at the hall and the
+hall's id, so that the game's page on our website can show them, with no name and no user id. Also,
+under Notifications, we correct how often your notification token's record is updated. We said that
+the app updates it each time it starts, but since version 2.4.4 the Android app does so only if a
+day or more has passed since it last did, or when the token, your language or the app version has
+changed. We also add there that our server reads the time of that update for quiet cities. And our
+server now also reads the app version stored with your notification tokens to tell whether your
+player card says that your app can confirm a game at the table, which it used to tell from the app
+version on your profile alone. We also add, under What you post and write, something this policy
+left out: when you check in at a hall, other players see only that someone is there, never who. For
+each hall our server keeps a count with no names, which anyone using the app can read, and players
+who starred the hall may get a push that does not say who either. We describe all of this under App
+usage analytics, Rankings, What you post and write, Notifications and Your player card and player
+search, and in the summary in Greek too. Finally, under Who can see what, we add that, with no
+sign-in at all, our database also lets anyone read the text the apps show on screen, which holds no
+personal data. What changed on 13 November 2026. The apps collect nothing new, but to tell whether a
+player opened RackUp in the last 7 days, for quiet cities, our server now looks only at when their
+notification tokens were last updated. Until now this policy said that it also looked at when their
+profile was last updated. Under What you post and write we say so, and in the summary in Greek too.
+Earlier on 13 November 2026. The apps collect nothing new, but since 12 November our server sends
+fewer notifications at night. A push about a new match at a hall you starred, about one that fits
+your saved search or your looking-for-a-game post, or about one posted by a player you follow, now
+goes only from 09:00 to 23:00 at the hall's local time, and one due at night waits until 09:00. A
+push about a check-in at a hall you starred is not sent at night at all. Under Notifications we say
+so, and describe the small record, with no names, that our server keeps while such a push waits.
+What changed on 12 November 2026. Four things. First, under Rankings, a new section: our server now
+works out every hour, for each country, which halls are busiest and which players played the most
+games with a confirmed score in the last 30 days. The halls' list names no player, and anyone using
+the app can read it. The players' list holds each listed player's user id, name, photo link,
+category and city and, from 3 on, how many games they played and against how many opponents. It
+lists only players who appear in player search, and only players with an account can read it. From
+version 2.4.7, Rankings replaces the monthly leaderboards in Profile. Second, under Notifications:
+from version 2.4.7, we ask the player who joined a match whether it is still on, on its day or the
+evening before, and keep on their join request when we asked and when they said they are coming. A
+player still waiting when a place opens again now also gets an entry in their activity feed. Third,
+under What you post and write: our server keeps, for each city, a yes or no for whether three or
+fewer of the players whose home city it is opened RackUp in the last 7 days, and from version 2.4.7
+the app uses it to suggest sending a new post to a friend. Fourth, in the same section, games at the
+table, from version 2.4.7: when a player logs a game they are already playing with another player at
+a hall, we keep an invitation that only the two of them can read, and once the other player confirms
+it, our server records it as a match with both of them in it. It counts in their games and results,
+but not towards the verified badge or the reliability figure, nor in the public counts of games that
+found an opponent or in the halls' list in Rankings, and your player card now also says whether your
+app can confirm one. Under App usage analytics, version 2.4.7 logs six more events, 31 in all.
+Earlier on 12 November 2026. Two earlier versions of this policy were published that day, and in
+neither did the apps collect anything new. In the first, our server began to do more when a player
+who joined a match withdraws. The players still waiting for that match, and the players who starred
+its hall, may get a notification that the place is free again, and the host's notification about the
+withdrawal now waits until 09:00 at night. To do this our server keeps a few small records, with no
+names, which we describe under Notifications. In the second, our server changed in two ways. Under
+How long we keep it: we used to delete each quick message once it was 14 days old, so on a match set
+more than two weeks ahead, the first messages could be gone before it was played. Now a daily job
+deletes a message once more than 14 days have passed both since it was sent and since its match's
+start time, so messages sent before a match stay until 14 days after its start. A match can be set
+up to a year ahead, so that can be more than a year after they were sent. Each read mark still goes
+at the same time as the newest message it marks. And under What you post and write: once a player
+has sent 30 quick messages in one match, our server adds a record to that match's messages saying
+that they reached the limit, so that they can send no more there. Only that player can read it. It
+is deleted by the same rule as a message, and when that player deletes their account. What changed
+on 11 November 2026. The apps collect nothing new, but we have moved your profile photo to Europe.
+Until now this policy said that profile photos are kept in Google's us-east1 region, in the United
+States. They are now kept in Google's europe-west1 region, in Belgium, in the European Union. Photos
+set with version 2.4.6 of the apps go there directly. A photo uploaded from an older app is first
+stored in the United States, and we move it to Belgium afterwards. When we move a photo we delete
+its copy in the United States, a few days later, and Google can restore a deleted photo for 7 days.
+Under Where your data is stored, and who processes it and What survives deletion we say so, and in
+the summary in Greek too. Firebase Authentication, which handles your sign-in details and guest
 identifiers, still runs only in the United States. What changed on 10 November 2026. The apps
 collect nothing new, but our server now works out each player's recent wins and losses, win rate,
 reliability figure and verified badge, and keeps them on their player card. Until now this policy
@@ -612,19 +616,25 @@ that sent 10 messages within 24 hours, each Suggest a correction for a hall coun
 24 hours have passed since the first of those 10. Our server keeps the same kind of record for them,
 with at most 10 entries, which is deleted in the same way. Reaching this limit also writes a line to
 our server's logs with your user id and how many messages you sent in those 24 hours, like the lines
-about reports. Notifications We store a Firebase Cloud Messaging token for each of your devices,
-Android or iPhone, along with your language, the platform, the app version and build, and the time
-it was last updated, so we can send you push notifications about join requests, match updates,
-direct challenges, invitations to confirm a game at the table, quick messages, reminders, saved
-search alerts, new games from players you follow, from version 2.4.3 new games in your city, from
-version 2.5.0 the hall ladders you joined and, for halls you starred, new games and check-ins there.
-With the app version, that time also lets us count updates as totals, as described under Your
-account, and our server reads it to tell whether a player opened RackUp in the last 7 days, for
-quiet cities, as described under What you post and write. Our server also reads the app version
-stored with each token for your player card, as described under Your player card and player search,
-and, from version 2.5.0, to send a hall ladder's pushes only to a phone whose app can show the
-ladder. The iPhone app updates the token's record each time it starts. From version 2.4.4, the
-Android app updates it when it starts only if a day or more has passed since it last did, and
+about reports. Who reads your feedback. We read the feedback and hall corrections you send us from
+the app, and so does an AI assistant made by a US company. It helps us with them: for example, it
+puts them in our daily summary, and it corrects a hall's details when you tell us they are wrong. It
+does not get your user id, name or email address, unless you write them in the message. The
+company's group processes what the assistant reads, in the United States or in other countries
+outside the European Economic Area, under its own terms and privacy policies. The assistant does not
+read abuse reports or the emails you send us. Notifications We store a Firebase Cloud Messaging
+token for each of your devices, Android or iPhone, along with your language, the platform, the app
+version and build, and the time it was last updated, so we can send you push notifications about
+join requests, match updates, direct challenges, invitations to confirm a game at the table, quick
+messages, reminders, saved search alerts, new games from players you follow, from version 2.4.3 new
+games in your city, from version 2.5.0 the hall ladders you joined and, for halls you starred, new
+games and check-ins there. With the app version, that time also lets us count updates as totals, as
+described under Your account, and our server reads it to tell whether a player opened RackUp in the
+last 7 days, for quiet cities, as described under What you post and write. Our server also reads the
+app version stored with each token for your player card, as described under Your player card and
+player search, and, from version 2.5.0, to send a hall ladder's pushes only to a phone whose app can
+show the ladder. The iPhone app updates the token's record each time it starts. From version 2.4.4,
+the Android app updates it when it starts only if a day or more has passed since it last did, and
 whenever the token, your language or the app version changes. You control notifications with the
 switches in Settings and with your device's notification permission, with two exceptions to the
 switches: a no-show report against you reaches you even with Match updates off, because it affects
@@ -926,8 +936,9 @@ everything on the matches and open challenges you post or join, including your n
 dispute status and cancellation notes, and your looking-for-a-game post. From version 2.3.0, guests
 see part of this: what the copies of your open games hold, as described above, and your
 looking-for-a-game post, but never a note, a score, a result or a cancellation. A guest is someone
-looking around in the app without an account, as described above. Visible only to us: abuse reports
-and feedback messages. Nobody without a sign-in, with one exception. There is no public web profile.
+looking around in the app without an account, as described above. Visible only to us: abuse reports.
+Visible to us and to an AI assistant: the feedback and hall corrections you send us, as described
+under Feedback. Nobody without a sign-in, with one exception. There is no public web profile.
 Looking around as a guest, from version 2.3.0, still signs in, anonymously, as described above. With
 no sign-in at all, our database lets nothing be read except a settings record that tells each app
 the oldest version we still support, the list of countries and cities the app offers, and the text
@@ -1195,101 +1206,103 @@ Android app additionally verifies itself with Firebase App Check. We are a small
 pretend to be immune to every risk, but if a breach affects your personal data we will notify the
 Hellenic Data Protection Authority and, where the law requires it, you. Changes to this policy If
 this policy changes, the new version is published at this address with a new effective date, and we
-say at the top what changed. This version, dated 24 December 2026, says that Crashlytics also sends
-Google a small record each time the app starts, and supersedes the earlier version of 24 December
-2026, which said that from version 2.5.2 you can answer that you are coming to a match, and turn the
-city alert back on, from Discover too, and share a card about a hall from its own page, and that the
-apps show how far each hall is and which hosts are new to RackUp, and superseded the version dated 9
-December 2026, which said that we limit how many reports and feedback messages an account or a guest
-can send in 24 hours, and superseded the version dated 3 December 2026, which said that we keep the
-copy of analytics events in BigQuery for about 14 months and the emails you send us for 2 years
-after the last message, and that we no longer have an AI assistant read those emails, and superseded
-the version dated 1 December 2026, which added five things the apps and we already do: the
-identifier for vendor that Firebase Analytics collects on iPhone and why it gets no advertising ID
-on Android, the daily copy of analytics events in BigQuery, what a crash report carries, what the
-app keeps on your phone and the emails you send us, and superseded the version dated 30 November
-2026, which added hall ladders, from version 2.5.0 of the apps: what a hall's board shows and to
-whom, the numbers only you see, how long boards and badges are kept, what our server keeps to build
-them, the ladder pushes and the record that limits them, two analytics events and the card a winner
-can share, and superseded the version dated 18 November 2026, which added inviting a friend to play
-at a hall, how we tell you when a friend joins and the record of each running invite's joins and
-pushes, four analytics events, and the tags the Android app reads after an install from a hall's
-poster, a hall's share card, a friend's invite or a shared game's page, from version 2.4.9 of the
-apps, and superseded the version dated 15 November 2026, which added the analytics events
-screen_view and post_started, what match_posted, join_requested and match_viewed also record, three
-user properties, the card of the halls at the top of Rankings and what the link to a shared game
-carries, from version 2.4.8 of the apps, corrected how often the Android app updates its
-notification token's record, added that our server reads its time for quiet cities and its app
-version for your player card, added the text the apps show to what anyone can read without a
-sign-in, said that other players see only that someone has checked in at a hall, never who, and
-superseded the version dated 13 November 2026, which said that, for quiet cities, our server tells
-whether a player opened RackUp in the last 7 days only by when their notification tokens were last
-updated, and superseded the earlier version of 13 November 2026, which said that the pushes about
-new matches at a hall you starred, a saved search, a looking-for-a-game post or a player you follow
-wait until 09:00 at night, and that check-in pushes are not sent at night, and superseded the
-version dated 12 November 2026, which added Rankings, the question whether a match is still on, the
-yes or no for quiet cities, games at the table and six analytics events, and superseded the earlier
-versions of 12 November 2026. The second of those said that quick messages sent before a match are
-kept until 14 days after its start, added the record our server keeps once a player has sent 30
-quick messages in one match, and superseded the first, which said that when a player who joined a
-match withdraws, the waiting players and the hall's fans may be told that the place is free again
-and the host's notification waits until 09:00 at night, and superseded the version dated 11 November
-2026, which said that profile photos are kept in the European Union, in Belgium, and superseded the
-version dated 10 November 2026, which said that our server keeps each player's recent wins and
-losses, win rate, reliability figure and verified badge on their player card, and superseded the
-version dated 9 November 2026, which said where Apple handles your data for Sign in with Apple and
-iPhone notifications, described the Firebase installation ID, corrected what a guest session can
-read, and superseded an earlier version of the same day, which corrected where your profile photo is
-kept and where your sign-in details are processed, said where each service we use keeps or handles
-your data and how your data is protected outside the European Economic Area, what Firebase
-Authentication logs and how long backups keep deleted data, and dropped the item about your user id
-in another player's record of their challenge pushes, and superseded the version dated 5 November
-2026, which added the analytics event match_viewed, what match_posted, request_accepted and
-looking_for_game_converted also record from version 2.4.5 of the apps, the "No answer yet" notice
-and the records that keep some notifications to a few a day, and superseded the version dated 4
-November 2026, which added what the apps show from version 2.4.5 about games that found an opponent:
-nameless counts and recent games by city and hall, a host's count of games played, the status of a
-shared game and a count in the city alert, and superseded the version dated 28 October 2026, which
-added the city alert, a push about a new match in the city on your profile from version 2.4.3 of the
-apps, and the record of the last one that our server keeps so that it sends at most one a day, and
-superseded the version dated 27 October 2026, which added that from version 2.4.2 the app may also
-use location you have already allowed to offer you a visit to another country where RackUp is open,
-and your phone's region to ask whether you play there, and named the supervisory authority for
-players who live in Cyprus, and superseded the version dated 21 October 2026, which added how the
-apps pick the country whose games a guest sees and the country sign-up suggests, ahead of version
-2.4.0, and superseded the version dated 20 October 2026, which added that the tags of our Facebook
-and Instagram ad links say where the ad was shown, and superseded the version dated 16 October 2026,
-which added the country on your profile record, your player card and what you post or save, and the
-copies of open games kept for guests, ahead of version 2.3.3 of the apps, and superseded the version
-dated 15 October 2026, which said what the notification token's refresh time is also used for, that
-the city on your profile is approximate location, which halls we keep, that a saved search can keep
-a city suggested from your position, that the Android app stores its notification token whether or
-not notifications are allowed, that the token and your notifications rest on our contract with you,
-that the app version kept with your account is linked to it, that the Android map is Google Maps and
-that we count whether games fill, and superseded the version dated 7 October 2026, which added
-looking around as a guest, from version 2.3.0 of the apps, and superseded the version dated 5
-October 2026, which added how we measure which of our social media posts, ads and posters bring new
-players and superseded the version dated 2 October 2026. That one described version 2.2.0 of the
-apps and replaced an earlier version of the same day that held only the corrections described at the
-top. Both superseded the version dated 1 October 2026, which superseded the version dated 29
-September 2026. That one superseded the version dated 4 September 2026, which superseded the version
-dated 7 July 2026 in full. Σύνοψη στα Ελληνικά Το RackUp αποθηκεύει: όνομα, email, κατηγορία παίκτη,
-χώρα και πόλη, αίθουσα όπου παίζεις συνήθως, τι παίζεις, προαιρετική φωτογραφία προφίλ και όσα
-δημοσιεύεις ή στέλνεις μέσα στην εφαρμογή, δηλαδή ματς, προσωπικές προκλήσεις, σημειώσεις, σκορ,
-ακυρώσεις, δηλώσεις ότι ψάχνεις παιχνίδι, ποιους ακολουθείς, γρήγορα μηνύματα, βαθμολογίες
-αντιπάλων, check-in σε αίθουσες, τις σκάλες αιθουσών στις οποίες μπαίνεις, αναφορές και σχόλια. Η
-χώρα είναι εκείνη της πόλης ή της αίθουσας που διαλέγεις, ή, σε μια αποθηκευμένη αναζήτηση χωρίς
-πόλη ή αίθουσα, η χώρα του προφίλ σου. Σε ένα παλιότερο προφίλ χωρίς πόλη, η χώρα είναι η
-προεπιλεγμένη της εφαρμογής. Τη γράφουμε επίσης στην κάρτα παίκτη σου, στα ματς, στις προκλήσεις,
-στις δηλώσεις ότι ψάχνεις παιχνίδι, στις αποθηκευμένες αναζητήσεις και στο εβδομαδιαίο πρόγραμμά
-σου, ώστε τα ματς, οι αίθουσες, οι κατατάξεις και οι περισσότερες ειδοποιήσεις κάθε χώρας να μένουν
-σε αυτήν. Όλα βρίσκονται στο Google Firebase. Πού βρίσκονται τα δεδομένα σου. Στην Ευρωπαϊκή Ένωση
-βρίσκονται η βάση δεδομένων μας (Cloud Firestore), στη Βαρσοβία της Πολωνίας, ο διακομιστής μας
-(Cloud Functions), που τρέχει στο Βέλγιο, η φωτογραφία προφίλ σου (Cloud Storage), επίσης στο
-Βέλγιο, και το ημερήσιο αντίγραφο των συμβάντων χρήσης στο BigQuery, που περιγράφουμε παρακάτω. Μια
-φωτογραφία που ανεβαίνει από εφαρμογή παλιότερη της έκδοσης 2.4.6 αποθηκεύεται πρώτα στις Ηνωμένες
-Πολιτείες και τη μεταφέρουμε στο Βέλγιο αργότερα. Όταν τη μεταφέρουμε, διαγράφουμε μετά από λίγες
-ημέρες το αντίγραφό της στις Ηνωμένες Πολιτείες. Μόνο σε κέντρα δεδομένων στις Ηνωμένες Πολιτείες
+say at the top what changed. This version, dated 30 December 2026, says that an AI assistant also
+reads the feedback and hall corrections you send us from the app, and supersedes the version dated
+24 December 2026, which said that Crashlytics also sends Google a small record each time the app
+starts, and superseded the earlier version of 24 December 2026, which said that from version 2.5.2
+you can answer that you are coming to a match, and turn the city alert back on, from Discover too,
+and share a card about a hall from its own page, and that the apps show how far each hall is and
+which hosts are new to RackUp, and superseded the version dated 9 December 2026, which said that we
+limit how many reports and feedback messages an account or a guest can send in 24 hours, and
+superseded the version dated 3 December 2026, which said that we keep the copy of analytics events
+in BigQuery for about 14 months and the emails you send us for 2 years after the last message, and
+that we no longer have an AI assistant read those emails, and superseded the version dated 1
+December 2026, which added five things the apps and we already do: the identifier for vendor that
+Firebase Analytics collects on iPhone and why it gets no advertising ID on Android, the daily copy
+of analytics events in BigQuery, what a crash report carries, what the app keeps on your phone and
+the emails you send us, and superseded the version dated 30 November 2026, which added hall ladders,
+from version 2.5.0 of the apps: what a hall's board shows and to whom, the numbers only you see, how
+long boards and badges are kept, what our server keeps to build them, the ladder pushes and the
+record that limits them, two analytics events and the card a winner can share, and superseded the
+version dated 18 November 2026, which added inviting a friend to play at a hall, how we tell you
+when a friend joins and the record of each running invite's joins and pushes, four analytics events,
+and the tags the Android app reads after an install from a hall's poster, a hall's share card, a
+friend's invite or a shared game's page, from version 2.4.9 of the apps, and superseded the version
+dated 15 November 2026, which added the analytics events screen_view and post_started, what
+match_posted, join_requested and match_viewed also record, three user properties, the card of the
+halls at the top of Rankings and what the link to a shared game carries, from version 2.4.8 of the
+apps, corrected how often the Android app updates its notification token's record, added that our
+server reads its time for quiet cities and its app version for your player card, added the text the
+apps show to what anyone can read without a sign-in, said that other players see only that someone
+has checked in at a hall, never who, and superseded the version dated 13 November 2026, which said
+that, for quiet cities, our server tells whether a player opened RackUp in the last 7 days only by
+when their notification tokens were last updated, and superseded the earlier version of 13 November
+2026, which said that the pushes about new matches at a hall you starred, a saved search, a
+looking-for-a-game post or a player you follow wait until 09:00 at night, and that check-in pushes
+are not sent at night, and superseded the version dated 12 November 2026, which added Rankings, the
+question whether a match is still on, the yes or no for quiet cities, games at the table and six
+analytics events, and superseded the earlier versions of 12 November 2026. The second of those said
+that quick messages sent before a match are kept until 14 days after its start, added the record our
+server keeps once a player has sent 30 quick messages in one match, and superseded the first, which
+said that when a player who joined a match withdraws, the waiting players and the hall's fans may be
+told that the place is free again and the host's notification waits until 09:00 at night, and
+superseded the version dated 11 November 2026, which said that profile photos are kept in the
+European Union, in Belgium, and superseded the version dated 10 November 2026, which said that our
+server keeps each player's recent wins and losses, win rate, reliability figure and verified badge
+on their player card, and superseded the version dated 9 November 2026, which said where Apple
+handles your data for Sign in with Apple and iPhone notifications, described the Firebase
+installation ID, corrected what a guest session can read, and superseded an earlier version of the
+same day, which corrected where your profile photo is kept and where your sign-in details are
+processed, said where each service we use keeps or handles your data and how your data is protected
+outside the European Economic Area, what Firebase Authentication logs and how long backups keep
+deleted data, and dropped the item about your user id in another player's record of their challenge
+pushes, and superseded the version dated 5 November 2026, which added the analytics event
+match_viewed, what match_posted, request_accepted and looking_for_game_converted also record from
+version 2.4.5 of the apps, the "No answer yet" notice and the records that keep some notifications
+to a few a day, and superseded the version dated 4 November 2026, which added what the apps show
+from version 2.4.5 about games that found an opponent: nameless counts and recent games by city and
+hall, a host's count of games played, the status of a shared game and a count in the city alert, and
+superseded the version dated 28 October 2026, which added the city alert, a push about a new match
+in the city on your profile from version 2.4.3 of the apps, and the record of the last one that our
+server keeps so that it sends at most one a day, and superseded the version dated 27 October 2026,
+which added that from version 2.4.2 the app may also use location you have already allowed to offer
+you a visit to another country where RackUp is open, and your phone's region to ask whether you play
+there, and named the supervisory authority for players who live in Cyprus, and superseded the
+version dated 21 October 2026, which added how the apps pick the country whose games a guest sees
+and the country sign-up suggests, ahead of version 2.4.0, and superseded the version dated 20
+October 2026, which added that the tags of our Facebook and Instagram ad links say where the ad was
+shown, and superseded the version dated 16 October 2026, which added the country on your profile
+record, your player card and what you post or save, and the copies of open games kept for guests,
+ahead of version 2.3.3 of the apps, and superseded the version dated 15 October 2026, which said
+what the notification token's refresh time is also used for, that the city on your profile is
+approximate location, which halls we keep, that a saved search can keep a city suggested from your
+position, that the Android app stores its notification token whether or not notifications are
+allowed, that the token and your notifications rest on our contract with you, that the app version
+kept with your account is linked to it, that the Android map is Google Maps and that we count
+whether games fill, and superseded the version dated 7 October 2026, which added looking around as a
+guest, from version 2.3.0 of the apps, and superseded the version dated 5 October 2026, which added
+how we measure which of our social media posts, ads and posters bring new players and superseded the
+version dated 2 October 2026. That one described version 2.2.0 of the apps and replaced an earlier
+version of the same day that held only the corrections described at the top. Both superseded the
+version dated 1 October 2026, which superseded the version dated 29 September 2026. That one
+superseded the version dated 4 September 2026, which superseded the version dated 7 July 2026 in
+full. Σύνοψη στα Ελληνικά Το RackUp αποθηκεύει: όνομα, email, κατηγορία παίκτη, χώρα και πόλη,
+αίθουσα όπου παίζεις συνήθως, τι παίζεις, προαιρετική φωτογραφία προφίλ και όσα δημοσιεύεις ή
+στέλνεις μέσα στην εφαρμογή, δηλαδή ματς, προσωπικές προκλήσεις, σημειώσεις, σκορ, ακυρώσεις,
+δηλώσεις ότι ψάχνεις παιχνίδι, ποιους ακολουθείς, γρήγορα μηνύματα, βαθμολογίες αντιπάλων, check-in
+σε αίθουσες, τις σκάλες αιθουσών στις οποίες μπαίνεις, αναφορές και σχόλια. Η χώρα είναι εκείνη της
+πόλης ή της αίθουσας που διαλέγεις, ή, σε μια αποθηκευμένη αναζήτηση χωρίς πόλη ή αίθουσα, η χώρα
+του προφίλ σου. Σε ένα παλιότερο προφίλ χωρίς πόλη, η χώρα είναι η προεπιλεγμένη της εφαρμογής. Τη
+γράφουμε επίσης στην κάρτα παίκτη σου, στα ματς, στις προκλήσεις, στις δηλώσεις ότι ψάχνεις
+παιχνίδι, στις αποθηκευμένες αναζητήσεις και στο εβδομαδιαίο πρόγραμμά σου, ώστε τα ματς, οι
+αίθουσες, οι κατατάξεις και οι περισσότερες ειδοποιήσεις κάθε χώρας να μένουν σε αυτήν. Όλα
+βρίσκονται στο Google Firebase. Πού βρίσκονται τα δεδομένα σου. Στην Ευρωπαϊκή Ένωση βρίσκονται η
+βάση δεδομένων μας (Cloud Firestore), στη Βαρσοβία της Πολωνίας, ο διακομιστής μας (Cloud
+Functions), που τρέχει στο Βέλγιο, η φωτογραφία προφίλ σου (Cloud Storage), επίσης στο Βέλγιο, και
+το ημερήσιο αντίγραφο των συμβάντων χρήσης στο BigQuery, που περιγράφουμε παρακάτω. Μια φωτογραφία
+που ανεβαίνει από εφαρμογή παλιότερη της έκδοσης 2.4.6 αποθηκεύεται πρώτα στις Ηνωμένες Πολιτείες
+και τη μεταφέρουμε στο Βέλγιο αργότερα. Όταν τη μεταφέρουμε, διαγράφουμε μετά από λίγες ημέρες το
+αντίγραφό της στις Ηνωμένες Πολιτείες. Μόνο σε κέντρα δεδομένων στις Ηνωμένες Πολιτείες
 επεξεργάζεται η Google τα στοιχεία σύνδεσής σου και τα αναγνωριστικά επισκεπτών (Firebase
 Authentication). Για να σε συνδέει και να αποτρέπει την κατάχρηση, το Firebase Authentication
 επεξεργάζεται επίσης τη διεύθυνση IP σου και το user agent της εφαρμογής σου, μια σύντομη περιγραφή
@@ -1760,7 +1773,14 @@ check-in του καθενός, στρογγυλεμένη προς τα πάν�
 πόσες αναφορές για αυτόν διάβασε, ποτέ ποιοι τις έκαναν. Όταν εμφανίζονται τέτοιες γραμμές,
 ειδοποιούμαστε αυτόματα, για να το εξετάσουμε νωρίτερα, και κάθε γραμμή μένει στα αρχεία καταγραφής
 30 ημέρες. Από μόνη της, μια γραμμή δεν αλλάζει τίποτα για κανέναν παίκτη. Νομική βάση είναι το
-έννομο συμφέρον μας, και μπορείς να αντιταχθείς όποτε θέλεις. Διαγραφή λογαριασμού: μέσα από την
+έννομο συμφέρον μας, και μπορείς να αντιταχθείς όποτε θέλεις. Ποιος διαβάζει τα σχόλιά σου. Τα
+σχόλια και τις διορθώσεις για αίθουσες που μας στέλνεις από την εφαρμογή τα διαβάζουμε εμείς και
+ένας βοηθός τεχνητής νοημοσύνης μιας αμερικανικής εταιρείας. Μας βοηθά με αυτά: για παράδειγμα, τα
+βάζει στην ημερήσια σύνοψή μας και διορθώνει τα στοιχεία μιας αίθουσας όταν μας λες ότι είναι λάθος.
+Δεν παίρνει το αναγνωριστικό χρήστη, το όνομα ή το email σου, εκτός αν τα γράψεις εσύ στο μήνυμα.
+Όσα διαβάζει ο βοηθός, ο όμιλος της εταιρείας τα επεξεργάζεται στις Ηνωμένες Πολιτείες ή σε άλλες
+χώρες εκτός ΕΟΧ, σύμφωνα με τους δικούς του όρους και τις πολιτικές απορρήτου του. Ο βοηθός δεν
+διαβάζει τις αναφορές για παίκτες ούτε τα email που μας στέλνεις. Διαγραφή λογαριασμού: μέσα από την
 εφαρμογή (Προφίλ → Ρυθμίσεις → Διαγραφή λογαριασμού) ή με email στο rackupbilliard@gmail.com. Μαζί
 με τον λογαριασμό σου διαγράφονται η κάρτα παίκτη σου και η θέση σου στην Κατάταξη, οι συμμετοχές
 σου στις σκάλες των αιθουσών, η θέση σου σε αυτές, στην τρέχουσα και στην προηγούμενη σεζόν, τα

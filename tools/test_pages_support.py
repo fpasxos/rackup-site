@@ -662,8 +662,8 @@ class CrashRecordTest(unittest.TestCase):
                      "under Crash diagnostics and Where your data is stored, and who processes it, and in the summary "
                      "in Greek too."):
             self.assertIn(said, note)
-        self.assertIn("that Crashlytics also sends Google a small record each time the app starts, and supersedes the ",
-                      version_chain(page))
+        self.assertIn("that Crashlytics also sends Google a small record each time the app starts, and superseded the "
+                      "earlier version of 24 December 2026, which said", version_chain(page))
 
 
 class RetentionPeriodsTest(unittest.TestCase):
@@ -771,10 +771,12 @@ class EmailReadingTest(unittest.TestCase):
             self.assertNotIn(name, (before + rest.split("</p>", 1)[1]).lower())
         # An assistant is named as a kind, and only where the reading is described.
         told = [p for p in paragraphs(page) + items if "AI assistant" in p or "βοηθός τεχνητής νοημοσύνης" in p]
-        for opening in ("What changed on 3 December 2026.", "What changed on 1 December 2026.", "Emails to us.",
-                        "If this policy changes,", "Τα email σου προς εμάς."):
+        for opening in ("What changed on 30 December 2026.", "What changed on 3 December 2026.",
+                        "What changed on 1 December 2026.", "Who reads your feedback.",
+                        "Visible to us and to an AI assistant", "Emails to us.", "If this policy changes,",
+                        "Τα email σου προς εμάς.", "Ποιος διαβάζει τα σχόλιά σου."):
             self.assertEqual(1, sum(p.startswith(opening) for p in told), opening)
-        self.assertEqual(5, len(told))
+        self.assertEqual(9, len(told))
 
     def test_the_transfer_terms_leave_the_emails_out_in_both_languages(self):
         page = current("privacy.html")
@@ -893,6 +895,65 @@ class DailyLimitsTest(unittest.TestCase):
         self.assertIn("and superseded the version dated 9 December 2026, which said that we limit how many reports "
                       "and feedback messages an account or a guest can send in 24 hours, and superseded the version "
                       "dated 3 December 2026, which said that we keep the copy", chain)
+
+
+class FeedbackReadingTest(unittest.TestCase):
+    """An AI assistant reads the feedback and hall corrections sent from the app, and the page said that only we
+    do. Both languages say who reads them, what for, what it does not get and where they are processed."""
+
+    def test_the_feedback_section_says_who_reads_it(self):
+        english = one_paragraph(current("privacy.html"), "Who reads your feedback.")
+        for said in ("We read the feedback and hall corrections you send us from the app, and so does an AI assistant "
+                     "made by a US company.",
+                     "it puts them in our daily summary, and it corrects a hall's details when you tell us they are "
+                     "wrong.",
+                     "It does not get your user id, name or email address, unless you write them in the message.",
+                     "The company's group processes what the assistant reads, in the United States or in other "
+                     "countries outside the European Economic Area, under its own terms and privacy policies.",
+                     "The assistant does not read abuse reports or the emails you send us."):
+            self.assertIn(said, english)
+
+    def test_the_summary_in_greek_agrees(self):
+        greek = one_paragraph(current("privacy.html"), "Ποιος διαβάζει τα σχόλιά σου.")
+        for said in ("Τα σχόλια και τις διορθώσεις για αίθουσες που μας στέλνεις από την εφαρμογή τα διαβάζουμε εμείς "
+                     "και ένας βοηθός τεχνητής νοημοσύνης μιας αμερικανικής εταιρείας.",
+                     "τα βάζει στην ημερήσια σύνοψή μας και διορθώνει τα στοιχεία μιας αίθουσας όταν μας λες ότι "
+                     "είναι λάθος.",
+                     "Δεν παίρνει το αναγνωριστικό χρήστη, το όνομα ή το email σου, εκτός αν τα γράψεις εσύ στο "
+                     "μήνυμα.",
+                     "Όσα διαβάζει ο βοηθός, ο όμιλος της εταιρείας τα επεξεργάζεται στις Ηνωμένες Πολιτείες ή σε "
+                     "άλλες χώρες εκτός ΕΟΧ, σύμφωνα με τους δικούς του όρους και τις πολιτικές απορρήτου του.",
+                     "Ο βοηθός δεν διαβάζει τις αναφορές για παίκτες ούτε τα email που μας στέλνεις."):
+            self.assertIn(said, greek)
+
+    def test_each_paragraph_follows_the_one_on_the_same_messages(self):
+        said = paragraphs(current("privacy.html"))
+        for before, opening in (("The feedback form in Settings sends us", "Who reads your feedback."),
+                                ("Όρια σε αναφορές και σχόλια.", "Ποιος διαβάζει τα σχόλιά σου.")):
+            (at,) = [i for i, p in enumerate(said) if p.startswith(before)]
+            self.assertTrue(said[at + 1].startswith(opening), opening)
+
+    def test_only_abuse_reports_are_visible_only_to_us(self):
+        page = current("privacy.html")
+        self.assertEqual("Visible only to us: abuse reports.", one_item(page, "Visible only to us"))
+        self.assertEqual("Visible to us and to an AI assistant: the feedback and hall corrections you send us, as "
+                         "described under Feedback.", one_item(page, "Visible to us and to an AI assistant"))
+
+    def test_its_note_and_the_chain_say_it(self):
+        page = current("privacy.html")
+        notes = change_notes(page)
+        note = change_note(page, "this policy said that your feedback messages are visible only to us. That was wrong:")
+        self.assertIn("this policy left out one thing they already do", notes[notes.index(note) + 1],
+                      "right above the note on the crash record")
+        for said in ("The apps did not change and collect nothing new,",
+                     "an AI assistant made by a US company already reads the feedback and hall corrections you send us "
+                     "from the app.",
+                     "under Feedback and Who can see what, and in the summary in Greek too.",
+                     "The assistant still does not read the emails you send us."):
+            self.assertIn(said, note)
+        # "supersedes" turns into "superseded" once a newer version leads the chain.
+        self.assertIn("that an AI assistant also reads the feedback and hall corrections you send us from the app, and "
+                      "supersede", version_chain(page))
 
 
 if __name__ == "__main__":
