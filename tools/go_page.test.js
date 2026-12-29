@@ -30,6 +30,8 @@ const IG_PLAY = "https://play.google.com/store/apps/details?id=com.rackup.app" +
   "&referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio";
 const FB_PLAY = "https://play.google.com/store/apps/details?id=com.rackup.app" +
   "&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dpage";
+const TT_PLAY = "https://play.google.com/store/apps/details?id=com.rackup.app" +
+  "&referrer=utm_source%3Dtiktok%26utm_medium%3Dsocial%26utm_campaign%3Dbio";
 const META_APP_STORE = "https://apps.apple.com/gr/app/apple-store/id6800614202?pt=12aB34&ct=meta-ath-tonight&mt=8";
 // A Meta ad also passes its placement, as utm_content after the campaign.
 const META_REELS_PLAY = "https://play.google.com/store/apps/details?id=com.rackup.app" +
@@ -346,8 +348,8 @@ test("the general code and a hostile h both send phones to the general links", (
   }
 });
 
-test("only meta, ig, fb and card are sources, and only when s appears once", () => {
-  for (const key of ["meta", "ig", "fb", "card"]) {
+test("only meta, fb, ig, tt and card are sources, and only when s appears once", () => {
+  for (const key of ["meta", "fb", "ig", "tt", "card"]) {
     assert.equal(page.sourceFrom(`?s=${key}`), key);
     assert.equal(page.sourceFrom(`?s=${key}&h=ath-tonight&fbclid=IwAR0abc`), key);
     assert.equal(page.isValidSource(key), true, key);
@@ -373,10 +375,12 @@ test("a source sets utm_source and utm_medium, and h stays the campaign", () => 
   assert.equal(page.playUrl("ath-tonight", "meta"), META_PLAY);
   assert.equal(page.playUrl("bio", "ig"), IG_PLAY);
   assert.equal(page.playUrl("page", "fb"), FB_PLAY);
+  assert.equal(page.playUrl("bio", "tt"), TT_PLAY);
   const referrer = (url) => new URL(url).searchParams.get("referrer");
   assert.equal(referrer(META_PLAY), "utm_source=meta&utm_medium=paid&utm_campaign=ath-tonight");
   assert.equal(referrer(IG_PLAY), "utm_source=instagram&utm_medium=social&utm_campaign=bio");
   assert.equal(referrer(FB_PLAY), "utm_source=facebook&utm_medium=social&utm_campaign=page");
+  assert.equal(referrer(TT_PLAY), "utm_source=tiktok&utm_medium=social&utm_campaign=bio");
   assert.equal(referrer(page.playUrl(null, "meta")), "utm_source=meta&utm_medium=paid&utm_campaign=general");
 });
 
@@ -395,8 +399,9 @@ test("with a provider token a source prefixes ct, and without one the link stays
   const ct = (hall, source) => new URL(page.buildAppStoreUrl(hall, "12aB34", source)).searchParams.get("ct");
   assert.equal(ct("bio", "ig"), "ig-bio");
   assert.equal(ct("page", "fb"), "fb-page");
+  assert.equal(ct("bio", "tt"), "tt-bio");
   assert.equal(ct(null, "meta"), "meta-general");
-  for (const source of ["meta", "ig", "fb"]) {
+  for (const source of ["meta", "fb", "ig", "tt"]) {
     assert.equal(page.buildAppStoreUrl("ath-tonight", "", source), PLAIN_APP_STORE, source);
     assert.equal(page.appStoreUrl("ath-tonight", source), page.buildAppStoreUrl("ath-tonight", page.PROVIDER_TOKEN, source));
   }
@@ -409,7 +414,7 @@ test("a ct that would pass Apple's 30 characters drops the source, never the cam
   assert.equal(page.campaignToken("a".repeat(28), "fb"), "a".repeat(28));
   assert.equal(page.campaignToken("a".repeat(25), "card"), "card-" + "a".repeat(25));
   assert.equal(page.campaignToken("a".repeat(26), "card"), "a".repeat(26));
-  for (const source of ["meta", "ig", "fb", "card", null]) {
+  for (const source of ["meta", "fb", "ig", "tt", "card", null]) {
     for (let n = 1; n <= 30; n++) {
       const token = page.campaignToken("a".repeat(n), source);
       assert.ok(token.length <= 30, `${source} with ${n} gives ${token.length}`);
@@ -449,7 +454,8 @@ test("an ad link goes to the App Store on iOS and to Play on Android, with its s
 });
 
 test("on a desktop a bio link sets the buttons and redirects nowhere", () => {
-  for (const [search, hall, source, play] of [["?s=ig&h=bio", "bio", "ig", IG_PLAY], ["?s=fb&h=page", "page", "fb", FB_PLAY]]) {
+  for (const [search, hall, source, play] of [["?s=ig&h=bio", "bio", "ig", IG_PLAY], ["?s=fb&h=page", "page", "fb", FB_PLAY],
+    ["?s=tt&h=bio", "bio", "tt", TT_PLAY]]) {
     for (const [ua, touch] of [[UA.macSafari, 0], [UA.windowsChrome, 0]]) {
       const { doc, loc, hrefs } = run(ua, touch, search);
       assert.deepEqual(hrefs, [page.appStoreUrl(hall, source), play]);
@@ -611,6 +617,7 @@ test("no utm_content without p and pl, and none on bio, page, hall or unknown li
   const unchanged = [
     ["?s=ig&h=bio&p=ig&pl=Instagram_Feed", IG_PLAY],
     ["?s=fb&h=page&p=fb&pl=Facebook_Mobile_Feed", FB_PLAY],
+    ["?s=tt&h=bio&p=ig&pl=Instagram_Feed", TT_PLAY],
     ["?h=nax-galaxias&p=fb&pl=Facebook_Mobile_Feed", HALL_PLAY],
     ["?p=fb&pl=Facebook_Mobile_Feed", GENERAL_PLAY],
     ["?s=google&h=nax-galaxias&p=fb&pl=Facebook_Mobile_Feed", HALL_PLAY],
@@ -652,7 +659,7 @@ test("the builders refuse a bad placement, or a placement on a link that is not 
   for (const bad of ["Instagram_Reels", "ig reels", "ig-reels", "", "_", "a".repeat(41), "fb_feed%26x", 1, {}]) {
     assert.throws(() => page.playUrl("halls", "meta", bad), /invalid placement/, String(bad));
   }
-  for (const [hall, source] of [["bio", "ig"], ["page", "fb"], ["nax-galaxias", null], [null, undefined]]) {
+  for (const [hall, source] of [["bio", "ig"], ["page", "fb"], ["bio", "tt"], ["nax-galaxias", null], [null, undefined]]) {
     assert.throws(() => page.playUrl(hall, source, "fb_feed"), /a placement needs s=meta/, String(source));
   }
   assert.throws(() => page.playUrl("halls", "META", "fb_feed"), /invalid source/);
@@ -834,6 +841,7 @@ test("an ad or bio link, an unlisted or repeated h, or no hall list keeps Androi
     ["?s=meta&h=nax-galaxias", HALLS, page.playUrl("nax-galaxias", "meta")],
     ["?s=ig&h=nax-galaxias", HALLS, page.playUrl("nax-galaxias", "ig")],
     ["?s=fb&h=nax-galaxias", HALLS, page.playUrl("nax-galaxias", "fb")],
+    ["?s=tt&h=nax-galaxias", HALLS, page.playUrl("nax-galaxias", "tt")],
     ["?s=meta&h=nax-galaxias&p=ig&pl=Instagram_Reels", HALLS, page.playUrl("nax-galaxias", "meta", "ig_reels")],
     ["?h=ath-tonight", HALLS, page.playUrl("ath-tonight")],
     ["?h=nax-galaxias&h=ath-king8", HALLS, GENERAL_PLAY],
@@ -864,7 +872,7 @@ test("the hall builder refuses anything but a valid hall from a poster or a card
   for (const bad of [null, undefined, "", "NAX", "nax galaxias", "a".repeat(31), "nax;end", "nax#Intent"]) {
     assert.throws(() => page.venueIntentUrl(bad), /invalid hall slug/, String(bad));
   }
-  for (const source of ["meta", "ig", "fb"]) {
+  for (const source of ["meta", "fb", "ig", "tt"]) {
     assert.throws(() => page.venueIntentUrl("nax-galaxias", source), /only a poster or a card opens a hall/, source);
   }
   assert.throws(() => page.venueIntentUrl("nax-galaxias", "google"), /invalid source/);

@@ -20,8 +20,9 @@
   // The Rankings hall card's QR adds s=card and, like a poster, opens its hall in the app.
   var SOURCES = {
     meta: { source: "meta", medium: "paid", placement: true },
-    ig: { source: "instagram", medium: "social" },
     fb: { source: "facebook", medium: "social" },
+    ig: { source: "instagram", medium: "social" },
+    tt: { source: "tiktok", medium: "social" },
     card: { source: "card", medium: "qr", opensHall: true }
   };
   // A ct prefix another page tags its installs with (f/invite.js: f).
