@@ -81,7 +81,7 @@
     "address": "Πειραιώς 24, Μοσχάτο",
     "sortOrder": 11,
     "phone": "+30 210 482 3870",
-    "hasCarom": true
+    "caromTables": 2
   },
   {
     "id": "venue-ath-athensbc",
@@ -120,7 +120,8 @@
     "country": "GR",
     "address": "Λεωφ. Ελ. Βενιζέλου 160, Ηλιούπολη",
     "sortOrder": 15,
-    "phone": "+30 210 993 5174"
+    "phone": "+30 210 993 5174",
+    "caromTables": 4
   },
   {
     "id": "venue-ath-carom",
@@ -139,7 +140,7 @@
     "address": "Νέας Ελβετίας 5, Βύρωνας",
     "sortOrder": 17,
     "phone": "+30 210 764 9074",
-    "hasCarom": true
+    "caromTables": 4
   },
   {
     "id": "venue-ath-lostcafe",
@@ -270,7 +271,7 @@
     "address": "Βασ. Όλγας 123, Ανάληψη",
     "sortOrder": 31,
     "phone": "+30 231 086 3700",
-    "hasCarom": true
+    "caromTables": 3
   },
   {
     "id": "venue-thes-juris",
@@ -326,7 +327,7 @@
     "address": "Καρίας 122, Νέα Αλικαρνασσός",
     "sortOrder": 41,
     "phone": "+30 281 030 0601",
-    "caromTables": 1
+    "caromTables": 2
   },
   {
     "id": "venue-her-king",
@@ -422,15 +423,6 @@
     "hasCarom": true
   },
   {
-    "id": "venue-chk-bowling",
-    "name": "Bowling Halkida",
-    "city": "Chalkida",
-    "country": "GR",
-    "address": "Αβάντων 46",
-    "sortOrder": 52,
-    "phone": "+30 222 108 1663"
-  },
-  {
     "id": "venue-rho-academy",
     "name": "Academy Billiards Rhodes",
     "city": "Rhodes",
@@ -470,7 +462,7 @@
   },
   {
     "id": "venue-spa-rolling",
-    "name": "Rolling Billiards & Coffee Bar",
+    "name": "One Pocket",
     "city": "Sparti",
     "country": "GR",
     "address": "Όθωνος Αμαλίας 104",
@@ -594,8 +586,7 @@
     "country": "GR",
     "address": "Λεωφ. Αιγαίου 120",
     "sortOrder": 70,
-    "phone": "+30 227 102 8517",
-    "hasCarom": true
+    "phone": "+30 227 102 8517"
   },
   {
     "id": "venue-aig-whiterhino",
@@ -695,7 +686,8 @@
     "country": "GR",
     "address": "Κ. Δρίζη 2, 5ος όροφος",
     "sortOrder": 81,
-    "phone": "+30 697 922 6655"
+    "phone": "+30 697 922 6655",
+    "caromTables": 2
   },
   {
     "id": "venue-ath-halloffame2",
