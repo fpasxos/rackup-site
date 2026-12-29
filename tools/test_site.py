@@ -341,6 +341,13 @@ class MeaningTest(unittest.TestCase):
         self.assertIn("quick messages", text)
         self.assertNotRegex(text, r"(?i)no direct messages|no photo picker|on Android only")
 
+    def test_no_page_says_that_a_table_is_simply_taken(self):
+        # Players ask to join and the host picks. The policy is left out: it changes only in dated editions.
+        for rel, text in published(".html"):
+            if rel != "privacy.html":
+                self.assertNotRegex(" ".join(text.split()), r"(?i)(takes|grabs) the table|"
+                                                            r"(παίρνει|πιάνει|πιάσει|πάρει) το τραπέζι", rel)
+
     def test_press_says_who_picks_and_promises_no_hall_a_place_on_a_map(self):
         # In the app players ask to join and the host picks, for a match and for an open challenge. Not
         # every hall has a place on a map, but the app opens directions to every one.

@@ -548,12 +548,12 @@ def card_copy(lang, name_app):
     if lang == "el":
         return (f"Ανέβασε{' στο RackUp' if name_app else ''} αίθουσα, παιχνίδι και ώρα: αμερικάνικο "
                 "(8-Ball, 9-Ball, 10-Ball) ή γαλλικό (τρίσποντο, μονόσποντο) στις αίθουσες με τραπέζια γαλλικού. "
-                "Δες ποιος θα πιάσει το τραπέζι ή ζήτα να μπεις σε τραπέζι που άνοιξε κάποιος άλλος. "
+                "Διάλεξε αντίπαλο από όσους ζητήσουν να μπουν ή ζήτα να μπεις σε τραπέζι που άνοιξε κάποιος άλλος. "
                 "Στη ροή φιλτράρεις ανά πόλη, και η Κατάταξη δείχνει τις πιο ζωντανές αίθουσες και τους πιο "
                 "δραστήριους παίκτες.")
     return (f"Post the hall, the game and the time{' on RackUp' if name_app else ''}: pool (8-Ball, 9-Ball, "
-            "10-Ball), or carom (3-cushion, 1-cushion) at halls with carom tables. See who takes the table, "
-            "or ask to join a table someone else opened. The feed filters by city, and Rankings shows "
+            "10-Ball), or carom (3-cushion, 1-cushion) at halls with carom tables. Pick an opponent from those who "
+            "ask to join, or ask to join a table someone else opened. The feed filters by city, and Rankings shows "
             "the liveliest halls and the most active players.")
 
 
