@@ -776,9 +776,10 @@ class EmailReadingTest(unittest.TestCase):
                         "Visible to us and to an AI assistant", "Emails to us.", "Feedback from the app",
                         "When these services process your data outside",
                         "Legitimate interests (Article 6(1)(f))", "What the AI assistant has already read",
-                        "If this policy changes,", "Τα email σου προς εμάς.", "Ποιος διαβάζει τα σχόλιά σου."):
+                        "If this policy changes,", "Τα email σου προς εμάς.", "Πού βρίσκονται τα δεδομένα σου.",
+                        "Ποιος διαβάζει τα σχόλιά σου."):
             self.assertEqual(1, sum(p.startswith(opening) for p in told), opening)
-        self.assertEqual(13, len(told))
+        self.assertEqual(14, len(told))
 
     def test_the_transfer_terms_leave_the_emails_out_in_both_languages(self):
         page = current("privacy.html")
@@ -951,10 +952,16 @@ class FeedbackReadingTest(unittest.TestCase):
         self.assertEqual("Feedback from the app is also processed by the company behind the AI assistant, as described "
                          "under Feedback.", one_paragraph(current("privacy.html"), "Feedback from the app"))
 
-    def test_the_transfer_terms_leave_out_what_it_reads(self):
-        terms = one_paragraph(current("privacy.html"), "When these services process your data outside")
-        self.assertTrue(terms.endswith("as its page on data transfers says. What the AI assistant reads is not under "
-                                       "these terms either: the company behind it processes it under its own."), terms)
+    def test_the_transfer_terms_leave_out_what_it_reads_in_both_languages(self):
+        page = current("privacy.html")
+        english = one_paragraph(page, "When these services process your data outside")
+        self.assertTrue(english.endswith("as its page on data transfers says. What the AI assistant reads is not "
+                                         "under these terms either: the company behind it processes it under its "
+                                         "own."), english)
+        greek = one_paragraph(page, "Πού βρίσκονται τα δεδομένα σου.")
+        self.assertTrue(greek.endswith("όπως λέει η σελίδα της για τις διαβιβάσεις δεδομένων. Ούτε όσα διαβάζει ο "
+                                       "βοηθός τεχνητής νοημοσύνης υπάγονται σε αυτούς τους όρους: η εταιρεία του "
+                                       "τα επεξεργάζεται με τους δικούς της."), greek)
 
     def test_both_languages_give_the_same_basis_and_the_right_to_object(self):
         page = current("privacy.html")
