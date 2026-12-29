@@ -383,16 +383,19 @@ class MeaningTest(unittest.TestCase):
         self.assertNotRegex(text, r"(?i)παίρνει το τραπέζι|takes the table|χάρτη|\bmap\b")
 
     def test_greek_says_8mpalo_and_never_8_ball(self):
-        # A hall's own name stays («8 Ball Billiard Club»). The policy is left out: it changes only in
-        # dated editions. The shared match page writes its game from m/open.js; match_page.test.js holds that.
-        halls = "|".join(re.escape(v["name"]) for v in b.load_venues())
+        # A hall's own name and web address stay («8 Ball Billiard Club»). The policy is left out: it changes only
+        # in dated editions. The shared match page writes its game from m/open.js; match_page.test.js holds that.
+        halls = b.load_venues()
+        own = {v["name"] for v in halls} | {re.sub(r"^https?://(www\.)?", "", v["website"]).rstrip("/")
+                                            for v in halls if v.get("website")}
+        own = "|".join(re.escape(name) for name in sorted(own, key=len, reverse=True))
         named = set()
         for rel, text in published(".html"):
             if rel != "privacy.html":
                 parser = GreekWords()
                 parser.feed(text)
-                said = re.sub(halls, "", " ".join(parser.said))
-                self.assertNotRegex(said, r"(?i)(?<![\w-])(?:8|9|10)(?:[\s-]?ball|άρα)\b", rel)
+                said = re.sub(own, "", " ".join(parser.said))
+                self.assertNotRegex(said, r"(?i)(?<![\w-])(?:8|9|10)(?:[\s\u2011-]?balls?|[άα]ρ(?:α|ας|ες))\b", rel)
                 if all(game in said for game in ("8μπαλο", "9μπαλο", "10μπαλο")):
                     named.add(rel)
         self.assertLessEqual({"index.html", "press/index.html", "mpiliardo/index.html"}, named, "the walk found no Greek")
