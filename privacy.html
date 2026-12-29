@@ -47,9 +47,10 @@
     <p><strong>What changed on 30 December 2026.</strong> The apps did not change and collect
     nothing new, but this policy said that your feedback messages are visible only to us. That was
     wrong: an AI assistant made by a US company already reads the feedback and hall corrections you
-    send us from the app. We say so, and what for, under <em>Feedback</em> and <em>Who can see
-    what</em>, and in the summary in Greek too. The assistant still does not read the emails you
-    send us.</p>
+    send us from the app. We say so, and what for, under <em>Feedback</em>, <em>Who can see
+    what</em>, <em>Where your data is stored, and who processes it</em>, <em>Our lawful basis</em>
+    and <em>What survives deletion</em>, and in the summary in Greek too. The assistant still does
+    not read the emails you send us.</p>
     <p><strong>What changed on 24 December 2026.</strong> The apps did not change and collect
     nothing new, but this policy left out one thing they already do: each time the app starts,
     Crashlytics sends Google a small record, even when nothing went wrong. We say so, and what it
@@ -815,11 +816,12 @@
   those 24 hours, like the lines about reports.</p>
   <p><strong>Who reads your feedback.</strong> We read the feedback and hall corrections you send
   us from the app, and so does an AI assistant made by a US company. It helps us with them: for
-  example, it puts them in our daily summary, and it corrects a hall's details when you tell us
-  they are wrong. It does not get your user id, name or email address, unless you write them in the
-  message. The company's group processes what the assistant reads, in the United States or in other
-  countries outside the European Economic Area, under its own terms and privacy policies. The
-  assistant does not read abuse reports or the emails you send us.</p>
+  example, it puts them in our daily summary, and it helps us correct a hall's details when you
+  tell us they are wrong. We give it the messages without your user id, name or email address,
+  unless you write them in the message. The company's group processes what the assistant reads, in
+  the United States or in other countries outside the European Economic Area, under its own terms
+  and privacy policies. Deleting your account does not delete what the assistant has already read.
+  The assistant does not read abuse reports or the emails you send us.</p>
 
   <h3>Notifications</h3>
   <p>We store a Firebase Cloud Messaging token for each of your devices, Android or iPhone, along
@@ -1233,7 +1235,7 @@
         described above.</li>
     <li><strong>Visible only to us</strong>: abuse reports.</li>
     <li><strong>Visible to us and to an AI assistant</strong>: the feedback and hall corrections
-        you send us, as described under <em>Feedback</em>.</li>
+        you send us from the app, as described under <em>Feedback</em>.</li>
     <li><strong>Nobody without a sign-in, with one exception.</strong> There is no public web
         profile. Looking around as a guest, from version 2.3.0, still signs in, anonymously, as
         described above. With
@@ -1348,6 +1350,8 @@
   privacy policies, also outside the European Economic Area. We keep your emails for 2 years after the
   last message in the conversation, and then delete them. Deleting your account does not delete
   them, so tell us if you want them deleted sooner.</p>
+  <p><strong>Feedback from the app</strong> is also processed by the company behind the AI
+  assistant, as described under <em>Feedback</em>.</p>
   <p>So our database, our server-side jobs, your profile photo and the copy of the analytics events
   in BigQuery are in the European Union, but
   your sign-in details are in the United States. Crashlytics, Analytics, Cloud
@@ -1401,7 +1405,8 @@
         you ask for when you tap <em>Look around first</em>.</li>
     <li><strong>Legitimate interests</strong> (Article 6(1)(f)): keeping RackUp safe and working,
         and finding out which of our social media posts, ads and posters bring new players.
-        This covers abuse reports, blocking, no show and dispute records, the profanity filter, the
+        This covers abuse reports, the feedback you send us and the AI assistant's reading of it,
+        blocking, no show and dispute records, the profanity filter, the
         daily limits on reports and feedback with their records and log lines, crash diagnostics,
         the app usage analytics described above, including where installs come from, the weekly
         sign-up, update and fill counts described with your profile record, and the yes or no for
@@ -1585,6 +1590,8 @@
     <li><strong>Emails you sent us</strong> stay in our mailbox for 2 years after the last message
         in the conversation, as described under <em>Where your data is stored, and who processes
         it</em>. Tell us if you want them deleted sooner.</li>
+    <li><strong>What the AI assistant has already read of your feedback</strong> stays, as
+        described under <em>Feedback</em>.</li>
     <li><strong>What the app keeps on your phone</strong> stays there until you clear the app's
         data or remove the app.</li>
   </ul>
@@ -2285,11 +2292,13 @@
   <p><strong>Ποιος διαβάζει τα σχόλιά σου.</strong> Τα σχόλια και τις διορθώσεις για αίθουσες που
   μας στέλνεις από την εφαρμογή τα διαβάζουμε εμείς και ένας βοηθός τεχνητής νοημοσύνης μιας
   αμερικανικής εταιρείας. Μας βοηθά με αυτά: για παράδειγμα, τα βάζει στην ημερήσια σύνοψή μας και
-  διορθώνει τα στοιχεία μιας αίθουσας όταν μας λες ότι είναι λάθος. Δεν παίρνει το αναγνωριστικό
-  χρήστη, το όνομα ή το email σου, εκτός αν τα γράψεις εσύ στο μήνυμα. Όσα διαβάζει ο βοηθός, ο
-  όμιλος της εταιρείας τα επεξεργάζεται στις Ηνωμένες Πολιτείες ή σε άλλες χώρες εκτός ΕΟΧ, σύμφωνα
-  με τους δικούς του όρους και τις πολιτικές απορρήτου του. Ο βοηθός δεν διαβάζει τις αναφορές για
-  παίκτες ούτε τα email που μας στέλνεις.</p>
+  μας βοηθά να διορθώνουμε τα στοιχεία μιας αίθουσας όταν μας λες ότι είναι λάθος. Του τα δίνουμε
+  χωρίς το αναγνωριστικό χρήστη, το όνομα ή το email σου, εκτός αν τα γράψεις εσύ στο μήνυμα. Όσα
+  διαβάζει ο βοηθός, ο όμιλος της εταιρείας τα επεξεργάζεται στις Ηνωμένες Πολιτείες ή σε άλλες
+  χώρες εκτός ΕΟΧ, σύμφωνα με τους δικούς του όρους και τις πολιτικές απορρήτου του. Η διαγραφή του
+  λογαριασμού σου δεν σβήνει όσα έχει ήδη διαβάσει ο βοηθός. Ο βοηθός δεν διαβάζει τις αναφορές για
+  παίκτες ούτε τα email που μας στέλνεις. Νομική βάση είναι το έννομο συμφέρον μας, και μπορείς να
+  αντιταχθείς όποτε θέλεις.</p>
   <p>Διαγραφή λογαριασμού: μέσα από την εφαρμογή (Προφίλ → Ρυθμίσεις → Διαγραφή λογαριασμού) ή με
   email στο <a href="mailto:rackupbilliard@gmail.com">rackupbilliard@gmail.com</a>. Μαζί με τον
   λογαριασμό σου διαγράφονται η κάρτα παίκτη σου και η θέση σου στην Κατάταξη, οι συμμετοχές σου
