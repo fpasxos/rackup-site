@@ -307,8 +307,9 @@ most 30 characters; anything else counts as the general code.
   `href` in `go/index.html` and `m/index.html`; the tests check all of them.
 - Ads and social bios add a source, `go/?s=<source>&h=<campaign>`, so their
   installs are not counted as hall scans. `s=meta` tags Play with
-  `utm_source=meta&utm_medium=paid`, `s=ig` with `instagram` and `social`,
-  `s=fb` with `facebook` and `social`; `h` is the campaign. Any other or repeated
+  `utm_source=meta&utm_medium=paid`, `s=fb` with `facebook` and `social`,
+  `s=ig` with `instagram` and `social`, `s=tt` with `tiktok` and `social`;
+  `h` is the campaign. Any other or repeated
   `s` is ignored. Apple's `ct` becomes `<source>-<campaign>`, or just the
   campaign when that would pass Apple's 30 character limit. These links are
   built only here, not by `hall_links.py`.
@@ -364,10 +365,11 @@ to the same Play link the page used before, once, with no loop.
 
 ## Social profiles
 
-Every footer links RackUp on Instagram and Facebook: the generator from `INSTAGRAM`
-and `FACEBOOK` in `tools/build_directory.py`, the hand pages by hand. Each home's
-`Organization` lists both in `sameAs`, then the two bare store listings, which
-the `MobileApplication` names too. Plain links only, never an embed, a share widget or a pixel.
+Every footer links RackUp on Facebook, Instagram and TikTok, in that order: the generator
+from `FACEBOOK`, `INSTAGRAM` and `TIKTOK` in `tools/build_directory.py`, the hand pages by
+hand. Each home's `Organization` lists the three in `sameAs` in the same order, then the two
+bare store listings, which the `MobileApplication` names too. Plain links only, never an
+embed, a share widget or a pixel.
 `tools/test_social_links.py` checks every page and the structured data.
 
 ## Telling search engines

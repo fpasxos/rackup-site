@@ -44,10 +44,11 @@ HAND_PAGES = {"index.html": "", "en/index.html": "en/", "support.html": "support
 HOMES = {"index.html": "el", "en/index.html": "en"}
 GRID_START, GRID_END = "<!-- city-grid -->", "<!-- /city-grid -->"
 EMAIL = "rackupbilliard@gmail.com"
-# RackUp's own profiles: every footer links them and the home's Organization names them in sameAs.
-# Plain links only, never an embed or a pixel.
-INSTAGRAM = "https://www.instagram.com/rackupbilliard/"
+# RackUp's own profiles: every footer links them and the home's Organization names them in sameAs,
+# both in this order. Plain links only, never an embed or a pixel.
 FACEBOOK = "https://www.facebook.com/rackupbilliard"
+INSTAGRAM = "https://www.instagram.com/rackupbilliard/"
+TIKTOK = "https://www.tiktok.com/@rackupbilliard"
 EL_ROOT = "mpiliardo"
 EN_ROOT = "en/billiards"
 # The carom page in each language: every hall known to have carom tables, by city.
@@ -667,8 +668,9 @@ FOOTER = {
       <a href="{{root}}{CAROM['el']}/">Γαλλικό μπιλιάρδο</a>
       <a href="{{root}}support.html#el">Υποστήριξη</a>
       <a href="{{root}}privacy.html#el">Απόρρητο</a>
-      <a href="{INSTAGRAM}" rel="noopener" aria-label="RackUp στο Instagram">Instagram</a>
       <a href="{FACEBOOK}" rel="noopener" aria-label="RackUp στο Facebook">Facebook</a>
+      <a href="{INSTAGRAM}" rel="noopener" aria-label="RackUp στο Instagram">Instagram</a>
+      <a href="{TIKTOK}" rel="noopener" aria-label="RackUp στο TikTok">TikTok</a>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
     </nav>
   </div>
@@ -685,8 +687,9 @@ FOOTER = {
       <a href="{{root}}{CAROM['en']}/">Carom billiards</a>
       <a href="{{root}}support.html">Support</a>
       <a href="{{root}}privacy.html">Privacy Policy</a>
-      <a href="{INSTAGRAM}" rel="noopener" aria-label="RackUp on Instagram">Instagram</a>
       <a href="{FACEBOOK}" rel="noopener" aria-label="RackUp on Facebook">Facebook</a>
+      <a href="{INSTAGRAM}" rel="noopener" aria-label="RackUp on Instagram">Instagram</a>
+      <a href="{TIKTOK}" rel="noopener" aria-label="RackUp on TikTok">TikTok</a>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
     </nav>
   </div>
