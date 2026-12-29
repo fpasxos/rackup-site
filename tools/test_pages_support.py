@@ -955,13 +955,14 @@ class FeedbackReadingTest(unittest.TestCase):
     def test_the_transfer_terms_leave_out_what_it_reads_in_both_languages(self):
         page = current("privacy.html")
         english = one_paragraph(page, "When these services process your data outside")
-        self.assertTrue(english.endswith("as its page on data transfers says. What the AI assistant reads is not "
-                                         "under these terms either: the company behind it processes it under its "
-                                         "own."), english)
+        self.assertTrue(english.endswith("as its page on data transfers says. What the AI assistant reads of your "
+                                         "feedback is not under these terms either: the company behind the assistant "
+                                         "processes it under its own."), english)
         greek = one_paragraph(page, "Πού βρίσκονται τα δεδομένα σου.")
-        self.assertTrue(greek.endswith("όπως λέει η σελίδα της για τις διαβιβάσεις δεδομένων. Ούτε όσα διαβάζει ο "
-                                       "βοηθός τεχνητής νοημοσύνης υπάγονται σε αυτούς τους όρους: η εταιρεία του "
-                                       "τα επεξεργάζεται με τους δικούς της."), greek)
+        self.assertTrue(greek.endswith("όπως λέει η σελίδα της για τις διαβιβάσεις δεδομένων. Ούτε όσα διαβάζει από "
+                                       "τα σχόλιά σου ο βοηθός τεχνητής νοημοσύνης, που περιγράφουμε παρακάτω, "
+                                       "υπάγονται σε αυτούς τους όρους: η εταιρεία του τα επεξεργάζεται με τους "
+                                       "δικούς της."), greek)
 
     def test_both_languages_give_the_same_basis_and_the_right_to_object(self):
         page = current("privacy.html")
