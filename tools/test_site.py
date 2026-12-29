@@ -307,6 +307,18 @@ class MeaningTest(unittest.TestCase):
         for rel, text in published(".html"):
             self.assertNotRegex(text, r"(?i)έξι επίπεδα|δεκατέσσερα σήματα|six levels", rel)
 
+    def test_rankings_are_the_halls_and_players_the_app_lists(self):
+        # App 2.4.7 replaced the monthly boards by city and hall with Rankings. Only the policy still
+        # names them, for the versions before it.
+        for page, claim in (("index.html", "κατάταξη με τις πιο ζωντανές αίθουσες και τους πιο δραστήριους παίκτες"),
+                            ("en/index.html", "rankings of the liveliest halls and the most active players")):
+            self.assertIn(claim, (b.ROOT / page).read_text(encoding="utf-8"), page)
+        for rel, text in published(".html"):
+            if rel != "privacy.html":
+                # On one line, because the hand-written pages wrap theirs.
+                self.assertNotRegex(" ".join(text.split()), r"(?i)μηνιαί|κάθε μήνα|κατάταξη ανά πόλη|monthly|"
+                                                            r"every month|ranking by city|leaderboard", rel)
+
     def test_pro_to_e_is_a_category_as_in_the_app(self):
         # Since app 2.2.1 Pro to E is a category everywhere; a level is only the numbered one.
         for page, claim in (("index.html", "αίθουσα και κατηγορία"),
