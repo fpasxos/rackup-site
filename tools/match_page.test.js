@@ -362,7 +362,7 @@ test("a 2.4.8 link shows the game, its time at the hall and the hall, as sent", 
   const el = shown(DETAILS);
   assert.equal(el.game.hidden, false);
   assert.equal(el["game-note"].hidden, false);
-  assert.equal(el["game-what"].textContent, "9-Ball · Race στα 5");
+  assert.equal(el["game-what"].textContent, "9μπαλο · Race στα 5");
   assert.equal(el["game-what-en"].textContent, "9-Ball · Race to 5");
   assert.equal(el["game-when"].textContent, "Κυριακή 15 Νοεμβρίου, 21:00");
   assert.equal(el["game-when-en"].textContent, "Sunday 15 November, 21:00");
@@ -388,7 +388,8 @@ test("carom counts points, and a game posted with no race shows the game alone",
   assert.equal(carom["game-hall"].attributes.href, "../mpiliardo/lemesos/#venue-cy-lim-century");
   for (const race of ["", "&r=0", "&r=1000", "&r=5a", "&r=-3", "&r=05"]) {
     const el = shown(`?id=a&g=EIGHT_BALL${race}&t=202611152100&v=venue-koz-mancave`);
-    assert.equal(el["game-what"].textContent, "8-Ball", race);
+    assert.equal(el["game-what"].textContent, "8μπαλο", race);
+    assert.equal(el["game-what-en"].textContent, "8-Ball", race);
     assert.equal(el.game.hidden, false, race);
   }
 });
@@ -440,10 +441,12 @@ test("the hall's name and city come from the directory, never from the link", ()
   assert.doesNotMatch(source, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
 });
 
-test("every game the app can share has the app's own words", () => {
+test("every game the app can share has a name in each language", () => {
   // The app's GameType names, as its MatchLinkDetailsTest pins them; change both together.
   assert.deepEqual(Object.keys(page.GAMES), ["EIGHT_BALL", "NINE_BALL", "TEN_BALL", "THREE_CUSHION", "ONE_CUSHION"]);
-  assert.deepEqual(Object.values(page.GAMES).map((g) => g.label), ["8-Ball", "9-Ball", "10-Ball", "3-Cushion", "1-Cushion"]);
+  const names = (lang) => Object.values(page.GAMES).map((g) => g.label[lang]);
+  assert.deepEqual(names("el"), ["8μπαλο", "9μπαλο", "10μπαλο", "3-Cushion", "1-Cushion"]);
+  assert.deepEqual(names("en"), ["8-Ball", "9-Ball", "10-Ball", "3-Cushion", "1-Cushion"]);
 });
 
 test("the halls the page can name are the directory's, with each one's city", () => {

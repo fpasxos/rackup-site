@@ -15,11 +15,11 @@
   // From app 2.4.8 the link also carries g, r, t and v (MatchLinkDetails in the app repo).
   // The page prints only its own words for them, and a hall only if the directory lists it.
   var GAMES = {
-    EIGHT_BALL: { label: "8-Ball", carom: false },
-    NINE_BALL: { label: "9-Ball", carom: false },
-    TEN_BALL: { label: "10-Ball", carom: false },
-    THREE_CUSHION: { label: "3-Cushion", carom: true },
-    ONE_CUSHION: { label: "1-Cushion", carom: true }
+    EIGHT_BALL: { label: { el: "8μπαλο", en: "8-Ball" }, carom: false },
+    NINE_BALL: { label: { el: "9μπαλο", en: "9-Ball" }, carom: false },
+    TEN_BALL: { label: { el: "10μπαλο", en: "10-Ball" }, carom: false },
+    THREE_CUSHION: { label: { el: "3-Cushion", en: "3-Cushion" }, carom: true },
+    ONE_CUSHION: { label: { el: "1-Cushion", en: "1-Cushion" }, carom: true }
   };
   var RACE = /^[1-9][0-9]{0,2}$/;
   var STAMP = /^([0-9]{4})([0-9]{2})([0-9]{2})([0-9]{2})([0-9]{2})$/;
@@ -113,13 +113,13 @@
     };
   }
 
-  // "9-Ball · Race to 5", "3-Cushion · To 30 points": the app's own words in each language.
+  // «9μπαλο · Race στα 5», "9-Ball · Race to 5", "3-Cushion · To 30 points".
   function gameText(details, lang) {
-    if (details.race === null) return details.game.label;
+    if (details.race === null) return details.game.label[lang];
     var format = details.game.carom
       ? (lang === "el" ? "Στους " + details.race + " πόντους" : "To " + details.race + " points")
       : (lang === "el" ? "Race στα " + details.race : "Race to " + details.race);
-    return details.game.label + " · " + format;
+    return details.game.label[lang] + " · " + format;
   }
 
   function pad(n) {
