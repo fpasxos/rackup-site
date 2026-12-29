@@ -341,6 +341,15 @@ class MeaningTest(unittest.TestCase):
         self.assertIn("quick messages", text)
         self.assertNotRegex(text, r"(?i)no direct messages|no photo picker|on Android only")
 
+    def test_press_says_who_picks_and_promises_no_hall_a_place_on_a_map(self):
+        # In the app players ask to join and the host picks, for a match and for an open challenge. Not
+        # every hall has a place on a map, but the app opens directions to every one.
+        text = " ".join((b.ROOT / "press/index.html").read_text(encoding="utf-8").split())
+        for claim in ("διαλέγεις αντίπαλο από όσους ζητήσουν να μπουν", "με διεύθυνση και οδηγίες πρόσβασης",
+                      "pick an opponent from those who ask to join", "each with its address and directions"):
+            self.assertIn(claim, text)
+        self.assertNotRegex(text, r"(?i)παίρνει το τραπέζι|takes the table|χάρτη|\bmap\b")
+
     def test_greek_help_links_land_on_the_greek_section(self):
         for page in ("support.html", "privacy.html"):
             text = (b.ROOT / page).read_text(encoding="utf-8")
