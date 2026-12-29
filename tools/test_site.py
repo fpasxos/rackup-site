@@ -285,6 +285,31 @@ class GreekOutsideGreek(HTMLParser):
             self.found.append(data.strip()[:40])
 
 
+class GreekWords(HTMLParser):
+    """Collects all a page says in Greek: its text, titles, labels, alt texts, descriptions and JSON-LD."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.said = [("root", "")], []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        lang = attrs.get("lang", self.stack[-1][1])
+        if lang == "el":
+            self.said += [attrs[name] for name in ("alt", "title", "aria-label", "content") if attrs.get(name)]
+        if tag not in VOID:
+            self.stack.append((tag, lang))
+
+    def handle_endtag(self, tag):
+        while len(self.stack) > 1:
+            if self.stack.pop()[0] == tag:
+                break
+
+    def handle_data(self, data):
+        if self.stack[-1][1] == "el":
+            self.said.append(data)
+
+
 class MeaningTest(unittest.TestCase):
 
     def test_download_button_stays_on_pages_that_have_store_links(self):
@@ -356,6 +381,21 @@ class MeaningTest(unittest.TestCase):
                       "pick an opponent from those who ask to join", "each with its address and directions"):
             self.assertIn(claim, text)
         self.assertNotRegex(text, r"(?i)παίρνει το τραπέζι|takes the table|χάρτη|\bmap\b")
+
+    def test_greek_says_8mpalo_and_never_8_ball(self):
+        # A hall's own name stays («8 Ball Billiard Club»). The policy is left out: it changes only in
+        # dated editions. The shared match page writes its game from m/open.js; match_page.test.js holds that.
+        halls = "|".join(re.escape(v["name"]) for v in b.load_venues())
+        named = set()
+        for rel, text in published(".html"):
+            if rel != "privacy.html":
+                parser = GreekWords()
+                parser.feed(text)
+                said = re.sub(halls, "", " ".join(parser.said))
+                self.assertNotRegex(said, r"(?i)(?<![\w-])(?:8|9|10)(?:[\s-]?ball|άρα)\b", rel)
+                if all(game in said for game in ("8μπαλο", "9μπαλο", "10μπαλο")):
+                    named.add(rel)
+        self.assertLessEqual({"index.html", "press/index.html", "mpiliardo/index.html"}, named, "the walk found no Greek")
 
     def test_greek_help_links_land_on_the_greek_section(self):
         for page in ("support.html", "privacy.html"):
@@ -441,7 +481,7 @@ class SearchTest(unittest.TestCase):
         for said in ("Αίθουσες", "κοντά σου", "χιλιόμετρα", "Χωρίς τοποθεσία", "της πόλης σου"):
             self.assertIn(said, near)
         games = faq["Ποια η διαφορά αμερικάνικου και γαλλικού μπιλιάρδου;"]
-        for said in ("8-Ball", "9-Ball", "10-Ball", "τρίσποντο", "μονόσποντο", "με τρύπες", "χωρίς τρύπες"):
+        for said in ("8μπαλο", "9μπαλο", "10μπαλο", "τρίσποντο", "μονόσποντο", "με τρύπες", "χωρίς τρύπες"):
             self.assertIn(said, games)
         # «καραμπόλα» appears once, on the carom page only (audit fix 4), and pool is never «πουλ».
         self.assertNotRegex(games + near, r"(?i)καρ[αο]μπόλα|\bπουλ\b")

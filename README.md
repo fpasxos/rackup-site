@@ -161,6 +161,10 @@ that way; `tools/test_site.py` fails on the old green and gold palette.
   checks every directory page, and that no two descriptions are the same.
 - **Pool is «αμερικάνικο» in Greek, never «πουλ»**; carom is «γαλλικό»
   (τρίσποντο, μονόσποντο). The tests fail on «πουλ» on any Greek directory page.
+- **The pool games are «8μπαλο», «9μπαλο» and «10μπαλο» in Greek**, never «8-Ball»
+  or «8άρα»; English says 8-Ball. A hall's own name stays as it is. The tests read
+  all the Greek a page holds, its alt texts and structured data too, except in the
+  privacy policy; `tools/match_page.test.js` covers the shared match page.
 - **Heads are frozen** in `tools/fixtures/directory-head.json`. Before
   re-capturing it after a deliberate change, run the tests: a copy change fails
   only `test_directory_pages_keep_their_seo_and_anchors`, while a moved canonical
