@@ -314,7 +314,7 @@ class StructuredDataTest(unittest.TestCase):
 class DownloadCardTest(unittest.TestCase):
 
     def test_card_names_pool_and_carom_and_how_the_app_finds_a_game(self):
-        greek = ("αμερικάνικο (8-Ball, 9-Ball, 10-Ball)", "γαλλικό (τρίσποντο, μονόσποντο)",
+        greek = ("αμερικάνικο (8μπαλο, 9μπαλο, 10μπαλο)", "γαλλικό (τρίσποντο, μονόσποντο)",
                  "στις αίθουσες με τραπέζια γαλλικού", "ζήτα να μπεις σε τραπέζι που άνοιξε κάποιος άλλος",
                  "Στη ροή φιλτράρεις ανά πόλη",
                  "η Κατάταξη δείχνει τις πιο ζωντανές αίθουσες και τους πιο δραστήριους παίκτες")
