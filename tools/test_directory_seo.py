@@ -314,12 +314,13 @@ class StructuredDataTest(unittest.TestCase):
 class DownloadCardTest(unittest.TestCase):
 
     def test_card_names_pool_and_carom_and_how_the_app_finds_a_game(self):
-        greek = ("αμερικάνικο (8-Ball, 9-Ball, 10-Ball)", "γαλλικό (τρίσποντο, μονόσποντο)",
+        greek = ("αμερικάνικο (8μπαλο, 9μπαλο, 10μπαλο)", "γαλλικό (τρίσποντο, μονόσποντο)",
                  "στις αίθουσες με τραπέζια γαλλικού", "ζήτα να μπεις σε τραπέζι που άνοιξε κάποιος άλλος",
-                 "Στη ροή φιλτράρεις ανά πόλη", "κατάταξη ανά πόλη και αίθουσα")
+                 "Στη ροή φιλτράρεις ανά πόλη",
+                 "η Κατάταξη δείχνει τις πιο ζωντανές αίθουσες και τους πιο δραστήριους παίκτες")
         english = ("pool (8-Ball, 9-Ball, 10-Ball)", "carom (3-cushion, 1-cushion)", "at halls with carom tables",
                    "ask to join a table someone else opened", "The feed filters by city",
-                   "a ranking by city and hall")
+                   "Rankings shows the liveliest halls and the most active players")
         for rel, text in directory_pages().items():
             card = card_text(text)
             for phrase in greek if is_greek(rel) else english:

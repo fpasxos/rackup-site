@@ -285,6 +285,31 @@ class GreekOutsideGreek(HTMLParser):
             self.found.append(data.strip()[:40])
 
 
+class GreekWords(HTMLParser):
+    """Collects all a page says in Greek: its text, titles, labels, alt texts, descriptions and JSON-LD."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.said = [("root", "")], []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        lang = attrs.get("lang", self.stack[-1][1])
+        if lang == "el":
+            self.said += [attrs[name] for name in ("alt", "title", "aria-label", "content") if attrs.get(name)]
+        if tag not in VOID:
+            self.stack.append((tag, lang))
+
+    def handle_endtag(self, tag):
+        while len(self.stack) > 1:
+            if self.stack.pop()[0] == tag:
+                break
+
+    def handle_data(self, data):
+        if self.stack[-1][1] == "el":
+            self.said.append(data)
+
+
 class MeaningTest(unittest.TestCase):
 
     def test_download_button_stays_on_pages_that_have_store_links(self):
@@ -307,6 +332,18 @@ class MeaningTest(unittest.TestCase):
         for rel, text in published(".html"):
             self.assertNotRegex(text, r"(?i)έξι επίπεδα|δεκατέσσερα σήματα|six levels", rel)
 
+    def test_rankings_are_the_halls_and_players_the_app_lists(self):
+        # App 2.4.7 replaced the monthly boards by city and hall with Rankings. Only the policy still
+        # names them, for the versions before it.
+        for page, claim in (("index.html", "κατάταξη με τις πιο ζωντανές αίθουσες και τους πιο δραστήριους παίκτες"),
+                            ("en/index.html", "rankings of the liveliest halls and the most active players")):
+            self.assertIn(claim, (b.ROOT / page).read_text(encoding="utf-8"), page)
+        for rel, text in published(".html"):
+            if rel != "privacy.html":
+                # On one line, because the hand-written pages wrap theirs.
+                self.assertNotRegex(" ".join(text.split()), r"(?i)μηνιαί|κάθε μήνα|κατάταξη ανά πόλη|monthly|"
+                                                            r"every month|ranking by city|leaderboard", rel)
+
     def test_pro_to_e_is_a_category_as_in_the_app(self):
         # Since app 2.2.1 Pro to E is a category everywhere; a level is only the numbered one.
         for page, claim in (("index.html", "αίθουσα και κατηγορία"),
@@ -328,6 +365,37 @@ class MeaningTest(unittest.TestCase):
         text = (b.ROOT / "support.html").read_text(encoding="utf-8")
         self.assertIn("quick messages", text)
         self.assertNotRegex(text, r"(?i)no direct messages|no photo picker|on Android only")
+
+    def test_no_page_says_that_a_table_is_simply_taken(self):
+        # Players ask to join and the host picks. The policy is left out: it changes only in dated editions.
+        for rel, text in published(".html"):
+            if rel != "privacy.html":
+                self.assertNotRegex(" ".join(text.split()), r"(?i)(takes|grabs) the table|"
+                                                            r"(παίρνει|πιάνει|πιάσει|πάρει) το τραπέζι", rel)
+
+    def test_press_says_who_picks_and_promises_no_hall_a_place_on_a_map(self):
+        # In the app players ask to join and the host picks, for a match and for an open challenge. Not
+        # every hall has a place on a map, but the app opens directions to every one.
+        text = " ".join((b.ROOT / "press/index.html").read_text(encoding="utf-8").split())
+        for claim in ("διαλέγεις αντίπαλο από όσους ζητήσουν να μπουν", "με διεύθυνση και οδηγίες πρόσβασης",
+                      "pick an opponent from those who ask to join", "each with its address and directions"):
+            self.assertIn(claim, text)
+        self.assertNotRegex(text, r"(?i)παίρνει το τραπέζι|takes the table|χάρτη|\bmap\b")
+
+    def test_greek_says_8mpalo_and_never_8_ball(self):
+        # A hall's own name stays («8 Ball Billiard Club»). The policy is left out: it changes only in
+        # dated editions. The shared match page writes its game from m/open.js; match_page.test.js holds that.
+        halls = "|".join(re.escape(v["name"]) for v in b.load_venues())
+        named = set()
+        for rel, text in published(".html"):
+            if rel != "privacy.html":
+                parser = GreekWords()
+                parser.feed(text)
+                said = re.sub(halls, "", " ".join(parser.said))
+                self.assertNotRegex(said, r"(?i)(?<![\w-])(?:8|9|10)(?:[\s-]?ball|άρα)\b", rel)
+                if all(game in said for game in ("8μπαλο", "9μπαλο", "10μπαλο")):
+                    named.add(rel)
+        self.assertLessEqual({"index.html", "press/index.html", "mpiliardo/index.html"}, named, "the walk found no Greek")
 
     def test_greek_help_links_land_on_the_greek_section(self):
         for page in ("support.html", "privacy.html"):
@@ -413,7 +481,7 @@ class SearchTest(unittest.TestCase):
         for said in ("Αίθουσες", "κοντά σου", "χιλιόμετρα", "Χωρίς τοποθεσία", "της πόλης σου"):
             self.assertIn(said, near)
         games = faq["Ποια η διαφορά αμερικάνικου και γαλλικού μπιλιάρδου;"]
-        for said in ("8-Ball", "9-Ball", "10-Ball", "τρίσποντο", "μονόσποντο", "με τρύπες", "χωρίς τρύπες"):
+        for said in ("8μπαλο", "9μπαλο", "10μπαλο", "τρίσποντο", "μονόσποντο", "με τρύπες", "χωρίς τρύπες"):
             self.assertIn(said, games)
         # «καραμπόλα» appears once, on the carom page only (audit fix 4), and pool is never «πουλ».
         self.assertNotRegex(games + near, r"(?i)καρ[αο]μπόλα|\bπουλ\b")
