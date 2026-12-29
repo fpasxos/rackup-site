@@ -774,10 +774,11 @@ class EmailReadingTest(unittest.TestCase):
         for opening in ("What changed on 30 December 2026.", "What changed on 3 December 2026.",
                         "What changed on 1 December 2026.", "Who reads your feedback.",
                         "Visible to us and to an AI assistant", "Emails to us.", "Feedback from the app",
+                        "When these services process your data outside",
                         "Legitimate interests (Article 6(1)(f))", "What the AI assistant has already read",
                         "If this policy changes,", "Τα email σου προς εμάς.", "Ποιος διαβάζει τα σχόλιά σου."):
             self.assertEqual(1, sum(p.startswith(opening) for p in told), opening)
-        self.assertEqual(12, len(told))
+        self.assertEqual(13, len(told))
 
     def test_the_transfer_terms_leave_the_emails_out_in_both_languages(self):
         page = current("privacy.html")
@@ -949,6 +950,11 @@ class FeedbackReadingTest(unittest.TestCase):
     def test_the_company_is_among_those_who_process_your_data(self):
         self.assertEqual("Feedback from the app is also processed by the company behind the AI assistant, as described "
                          "under Feedback.", one_paragraph(current("privacy.html"), "Feedback from the app"))
+
+    def test_the_transfer_terms_leave_out_what_it_reads(self):
+        terms = one_paragraph(current("privacy.html"), "When these services process your data outside")
+        self.assertTrue(terms.endswith("as its page on data transfers says. What the AI assistant reads is not under "
+                                       "these terms either: the company behind it processes it under its own."), terms)
 
     def test_both_languages_give_the_same_basis_and_the_right_to_object(self):
         page = current("privacy.html")
