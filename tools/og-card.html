@@ -16,13 +16,16 @@ html,body{width:1200px;height:630px;overflow:hidden}
 .copy{position:absolute;left:76px;top:64px;bottom:60px;width:680px;display:flex;flex-direction:column}
 .og .wordmark{font-size:2.1rem;gap:14px}
 .og .wordmark .mark{height:42px}
-.og h1{font-size:80px;margin:auto 0 22px;letter-spacing:-.035em;line-height:.98}
+.og h1{font-size:74px;margin:auto 0 22px;letter-spacing:-.035em;line-height:.98}
 .og .line{font:500 27px/1.35 var(--text);color:var(--ink2);margin:0 0 auto}
 .foot{display:flex;align-items:center;gap:22px}
 .og .balls{gap:10px}
 .og .balls .ball{--s:50px}
 .url{font:600 26px/1 var(--display);color:var(--ink);letter-spacing:-.01em;padding:13px 22px;border-radius:999px;background:var(--lime-wash);border:1px solid var(--lime-line)}
-.og .phone{--pw:320px;right:66px;top:56px;transform:rotate(-5deg)}
+/* The form's picture ends above the hall it names, so the phone is large enough to run past the card's edge,
+   which cuts it between two rows. */
+.og .phone{--pw:420px;right:28px;top:57px;aspect-ratio:auto;padding-bottom:0;border-radius:calc(var(--pw)*.16) calc(var(--pw)*.16) 0 0;transform:rotate(-5deg)}
+.og .phone img{height:auto;border-radius:calc(var(--pw)*.13) calc(var(--pw)*.13) 0 0}
 </style>
 </head>
 <body>
@@ -40,7 +43,7 @@ html,body{width:1200px;height:630px;overflow:hidden}
       <span class="url">getrackup.com</span>
     </div>
   </div>
-  <div class="phone"><img src="../assets/img/el-create-720.webp" alt="" width="720" height="1566"></div>
+  <div class="phone"><img src="../assets/img/el-create-720.webp" alt="" width="720" height="1100"></div>
 </div>
 </body>
 </html>

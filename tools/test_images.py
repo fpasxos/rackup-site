@@ -1,6 +1,7 @@
 """Guards the screenshots and the social card. Python 3.8+, no packages:
 python -m unittest discover -s tools
 """
+import re
 import struct
 import sys
 import unittest
@@ -12,12 +13,15 @@ import build_directory as b  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "assets" / "img"
 WEBPS = [IMG / f"{lang}-{screen}-{width}.webp"
-         for lang in ("el", "en") for screen in ("venue", "create", "welcome") for width in (360, 720)]
+         for lang in ("el", "en") for screen in ("create", "game", "welcome") for width in (360, 720)]
 WEBP_MAX = 60 * 1024
 OG_MAX = 300 * 1024
 # Old cards that link previews cached before the switch still fetch by URL. No page names them
-# (tools/test_site.py). Delete them, and this, after about 12 December 2026.
-RETIRED_CARDS = ("og-card.png", "og-card-en.png")
+# (tools/test_site.py). Each pair is added in a block of its own, and goes with it about 30 days later.
+RETIRED_CARDS = ()
+
+# Until about 30 days after the card with 2.5.2's form is live.
+RETIRED_CARDS += ("og-card-2026-11-12.png", "og-card-2026-11-12-en.png")
 
 
 def webp_size(data):
@@ -71,6 +75,27 @@ class ImagesTest(unittest.TestCase):
                          {Path(name).name for name in b.OG_CARD.values()} | set(RETIRED_CARDS))
         for name in RETIRED_CARDS:
             self.assertEqual(png_size((ROOT / "assets" / name).read_bytes()), (1200, 630), name)
+
+    def test_the_press_page_offers_every_press_picture_at_the_size_it_says(self):
+        """To download, the Play listing's frame; to look at, the same at half its size. No picture is left over."""
+        press = ROOT / "press"
+        page = (press / "index.html").read_text(encoding="utf-8")
+        offers = re.findall(r'<a href="(screenshots/(el|en)/[^"]+)\.png" download="rackup-[a-z-]+-(el|en)\.png">'
+                            r'<img src="([^"]+)" width="540" height="960"', page)
+        self.assertEqual(8, len(offers))
+        for shot, lang, saved_as, small in offers:
+            with self.subTest(picture=shot):
+                self.assertEqual(lang, saved_as, "it would be saved under the other language's name")
+                self.assertEqual(small, f"{shot}-540.webp", "the page shows one picture and offers another")
+                self.assertEqual(png_size((press / f"{shot}.png").read_bytes()), (1080, 1920))
+                data = (press / small).read_bytes()
+                self.assertEqual(webp_size(data), (540, 960))
+                self.assertLess(len(data), WEBP_MAX, f"{small} is {len(data)} bytes")
+        self.assertEqual(2, page.count("PNG, 1080 x 1920 px"), "each language says the size")
+        names = re.findall(r'download="([^"]+)"', page)
+        self.assertEqual(len(names), len(set(names)), "two downloads would share a name")
+        self.assertEqual({path.relative_to(press).as_posix() for path in (press / "screenshots").rglob("*.*")},
+                         {shot + end for shot, *_ in offers for end in (".png", "-540.webp")})
 
 
 if __name__ == "__main__":

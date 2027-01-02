@@ -12,6 +12,7 @@ path on `getrackup.com`, so links already in the app and on QR codes keep workin
 | `en/index.html` | English home page, served at `/en/` | hand, likewise |
 | `404.html` | Bilingual page GitHub Pages serves for any missing path (root-relative links only) | hand, except the store links |
 | `support.html`, `privacy.html` | Support and privacy policy (store listings link here, so keep the URLs) | hand, except the store links in `support.html` |
+| `press/` | Press page: facts, logo files and app pictures, Greek with English below. Its pictures are the Play listing's own frames, `store-assets/play-screenshots/` in the app repo, each with a copy at half size to look at; its logo files are those of `store-assets/logo/` there, and `store-assets/icon-512.png` | hand, except the `data-count` spans, the store links and the pictures (`tools/make_images.py`) |
 | `mpiliardo/` | Greek hall directory: index, one page per city and a hub page per country in `HUBS` (Cyprus: `kypros/`) | generator |
 | `en/billiards/` | The same directory in English | generator |
 | `galliko-mpiliardo/`, `en/carom-billiards/` | Carom page: every hall known to have carom tables, by city, with the count where known | generator |
@@ -106,12 +107,16 @@ that way; `tools/test_site.py` fails on the old green and gold palette.
   πρόσκληση» kept whole is too wide there.
 - **Images.** `python tools/make_images.py` rebuilds the WebP screenshots from the
   app repo's unframed iPhone captures, `store-assets/store-shots/raw/ios/` (not
-  `1-venues.png`, its hall count goes stale; a screen with no capture keeps its WebP) and,
-  with `--og-card`, optimises the social card rendered from `tools/og-card.html` and
-  `og-card-en.html`. A changed card gets a new file name in `OG_CARD`, on every page that
-  uses it, because link previews cache an image by its URL. The old file stays about 30
-  days, as `RETIRED_CARDS` in `tools/test_images.py`, for previews cached before the
-  switch, then goes.
+  `1-venues.png`, its hall count goes stale, and no hall's own page, which would name one
+  hall over the rest; a screen with no capture keeps its WebP).
+  The form's captures name a hall, so `SCREENS` there holds the rows to show of each,
+  clear of the name; look at every picture after a run. On the home pages the hero's
+  line runs between two rows of the form, by the height of `.stage` in `assets/site.css`:
+  when the rows move, so must it. With `--og-card` it optimises the social card rendered
+  from `tools/og-card.html` and `og-card-en.html`. A changed card gets a new file name in
+  `OG_CARD`, on every page that uses it, because link previews cache an image by its URL.
+  The old file stays about 30 days, as `RETIRED_CARDS` in `tools/test_images.py`, for
+  previews cached before the switch, then goes.
 - **Checking a phone layout.** Headless Edge will not lay out narrower than 484 px,
   so load pages into a same-origin iframe of the width you want and compare
   `scrollWidth` with `clientWidth`.
